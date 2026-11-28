@@ -3969,3 +3969,1848 @@
         translate: none !important;
     }
 }
+
+
+/* fechamento aqui */
+
+
+/* =========================================================
+   IRON EXECUTIONS
+   NOVO FECHAMENTO DE CAIXA
+   IDENTIDADE VISUAL PROFISSIONAL
+========================================================= */
+
+.ie-caixa-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 22px !important;
+
+    background: rgba(8, 18, 38, 0.62) !important;
+
+    backdrop-filter: blur(9px) !important;
+    -webkit-backdrop-filter: blur(9px) !important;
+
+    animation: ieCaixaOverlayEntrada .25s ease !important;
+}
+
+.ie-caixa-modal {
+    --ie-caixa-azul: #173b70 !important;
+    --ie-caixa-azul-claro: #eaf1fa !important;
+    --ie-caixa-texto: #17243a !important;
+    --ie-caixa-secundario: #738198 !important;
+    --ie-caixa-borda: #e7ebf1 !important;
+    --ie-caixa-verde: #16804a !important;
+
+    position: relative !important;
+
+    width: 100% !important;
+    max-width: 660px !important;
+    max-height: 91vh !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    padding: 27px !important;
+
+    overflow: hidden !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, .8) !important;
+    border-radius: 22px !important;
+
+    color: var(--ie-caixa-texto) !important;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, .24),
+        0 8px 25px rgba(0, 0, 0, .08);
+
+    animation: ieCaixaModalEntrada .35s cubic-bezier(.2, .8, .2, 1) !important;
+}
+
+.ie-caixa-modal *,
+.ie-caixa-modal *::before,
+.ie-caixa-modal *::after {
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.ie-caixa-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 15px !important;
+
+    padding-bottom: 21px !important;
+
+    border-bottom: 1px solid var(--ie-caixa-borda) !important;
+}
+
+.ie-caixa-identidade {
+    min-width: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 13px !important;
+}
+
+.ie-caixa-logo {
+    width: 58px !important;
+    height: 58px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    overflow: hidden !important;
+
+    border-radius: 15px !important;
+
+    background: #edf2f8 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+.ie-caixa-logo img {
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+}
+
+.ie-caixa-logo span {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    color: var(--ie-caixa-azul) !important;
+}
+
+.ie-caixa-empresa {
+    min-width: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 3px !important;
+}
+
+.ie-caixa-sistema {
+    color: #47709f !important;
+
+    font-size: 9px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: 1.5px !important;
+}
+
+.ie-caixa-empresa h2 {
+    max-width: 400px !important;
+
+    margin: 0 !important;
+
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+
+    color: #142b49 !important;
+
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    letter-spacing: -.4px !important;
+}
+
+.ie-caixa-operador {
+    color: var(--ie-caixa-secundario) !important;
+
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+.ie-caixa-fechar {
+    width: 37px !important;
+    height: 37px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid var(--ie-caixa-borda) !important;
+    border-radius: 10px !important;
+
+    background: #f7f9fc !important;
+    color: #64748b !important;
+
+    font-size: 23px !important;
+
+    cursor: pointer !important;
+
+    transition: .2s ease !important;
+}
+
+.ie-caixa-fechar:hover {
+    background: #fff0f0 !important;
+    color: #d12e3b !important;
+    border-color: #ffd1d5 !important;
+
+    transform: rotate(90deg) !important;
+}
+
+.ie-caixa-fechar:disabled {
+    opacity: .4 !important;
+    cursor: not-allowed !important;
+}
+
+/* =========================================================
+   TÍTULO
+========================================================= */
+
+.ie-caixa-titulo-area {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 15px !important;
+
+    padding: 23px 0 19px !important;
+}
+
+.ie-caixa-titulo-area>div:first-child {
+    min-width: 0 !important;
+}
+
+.ie-caixa-etiqueta {
+    display: block !important;
+
+    margin-bottom: 6px !important;
+
+    color: #52749c !important;
+
+    font-size: 9px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: 1.4px !important;
+}
+
+.ie-caixa-titulo-area h3 {
+    margin: 0 !important;
+
+    color: #152c4c !important;
+
+    font-size: 24px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: -.8px !important;
+}
+
+.ie-caixa-titulo-area p {
+    margin: 6px 0 0 !important;
+
+    color: #7b8799 !important;
+
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.ie-caixa-status {
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 7px !important;
+
+    padding: 8px 11px !important;
+
+    border-radius: 30px !important;
+
+    background: #f1f7f3 !important;
+    border: 1px solid #dcefe2 !important;
+
+    color: #287b4b !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+.ie-caixa-status-indicador {
+    width: 7px !important;
+    height: 7px !important;
+
+    border-radius: 50% !important;
+
+    background: #20a65d !important;
+}
+
+.ie-caixa-status-sucesso {
+    background: #16804a !important;
+}
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.ie-caixa-resumo {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    gap: 12px !important;
+
+    margin-bottom: 22px !important;
+}
+
+.ie-caixa-resumo-card {
+    min-width: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 12px !important;
+
+    padding: 15px !important;
+
+    border: 1px solid #e7edf5 !important;
+    border-radius: 14px !important;
+
+    background: linear-gradient(135deg,
+            #f8fafd,
+            #ffffff);
+}
+
+.ie-caixa-resumo-icone {
+    width: 42px !important;
+    height: 42px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 12px !important;
+
+    background: #eaf1fa !important;
+    color: #24518a !important;
+}
+
+.ie-caixa-resumo-icone svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.ie-caixa-icone-data {
+    background: #edf5ef !important;
+    color: #27834f !important;
+}
+
+.ie-caixa-resumo-card>div:last-child {
+    min-width: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 5px !important;
+}
+
+.ie-caixa-resumo-card span {
+    color: #7b8799 !important;
+
+    font-size: 10px !important;
+    font-weight: 600 !important;
+}
+
+.ie-caixa-resumo-card strong {
+    color: #19375e !important;
+
+    font-size: 20px !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   HISTÓRICO
+========================================================= */
+
+
+/* =========================================================
+   IRON EXECUTIONS
+   HISTÓRICO COM FILTROS E LISTA NA MESMA ROLAGEM
+========================================================= */
+
+.ie-caixa-historico {
+    min-height: 180px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    scrollbar-color: #aebfd3 #f5f7fa !important;
+
+    overscroll-behavior: contain !important;
+}
+
+/* Cabeçalho acompanha a rolagem */
+.ie-caixa-historico-header {
+    flex-shrink: 0 !important;
+}
+
+/* Filtros rolam junto com as comandas */
+.ie-caixa-filtros-data {
+    flex-shrink: 0 !important;
+}
+
+/* A lista deixa de ter uma rolagem independente */
+.ie-caixa-lista {
+    max-height: none !important;
+    min-height: 0 !important;
+
+    flex: 0 0 auto !important;
+
+    overflow: visible !important;
+    overscroll-behavior: auto !important;
+}
+
+/* Comandas mantêm seu tamanho */
+.ie-caixa-comanda {
+    flex-shrink: 0 !important;
+}
+
+/* Barra de rolagem */
+.ie-caixa-historico::-webkit-scrollbar {
+    width: 6px !important;
+}
+
+.ie-caixa-historico::-webkit-scrollbar-track {
+    background: #f5f7fa !important;
+    border-radius: 10px !important;
+}
+
+.ie-caixa-historico::-webkit-scrollbar-thumb {
+    background: #aebfd3 !important;
+    border-radius: 10px !important;
+}
+
+.ie-caixa-historico::-webkit-scrollbar-thumb:hover {
+    background: #718ba9 !important;
+}
+
+/* Celular */
+@media (max-width: 700px) {
+    .ie-caixa-historico {
+        max-height: 280px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .ie-caixa-historico {
+        max-height: 260px !important;
+    }
+}
+
+
+.ie-caixa-historico-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 10px !important;
+
+    padding: 15px 17px !important;
+
+    background: #f8fafc !important;
+
+    border-bottom: 1px solid #e9edf2 !important;
+}
+
+.ie-caixa-historico-header h4 {
+    margin: 0 !important;
+
+    color: #1b3455 !important;
+
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.ie-caixa-historico-header p {
+    margin: 4px 0 0 !important;
+
+    color: #8490a1 !important;
+
+    font-size: 10px !important;
+}
+
+.ie-caixa-contador {
+    padding: 6px 9px !important;
+
+    border-radius: 20px !important;
+
+    background: #eaf1fa !important;
+    color: #28548b !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+
+    white-space: nowrap !important;
+}
+
+.ie-caixa-lista {
+    max-height: 205px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 8px !important;
+
+    padding: 12px !important;
+
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #b9c9dc transparent !important;
+}
+
+.ie-caixa-comanda {
+    width: 100% !important;
+
+    min-width: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 11px !important;
+
+    padding: 11px 12px !important;
+
+    border: 1px solid #edf0f5 !important;
+    border-radius: 11px !important;
+
+    background: #ffffff !important;
+
+    text-align: left !important;
+
+    cursor: pointer !important;
+
+    transition: .2s ease !important;
+}
+
+.ie-caixa-comanda:hover:not(:disabled) {
+    background: #f5f8fd !important;
+    border-color: #c9d9ed !important;
+
+    transform: translateX(3px) !important;
+}
+
+.ie-caixa-comanda:disabled {
+    cursor: default !important;
+}
+
+.ie-caixa-comanda-icone {
+    width: 36px !important;
+    height: 36px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 10px !important;
+
+    background: #edf3fa !important;
+    color: #315b8b !important;
+}
+
+.ie-caixa-comanda-icone svg {
+    width: 19px !important;
+    height: 19px !important;
+}
+
+.ie-caixa-comanda-info {
+    min-width: 0 !important;
+
+    flex: 1 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 4px !important;
+}
+
+.ie-caixa-comanda-info strong {
+    color: #243b5b !important;
+
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.ie-caixa-comanda-info span {
+    color: #8490a1 !important;
+
+    font-size: 10px !important;
+}
+
+.ie-caixa-comanda-abrir {
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 7px !important;
+
+    color: #47709f !important;
+
+    font-size: 10px !important;
+    font-weight: 700 !important;
+}
+
+.ie-caixa-comanda-abrir span {
+    font-size: 15px !important;
+}
+
+.ie-caixa-lista::-webkit-scrollbar {
+    width: 5px !important;
+}
+
+.ie-caixa-lista::-webkit-scrollbar-thumb {
+    background: #bdccde !important;
+    border-radius: 20px !important;
+}
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.ie-caixa-vazio {
+    min-height: 150px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 7px !important;
+
+    text-align: center !important;
+}
+
+.ie-caixa-vazio-icone {
+    width: 44px !important;
+    height: 44px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin-bottom: 4px !important;
+
+    border-radius: 13px !important;
+
+    background: #f0f4f9 !important;
+    color: #7890ad !important;
+}
+
+.ie-caixa-vazio-icone svg {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+.ie-caixa-vazio strong {
+    color: #344863 !important;
+    font-size: 12px !important;
+}
+
+.ie-caixa-vazio span {
+    color: #929eae !important;
+    font-size: 10px !important;
+}
+
+/* =========================================================
+   PROCESSAMENTO
+========================================================= */
+
+.ie-caixa-processamento {
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    margin-top: 14px !important;
+    padding: 14px 16px !important;
+
+    border: 1px solid #dce7f4 !important;
+    border-radius: 12px !important;
+
+    background: #f5f9ff !important;
+
+    animation: ieCaixaConteudoEntrada .25s ease !important;
+}
+
+.ie-caixa-processamento>div:last-child {
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 5px !important;
+}
+
+.ie-caixa-processamento strong {
+    color: #1d426e !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
+
+.ie-caixa-processamento span {
+    color: #71839a !important;
+    font-size: 10px !important;
+    line-height: 1.5 !important;
+}
+
+.ie-caixa-spinner {
+    width: 29px !important;
+    height: 29px !important;
+
+    flex-shrink: 0 !important;
+
+    border: 3px solid #d9e5f3 !important;
+    border-top-color: #24518a !important;
+
+    border-radius: 50% !important;
+
+    animation: ieCaixaGirar .75s linear infinite !important;
+}
+
+.ie-caixa-sucesso-icone {
+    width: 32px !important;
+    height: 32px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 50% !important;
+
+    background: #16804a !important;
+    color: #ffffff !important;
+
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+/* =========================================================
+   ERRO
+========================================================= */
+
+.ie-caixa-erro {
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 5px !important;
+
+    margin-top: 13px !important;
+    padding: 13px 15px !important;
+
+    border: 1px solid #f3caca !important;
+    border-left: 4px solid #d63c46 !important;
+    border-radius: 10px !important;
+
+    background: #fff5f5 !important;
+}
+
+.ie-caixa-erro strong {
+    color: #b4232d !important;
+    font-size: 12px !important;
+}
+
+.ie-caixa-erro span {
+    color: #8d4248 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.ie-caixa-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 15px !important;
+
+    margin-top: 19px !important;
+    padding-top: 17px !important;
+
+    border-top: 1px solid #e9edf2 !important;
+}
+
+.ie-caixa-seguranca {
+    min-width: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 8px !important;
+}
+
+.ie-caixa-seguranca svg {
+    width: 20px !important;
+    height: 20px !important;
+
+    flex-shrink: 0 !important;
+
+    color: #56816c !important;
+}
+
+.ie-caixa-seguranca span {
+    color: #8290a1 !important;
+
+    font-size: 9px !important;
+    line-height: 1.5 !important;
+}
+
+.ie-caixa-btn-principal {
+    min-width: 165px !important;
+    min-height: 46px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    gap: 9px !important;
+
+    padding: 0 20px !important;
+
+    border: 1px solid #173b70 !important;
+    border-radius: 11px !important;
+
+    background: linear-gradient(135deg,
+            #173b70,
+            #28558d);
+
+    color: #ffffff !important;
+
+    font-size: 12px !important;
+    font-weight: 800 !important;
+
+    cursor: pointer !important;
+
+    box-shadow: 0 7px 18px rgba(23, 59, 112, .18) !important;
+
+    transition: .2s ease !important;
+}
+
+.ie-caixa-btn-principal svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.ie-caixa-btn-principal:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+
+    background: linear-gradient(135deg,
+            #204b85,
+            #3269a8);
+
+    box-shadow: 0 10px 23px rgba(23, 59, 112, .25) !important;
+}
+
+.ie-caixa-btn-principal:active:not(:disabled) {
+    transform: scale(.98) !important;
+}
+
+.ie-caixa-btn-principal:disabled {
+    opacity: .55 !important;
+    cursor: not-allowed !important;
+}
+
+.ie-caixa-btn-sucesso {
+    background: linear-gradient(135deg,
+            #137445,
+            #20965c);
+
+    border-color: #137445 !important;
+}
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+
+@keyframes ieCaixaOverlayEntrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes ieCaixaModalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ieCaixaGirar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ieCaixaConteudoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+    .ie-caixa-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+    }
+
+    .ie-caixa-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 93dvh !important;
+
+        padding: 22px 19px calc(18px + env(safe-area-inset-bottom)) !important;
+
+        border-radius: 23px 23px 0 0 !important;
+
+        border-bottom: 0 !important;
+
+        overflow-y: auto !important;
+    }
+
+    .ie-caixa-lista {
+        max-height: 190px !important;
+    }
+}
+
+/* =========================================================
+   CELULAR
+========================================================= */
+
+@media (max-width: 480px) {
+    .ie-caixa-modal {
+        padding: 19px 15px calc(17px + env(safe-area-inset-bottom)) !important;
+
+        gap: 0 !important;
+    }
+
+    .ie-caixa-logo {
+        width: 49px !important;
+        height: 49px !important;
+        border-radius: 12px !important;
+    }
+
+    .ie-caixa-empresa h2 {
+        max-width: 210px !important;
+        font-size: 14px !important;
+    }
+
+    .ie-caixa-sistema {
+        font-size: 8px !important;
+    }
+
+    .ie-caixa-operador {
+        font-size: 10px !important;
+    }
+
+    .ie-caixa-titulo-area {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+
+        gap: 11px !important;
+
+        padding: 19px 0 !important;
+    }
+
+    .ie-caixa-titulo-area h3 {
+        font-size: 21px !important;
+    }
+
+    .ie-caixa-resumo {
+        gap: 8px !important;
+        margin-bottom: 17px !important;
+    }
+
+    .ie-caixa-resumo-card {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+
+        gap: 9px !important;
+
+        padding: 11px !important;
+    }
+
+    .ie-caixa-resumo-icone {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .ie-caixa-resumo-card strong {
+        font-size: 17px !important;
+    }
+
+    .ie-caixa-resumo-card span {
+        font-size: 9px !important;
+    }
+
+    .ie-caixa-historico-header {
+        padding: 13px !important;
+    }
+
+    .ie-caixa-footer {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    .ie-caixa-seguranca {
+        justify-content: center !important;
+    }
+
+    .ie-caixa-btn-principal {
+        width: 100% !important;
+        min-height: 48px !important;
+    }
+
+    .ie-caixa-status {
+        font-size: 9px !important;
+    }
+}
+
+@media (max-width: 350px) {
+    .ie-caixa-resumo-card {
+        padding: 9px !important;
+    }
+
+    .ie-caixa-resumo-card span {
+        font-size: 8px !important;
+    }
+
+    .ie-caixa-contador {
+        font-size: 9px !important;
+    }
+
+    .ie-caixa-comanda-abrir {
+        font-size: 9px !important;
+    }
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ie-caixa-overlay,
+    .ie-caixa-modal,
+    .ie-caixa-spinner,
+    .ie-caixa-processamento {
+        animation: none !important;
+    }
+
+    .ie-caixa-modal * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   IRON EXECUTIONS
+   FILTRO DE DATA DO HISTÓRICO DE COMANDAS
+   Todas as propriedades visuais usam !important.
+========================================================= */
+
+.ie-caixa-filtros-data {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto !important;
+    align-items: end !important;
+    gap: 10px !important;
+    padding: 13px 12px !important;
+    background: #fbfcfe !important;
+    border-bottom: 1px solid #e9edf2 !important;
+}
+
+.ie-caixa-filtro-campo {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.ie-caixa-filtro-campo label {
+    display: block !important;
+    margin: 0 !important;
+    color: #52647c !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: .35px !important;
+}
+
+.ie-caixa-filtro-campo input {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 39px !important;
+    padding: 0 10px !important;
+    border: 1px solid #dce4ee !important;
+    border-radius: 9px !important;
+    outline: none !important;
+    background: #ffffff !important;
+    color: #243b5b !important;
+    font-family: inherit !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color-scheme: light !important;
+    transition: border-color .2s ease, box-shadow .2s ease !important;
+}
+
+.ie-caixa-filtro-campo input:focus {
+    border-color: #4776ad !important;
+    box-shadow: 0 0 0 3px rgba(71, 118, 173, .12) !important;
+}
+
+.ie-caixa-filtro-campo input:disabled {
+    opacity: .55 !important;
+    cursor: not-allowed !important;
+}
+
+.ie-caixa-filtro-limpar {
+    min-height: 39px !important;
+    padding: 0 13px !important;
+    border: 1px solid #dce4ee !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #526b8b !important;
+    font-family: inherit !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background .2s ease, border-color .2s ease, color .2s ease !important;
+}
+
+.ie-caixa-filtro-limpar:hover:not(:disabled) {
+    border-color: #b8cbe1 !important;
+    background: #edf3fa !important;
+    color: #173b70 !important;
+}
+
+.ie-caixa-filtro-limpar:disabled {
+    opacity: .45 !important;
+    cursor: not-allowed !important;
+}
+
+@media (max-width: 480px) {
+    .ie-caixa-filtros-data {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 9px !important;
+        padding: 11px !important;
+    }
+
+    .ie-caixa-filtro-limpar {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-height: 36px !important;
+    }
+
+    .ie-caixa-filtro-campo input {
+        height: 38px !important;
+        font-size: 10px !important;
+    }
+}
+
+@media (max-width: 350px) {
+    .ie-caixa-filtros-data {
+        gap: 7px !important;
+        padding: 9px !important;
+    }
+
+    .ie-caixa-filtro-campo label {
+        font-size: 9px !important;
+    }
+
+    .ie-caixa-filtro-campo input {
+        padding: 0 7px !important;
+        font-size: 9px !important;
+    }
+}
+
+
+/* =========================================================
+   IRON EXECUTIONS
+   FECHAMENTO DE CAIXA, DESTAQUE VISUAL PREMIUM
+   SOBRESCRITA FINAL
+========================================================= */
+
+/* PALETA E ÁREA PRINCIPAL */
+
+.ie-caixa-modal {
+    --ie-destaque-azul: #173b70 !important;
+    --ie-destaque-azul-forte: #123064 !important;
+    --ie-destaque-azul-claro: #e8f1ff !important;
+    --ie-destaque-verde: #16804a !important;
+    --ie-destaque-verde-claro: #e8f7ee !important;
+    --ie-destaque-texto: #172b49 !important;
+    --ie-destaque-cinza: #64748b !important;
+    --ie-destaque-borda: #dce5f0 !important;
+
+    max-height: 91dvh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+/* =========================================================
+   TÍTULO PRINCIPAL
+========================================================= */
+
+.ie-caixa-titulo-area {
+    padding: 20px 18px !important;
+    margin: 5px 0 19px !important;
+
+    border-radius: 15px !important;
+    border: 1px solid #dce8f7 !important;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(59, 130, 246, .13),
+            transparent 42%),
+        linear-gradient(120deg, #f1f6ff, #ffffff) !important;
+
+    box-shadow:
+        0 5px 16px rgba(23, 59, 112, .06) !important;
+}
+
+.ie-caixa-etiqueta {
+    display: inline-flex !important;
+    align-items: center !important;
+
+    padding: 5px 9px !important;
+    margin-bottom: 8px !important;
+
+    border-radius: 6px !important;
+
+    background: #dceaff !important;
+    color: #174681 !important;
+
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1px !important;
+}
+
+.ie-caixa-titulo-area h3 {
+    color: #102e57 !important;
+
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.7px !important;
+}
+
+.ie-caixa-titulo-area p {
+    color: #61738b !important;
+
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* STATUS DO CAIXA */
+
+.ie-caixa-status {
+    padding: 9px 12px !important;
+
+    border: 1px solid #b9e5ca !important;
+    border-radius: 30px !important;
+
+    background: #eaf8ef !important;
+    color: #147541 !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    white-space: nowrap !important;
+}
+
+.ie-caixa-status-indicador {
+    box-shadow: 0 0 0 4px rgba(32, 166, 93, .12) !important;
+}
+
+/* =========================================================
+   CARDS DE RESUMO
+========================================================= */
+
+.ie-caixa-resumo {
+    gap: 13px !important;
+    margin-bottom: 23px !important;
+}
+
+.ie-caixa-resumo-card {
+    position: relative !important;
+
+    min-height: 100px !important;
+
+    padding: 17px !important;
+
+    border: 1px solid #dce6f2 !important;
+    border-radius: 15px !important;
+
+    background:
+        linear-gradient(135deg, #ffffff, #f3f7fd) !important;
+
+    box-shadow:
+        0 5px 16px rgba(23, 59, 112, .07),
+        inset 0 1px 0 #ffffff !important;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease !important;
+}
+
+.ie-caixa-resumo-card:hover {
+    transform: translateY(-3px) !important;
+
+    border-color: #a9c7eb !important;
+
+    box-shadow:
+        0 10px 23px rgba(23, 59, 112, .11) !important;
+}
+
+.ie-caixa-resumo-icone {
+    width: 46px !important;
+    height: 46px !important;
+
+    border-radius: 13px !important;
+
+    background: #e3edff !important;
+    color: #174b8a !important;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(37, 99, 235, .08) !important;
+}
+
+.ie-caixa-icone-data {
+    background: #e4f5e9 !important;
+    color: #16804a !important;
+}
+
+.ie-caixa-resumo-card span {
+    color: #63758d !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+
+    letter-spacing: .3px !important;
+    text-transform: uppercase !important;
+}
+
+.ie-caixa-resumo-card strong {
+    color: #153a69 !important;
+
+    font-size: 25px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.5px !important;
+}
+
+/* =========================================================
+   HISTÓRICO DE COMANDAS
+========================================================= */
+
+.ie-caixa-historico {
+    min-height: 180px !important;
+    max-height: none !important;
+
+    margin-top: 5px !important;
+
+    border: 1px solid #d7e2f0 !important;
+    border-radius: 16px !important;
+
+    background: #f7f9fc !important;
+
+    overflow: visible !important;
+
+    box-shadow:
+        0 7px 20px rgba(23, 59, 112, .06) !important;
+}
+
+/* CABEÇALHO DO HISTÓRICO */
+
+.ie-caixa-historico-header {
+    padding: 17px 18px !important;
+
+    background:
+        linear-gradient(110deg, #eaf2ff, #f5f8ff) !important;
+
+    border-bottom: 1px solid #d6e3f5 !important;
+
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.ie-caixa-historico-header h4 {
+    color: #153b6d !important;
+
+    font-size: 15px !important;
+    font-weight: 900 !important;
+
+    letter-spacing: -.2px !important;
+}
+
+.ie-caixa-historico-header p {
+    color: #657992 !important;
+
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+/* CONTADOR */
+
+.ie-caixa-contador {
+    padding: 8px 12px !important;
+
+    border: 1px solid #c5d9f4 !important;
+    border-radius: 30px !important;
+
+    background: #ffffff !important;
+    color: #174b8a !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+
+    box-shadow: 0 3px 8px rgba(23, 59, 112, .07) !important;
+}
+
+/* =========================================================
+   FILTROS DE DATA
+========================================================= */
+
+.ie-caixa-filtros-data {
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr) auto !important;
+
+    gap: 12px !important;
+
+    padding: 16px !important;
+
+    background: #ffffff !important;
+
+    border-bottom: 1px solid #e3eaf3 !important;
+}
+
+.ie-caixa-filtro-campo label {
+    color: #24476f !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+
+    letter-spacing: .5px !important;
+    text-transform: uppercase !important;
+}
+
+.ie-caixa-filtro-campo input {
+    height: 42px !important;
+
+    border: 1px solid #cbd9e9 !important;
+    border-radius: 10px !important;
+
+    background: #f8faff !important;
+    color: #173b70 !important;
+
+    font-size: 12px !important;
+    font-weight: 700 !important;
+
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, .025) !important;
+}
+
+.ie-caixa-filtro-campo input:hover {
+    border-color: #8eadd4 !important;
+    background: #ffffff !important;
+}
+
+.ie-caixa-filtro-campo input:focus {
+    border-color: #2563eb !important;
+
+    background: #ffffff !important;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, .12) !important;
+}
+
+.ie-caixa-filtro-limpar {
+    min-height: 42px !important;
+
+    padding: 0 15px !important;
+
+    border: 1px solid #cbd9e9 !important;
+    border-radius: 10px !important;
+
+    background: #edf3fb !important;
+    color: #244d7e !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+}
+
+.ie-caixa-filtro-limpar:hover:not(:disabled) {
+    background: #dceaff !important;
+    border-color: #9cb9df !important;
+    color: #123b70 !important;
+}
+
+/* =========================================================
+   LISTA NORMAL, SEM SCROLL INTERNO
+========================================================= */
+
+.ie-caixa-lista {
+    width: 100% !important;
+
+    max-height: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 10px !important;
+
+    padding: 15px !important;
+
+    overflow: visible !important;
+    flex: 0 0 auto !important;
+
+    background: #f5f8fc !important;
+
+    scrollbar-width: none !important;
+}
+
+.ie-caixa-lista::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* =========================================================
+   CADA COMANDA
+========================================================= */
+
+.ie-caixa-comanda {
+    position: relative !important;
+
+    width: 100% !important;
+    min-height: 68px !important;
+
+    padding: 13px 15px !important;
+
+    display: flex !important;
+    align-items: center !important;
+
+    gap: 13px !important;
+
+    border: 1px solid #dce5f0 !important;
+    border-radius: 13px !important;
+
+    background:
+        linear-gradient(110deg, #ffffff, #f9fbff) !important;
+
+    text-align: left !important;
+
+    box-shadow:
+        0 3px 9px rgba(23, 59, 112, .045),
+        inset 0 1px 0 #ffffff !important;
+
+    transition:
+        transform .2s ease,
+        background .2s ease,
+        border-color .2s ease,
+        box-shadow .2s ease !important;
+}
+
+/* BARRA LATERAL AZUL */
+
+.ie-caixa-comanda::before {
+    content: "" !important;
+
+    position: absolute !important;
+
+    left: 0 !important;
+    top: 15% !important;
+    bottom: 15% !important;
+
+    width: 4px !important;
+
+    border-radius: 0 8px 8px 0 !important;
+
+    background:
+        linear-gradient(180deg, #3b82f6, #173b70) !important;
+
+    opacity: .85 !important;
+}
+
+/* HOVER */
+
+.ie-caixa-comanda:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+
+    border-color: #8db4e5 !important;
+
+    background:
+        linear-gradient(110deg, #ffffff, #eaf2ff) !important;
+
+    box-shadow:
+        0 9px 20px rgba(23, 59, 112, .11) !important;
+}
+
+.ie-caixa-comanda:disabled {
+    opacity: .75 !important;
+    cursor: default !important;
+}
+
+/* ÍCONE */
+
+.ie-caixa-comanda-icone {
+    width: 43px !important;
+    height: 43px !important;
+
+    flex-shrink: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 12px !important;
+
+    background:
+        linear-gradient(145deg, #e5efff, #d9e8ff) !important;
+
+    color: #174b8a !important;
+
+    border: 1px solid #d2e2f7 !important;
+}
+
+.ie-caixa-comanda-icone svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+/* INFORMAÇÕES */
+
+.ie-caixa-comanda-info {
+    min-width: 0 !important;
+    flex: 1 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    gap: 5px !important;
+}
+
+.ie-caixa-comanda-info strong {
+    color: #173b70 !important;
+
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.ie-caixa-comanda-info span {
+    color: #728198 !important;
+
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* ABRIR COMANDA */
+
+.ie-caixa-comanda-abrir {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 7px 10px !important;
+
+    border: 1px solid #c8daf2 !important;
+    border-radius: 8px !important;
+
+    background: #edf4ff !important;
+    color: #174b8a !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+
+    white-space: nowrap !important;
+
+    transition: .2s ease !important;
+}
+
+.ie-caixa-comanda:hover:not(:disabled) .ie-caixa-comanda-abrir {
+    background: #173b70 !important;
+    color: #ffffff !important;
+    border-color: #173b70 !important;
+}
+
+/* =========================================================
+   LISTA VAZIA
+========================================================= */
+
+.ie-caixa-vazio {
+    padding: 35px 20px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: column !important;
+
+    gap: 9px !important;
+
+    border: 1px dashed #b8cbe2 !important;
+    border-radius: 14px !important;
+
+    background:
+        linear-gradient(145deg, #ffffff, #f0f5fc) !important;
+
+    text-align: center !important;
+}
+
+.ie-caixa-vazio-icone {
+    width: 55px !important;
+    height: 55px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 15px !important;
+
+    background: #e4eeff !important;
+    color: #24518a !important;
+}
+
+.ie-caixa-vazio-icone svg {
+    width: 27px !important;
+    height: 27px !important;
+}
+
+.ie-caixa-vazio strong {
+    color: #173b70 !important;
+
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.ie-caixa-vazio span {
+    color: #718198 !important;
+
+    font-size: 11px !important;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .ie-caixa-modal {
+        max-height: 93dvh !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .ie-caixa-titulo-area {
+        padding: 16px 13px !important;
+        gap: 12px !important;
+    }
+
+    .ie-caixa-titulo-area h3 {
+        font-size: 21px !important;
+    }
+
+    .ie-caixa-resumo-card {
+        min-height: 95px !important;
+        padding: 12px !important;
+    }
+
+    .ie-caixa-resumo-card strong {
+        font-size: 21px !important;
+    }
+
+    .ie-caixa-historico {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .ie-caixa-lista {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 11px !important;
+    }
+
+    .ie-caixa-comanda {
+        padding: 12px !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .ie-caixa-filtros-data {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 9px !important;
+    }
+
+    .ie-caixa-filtro-limpar {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+    }
+
+    .ie-caixa-contador {
+        font-size: 9px !important;
+        padding: 7px 9px !important;
+    }
+
+    .ie-caixa-comanda-icone {
+        width: 37px !important;
+        height: 37px !important;
+    }
+
+    .ie-caixa-comanda-info strong {
+        font-size: 12px !important;
+    }
+
+    .ie-caixa-comanda-info span {
+        font-size: 10px !important;
+    }
+
+    .ie-caixa-comanda-abrir {
+        padding: 6px 7px !important;
+        font-size: 9px !important;
+    }
+}

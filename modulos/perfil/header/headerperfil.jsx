@@ -5,21 +5,29 @@ import ModalQrcode from "./modals/modaqrcode";
 import { API_URL } from "../../../config";
 import ModalLembretesTarefas from "./modals/tarefas";
 import "./headerperfil.css";
-
 export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) {
     const [eventoInstalacao, setEventoInstalacao] = useState(null);
     const [confirmarLogout, setConfirmarLogout] = useState(false);
-    const [abrirFechamento, setAbrirFechamento] = useState(false);
-    const [comandas, setComandas] = useState([]);
-    const [tempoLogout, setTempoLogout] = useState(null);
-    const [fechandoCaixa, setFechandoCaixa] = useState(false);
-    const [etapaFechamento, setEtapaFechamento] = useState(0);
+
     const [dados, setDados] = useState(null);
     const [loja, setLoja] = useState(null);
     const [fade, setFade] = useState(false);
+
+    // Fechamento de caixa
+    const [abrirFechamento, setAbrirFechamento] = useState(false);
+    const [comandas, setComandas] = useState([]);
+    const [fechandoCaixa, setFechandoCaixa] = useState(false);
+    const [etapaFechamento, setEtapaFechamento] = useState(0);
+    const [erroFechamento, setErroFechamento] = useState("");
+    // Filtro de datas das comandas
+    const [filtroDataInicialComandas, setFiltroDataInicialComandas] = useState("");
+    const [filtroDataFinalComandas, setFiltroDataFinalComandas] = useState("");
+    // Controle de sessão
+    const [tempoLogout, setTempoLogout] = useState(null);
+
+    // Alertas e notificações
     const [alertaVencimento, setAlertaVencimento] = useState(null);
-    const [lembretesTarefas, setLembretesTarefas] =
-        useState(null);
+    const [lembretesTarefas, setLembretesTarefas] = useState(null);
 
     const [totalPrecosAlterados, setTotalPrecosAlterados] =
         useState(0);
@@ -868,7 +876,56 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
         }
     }
 
+    // Normaliza datas para o formato AAAA-MM-DD
+    function normalizarDataComanda(valor) {
+        if (!valor) return "";
 
+        const texto = String(valor).trim();
+
+        // Formato DD/MM/AAAA
+        const brasileira = texto.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+
+        if (brasileira) {
+            return `${brasileira[3]}-${brasileira[2]}-${brasileira[1]}`;
+        }
+
+        // Formato AAAA-MM-DD
+        const iso = texto.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+        if (iso) {
+            return `${iso[1]}-${iso[2]}-${iso[3]}`;
+        }
+
+        return "";
+    }
+
+    // Comandas filtradas pelo período selecionado
+    const comandasFiltradas = comandas.filter((comanda) => {
+        const dataComanda = normalizarDataComanda(comanda.data);
+
+        if (!dataComanda && (
+            filtroDataInicialComandas ||
+            filtroDataFinalComandas
+        )) {
+            return false;
+        }
+
+        if (
+            filtroDataInicialComandas &&
+            dataComanda < filtroDataInicialComandas
+        ) {
+            return false;
+        }
+
+        if (
+            filtroDataFinalComandas &&
+            dataComanda > filtroDataFinalComandas
+        ) {
+            return false;
+        }
+
+        return true;
+    });
     return (
         <>
             <header className={`per-header fade-in ${fade ? "show" : ""} header-full-anim`}>
@@ -902,8 +959,12 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
 
                 <div className="per-acoes">
                     <button
+                        type="button"
                         className="per-btn fechar-caixa"
                         onClick={() => {
+                            setErroFechamento("");
+                            setEtapaFechamento(0);
+                            setFechandoCaixa(false);
                             setAbrirFechamento(true);
                             carregarComandas();
                         }}
@@ -991,206 +1052,474 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                     <ModalQrcode qrcode={dados.qrcode} fechar={() => setSecaoAtiva(null)} />
                 )}
             </div>
+
             {abrirFechamento && (
-                <div className="modal-overlay">
-                    <div className="modal-fechamento">
+                <div
+                    className="ie-caixa-overlay"
+                    onMouseDown={(e) => {
+                        if (
+                            e.target === e.currentTarget &&
+                            !fechandoCaixa
+                        ) {
+                            setAbrirFechamento(false);
+                        }
+                    }}
+                >
+                    <section
+                        className="ie-caixa-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="ie-caixa-titulo"
+                    >
 
-                        {/* BOTÃO FECHAR MODAL */}
-                        <button
-                            className="modal-fechar"
-                            onClick={() => setAbrirFechamento(false)}
-                        >
-                            ✕
-                        </button>
+                        {/* CABEÇALHO DA EMPRESA */}
+                        <header className="ie-caixa-header">
 
-                        {/* BOTÃO FECHAR CAIXA */}
-                        {/* BOTÃO FECHAR CAIXA */}
-                        {!fechandoCaixa ? (
-                            <button
-                                className="per-btn fechar-caixa fechamento-acao-principal-ie"
-                                onClick={async () => {
+                            <div className="ie-caixa-identidade">
 
-                                    if (fechandoCaixa) return;
-
-                                    let intervaloEtapas = null;
-
-                                    try {
-
-                                        setFechandoCaixa(true);
-                                        setEtapaFechamento(1);
-
-                                        intervaloEtapas = setInterval(() => {
-                                            setEtapaFechamento(prev => {
-                                                if (prev >= 3) return prev;
-                                                return prev + 1;
-                                            });
-                                        }, 1400);
-
-                                        const token = localStorage.getItem("token");
-
-                                        const resp = await fetch(`${API_URL}/caixa/fechar`, {
-                                            method: "POST",
-                                            headers: {
-                                                Authorization: `Bearer ${token}`
-                                            }
-                                        });
-
-                                        if (!resp.ok) {
-
-                                            const erro = await resp.json();
-
-                                            throw new Error(
-                                                erro.detail || "Erro ao fechar caixa"
-                                            );
-                                        }
-
-                                        clearInterval(intervaloEtapas);
-
-                                        setEtapaFechamento(4);
-
-                                        await carregarComandas();
-
-                                        setTimeout(() => {
-                                            setFechandoCaixa(false);
-                                            setEtapaFechamento(0);
-                                        }, 1200);
-
-                                    } catch (erro) {
-
-                                        if (intervaloEtapas) {
-                                            clearInterval(intervaloEtapas);
-                                        }
-
-                                        setFechandoCaixa(false);
-                                        setEtapaFechamento(0);
-
-                                        alert(
-                                            erro.message || "Erro ao fechar caixa"
-                                        );
-                                    }
-                                }}
-                            >
-                                Fechar Caixa
-                            </button>
-                        ) : (
-
-                            <div className="fechamento-processando-ie">
-
-                                <div className="fechamento-spinner-area-ie">
-
-                                    <div className="fechamento-spinner-ie">
-                                        <div className="fechamento-spinner-centro-ie"></div>
-                                    </div>
-
+                                <div className="ie-caixa-logo">
+                                    {loja?.imagem ? (
+                                        <img
+                                            src={loja.imagem}
+                                            alt={loja?.loja || "Logo da empresa"}
+                                        />
+                                    ) : (
+                                        <span>
+                                            {(loja?.loja || "E").charAt(0).toUpperCase()}
+                                        </span>
+                                    )}
                                 </div>
 
-                                <div className="fechamento-processando-info-ie">
-
-                                    <strong className="fechamento-processando-titulo-ie">
-                                        {etapaFechamento === 4
-                                            ? "Caixa fechado com sucesso!"
-                                            : "Fechando o caixa..."}
-                                    </strong>
-
-                                    <span className="fechamento-processando-subtitulo-ie">
-                                        {etapaFechamento === 1 &&
-                                            "Conferindo as vendas realizadas..."}
-
-                                        {etapaFechamento === 2 &&
-                                            "Calculando os valores do fechamento..."}
-
-                                        {etapaFechamento === 3 &&
-                                            "Gerando a comanda do caixa..."}
-
-                                        {etapaFechamento === 4 &&
-                                            "Fechamento concluído e comanda registrada."}
+                                <div className="ie-caixa-empresa">
+                                    <span className="ie-caixa-sistema">
+                                        IRON EXECUTIONS
                                     </span>
 
+                                    <h2>
+                                        {loja?.loja || "Minha empresa"}
+                                    </h2>
+
+                                    <span className="ie-caixa-operador">
+                                        Operador: {dados?.nome_completo || "Usuário"}
+                                    </span>
                                 </div>
 
-                                <div className="fechamento-etapas-ie">
+                            </div>
 
-                                    <div
-                                        className={`fechamento-etapa-ie ${etapaFechamento >= 1 ? "ativa" : ""
-                                            }`}
+                            <button
+                                type="button"
+                                className="ie-caixa-fechar"
+                                onClick={() => {
+                                    if (!fechandoCaixa) {
+                                        setAbrirFechamento(false);
+                                        setErroFechamento("");
+                                        setEtapaFechamento(0);
+                                    }
+                                }}
+                                disabled={fechandoCaixa}
+                                aria-label="Fechar janela"
+                            >
+                                ×
+                            </button>
+
+                        </header>
+
+                        {/* IDENTIFICAÇÃO */}
+                        <div className="ie-caixa-titulo-area">
+
+                            <div>
+                                <span className="ie-caixa-etiqueta">
+                                    CONTROLE FINANCEIRO
+                                </span>
+
+                                <h3 id="ie-caixa-titulo">
+                                    Fechamento de caixa
+                                </h3>
+
+                                <p>
+                                    Confira os registros e finalize o movimento
+                                    financeiro da empresa.
+                                </p>
+                            </div>
+
+                            <div className="ie-caixa-status">
+                                <span className={`ie-caixa-status-indicador ${etapaFechamento === 4
+                                    ? "ie-caixa-status-sucesso"
+                                    : "ie-caixa-status-aberto"
+                                    }`} />
+
+                                {etapaFechamento === 4
+                                    ? "Finalizado"
+                                    : "Caixa em operação"}
+                            </div>
+
+                        </div>
+
+                        {/* RESUMO */}
+                        <div className="ie-caixa-resumo">
+
+                            <div className="ie-caixa-resumo-card">
+
+                                <div className="ie-caixa-resumo-icone">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <path
+                                            d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5v-11Z"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                        />
+                                        <path
+                                            d="M4 6h13M8 10h8M8 14h5"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+                                        />
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <span>Comandas registradas</span>
+                                    <strong>{comandas.length}</strong>
+                                </div>
+
+                            </div>
+
+                            <div className="ie-caixa-resumo-card">
+
+                                <div className="ie-caixa-resumo-icone ie-caixa-icone-data">
+                                    <svg viewBox="0 0 24 24" fill="none">
+                                        <rect
+                                            x="3"
+                                            y="5"
+                                            width="18"
+                                            height="16"
+                                            rx="3"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                        />
+                                        <path
+                                            d="M7 3v4M17 3v4M3 10h18"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            strokeLinecap="round"
+                                        />
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <span>Data do fechamento</span>
+                                    <strong>
+                                        {new Date().toLocaleDateString("pt-BR")}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        {/* LISTA DE COMANDAS */}
+                        <div className="ie-caixa-historico">
+
+                            <div className="ie-caixa-historico-header">
+
+                                <div>
+                                    <h4>Histórico de comandas</h4>
+                                    <p>Registros disponíveis para consulta</p>
+                                    <br />
+                                    <button
+                                        type="button"
+                                        className="ie-caixa-btn-principal"
+                                        disabled={fechandoCaixa}
+                                        onClick={async () => {
+
+                                            if (fechandoCaixa) return;
+
+                                            try {
+
+                                                setErroFechamento("");
+                                                setFechandoCaixa(true);
+                                                setEtapaFechamento(1);
+
+                                                const token = localStorage.getItem("token");
+
+                                                if (!token) {
+                                                    throw new Error(
+                                                        "Sua sessão expirou. Entre novamente."
+                                                    );
+                                                }
+
+                                                const resp = await fetch(
+                                                    `${API_URL}/caixa/fechar`,
+                                                    {
+                                                        method: "POST",
+                                                        headers: {
+                                                            Authorization: `Bearer ${token}`
+                                                        }
+                                                    }
+                                                );
+
+                                                const resultado = await resp.json()
+                                                    .catch(() => ({}));
+
+                                                if (!resp.ok) {
+                                                    throw new Error(
+                                                        resultado.detail ||
+                                                        resultado.mensagem ||
+                                                        "Erro ao fechar caixa."
+                                                    );
+                                                }
+
+                                                setEtapaFechamento(4);
+
+                                                await carregarComandas();
+
+                                            } catch (erro) {
+
+                                                console.error(
+                                                    "[FECHAMENTO CAIXA]",
+                                                    erro
+                                                );
+
+                                                setErroFechamento(
+                                                    erro.message ||
+                                                    "Ocorreu um erro inesperado."
+                                                );
+
+                                                setEtapaFechamento(0);
+
+                                            } finally {
+
+                                                setFechandoCaixa(false);
+
+                                            }
+
+                                        }}
                                     >
-                                        <span>1</span>
-                                        <small>Vendas</small>
-                                    </div>
 
-                                    <div
-                                        className={`fechamento-linha-ie ${etapaFechamento >= 2 ? "ativa" : ""
-                                            }`}
-                                    ></div>
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path
+                                                d="M5 12h14M13 6l6 6-6 6"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                            />
+                                        </svg>
 
-                                    <div
-                                        className={`fechamento-etapa-ie ${etapaFechamento >= 2 ? "ativa" : ""
-                                            }`}
-                                    >
-                                        <span>2</span>
-                                        <small>Valores</small>
-                                    </div>
+                                        Fechar caixa
 
-                                    <div
-                                        className={`fechamento-linha-ie ${etapaFechamento >= 3 ? "ativa" : ""
-                                            }`}
-                                    ></div>
+                                    </button>
+                                </div>
 
-                                    <div
-                                        className={`fechamento-etapa-ie ${etapaFechamento >= 3 ? "ativa" : ""
-                                            }`}
-                                    >
-                                        <span>3</span>
-                                        <small>Comanda</small>
-                                    </div>
+                                <span className="ie-caixa-contador">
+                                    {comandasFiltradas.length} de {comandas.length} registros
+                                </span>
 
-                                    <div
-                                        className={`fechamento-linha-ie ${etapaFechamento >= 4 ? "ativa" : ""
-                                            }`}
-                                    ></div>
+                            </div>
 
-                                    <div
-                                        className={`fechamento-etapa-ie ${etapaFechamento >= 4 ? "ativa concluida" : ""
-                                            }`}
-                                    >
+                            {/* FILTRO POR PERÍODO */}
+                            <div className="ie-caixa-filtros-data">
+                                <div className="ie-caixa-filtro-campo">
+                                    <label htmlFor="ie-caixa-data-inicial">De</label>
+                                    <input
+                                        id="ie-caixa-data-inicial"
+                                        type="date"
+                                        value={filtroDataInicialComandas}
+                                        max={filtroDataFinalComandas || undefined}
+                                        onChange={(e) => setFiltroDataInicialComandas(e.target.value)}
+                                        disabled={fechandoCaixa}
+                                    />
+                                </div>
+
+                                <div className="ie-caixa-filtro-campo">
+                                    <label htmlFor="ie-caixa-data-final">Até</label>
+                                    <input
+                                        id="ie-caixa-data-final"
+                                        type="date"
+                                        value={filtroDataFinalComandas}
+                                        min={filtroDataInicialComandas || undefined}
+                                        onChange={(e) => setFiltroDataFinalComandas(e.target.value)}
+                                        disabled={fechandoCaixa}
+                                    />
+                                </div>
+
+                                <button
+                                    type="button"
+                                    className="ie-caixa-filtro-limpar"
+                                    onClick={() => {
+                                        setFiltroDataInicialComandas("");
+                                        setFiltroDataFinalComandas("");
+                                    }}
+                                    disabled={
+                                        fechandoCaixa ||
+                                        (!filtroDataInicialComandas && !filtroDataFinalComandas)
+                                    }
+                                >
+                                    Limpar
+                                </button>
+                            </div>
+
+                            <div className="ie-caixa-lista">
+
+                                {comandasFiltradas.length === 0 ? (
+
+                                    <div className="ie-caixa-vazio">
+
+                                        <div className="ie-caixa-vazio-icone">
+                                            <svg viewBox="0 0 24 24" fill="none">
+                                                <path
+                                                    d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"
+                                                    stroke="currentColor"
+                                                    strokeWidth="1.6"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
+                                        </div>
+
+                                        <strong>
+                                            {comandas.length === 0
+                                                ? "Nenhuma comanda registrada"
+                                                : "Nenhuma comanda neste período"}
+                                        </strong>
+
                                         <span>
-                                            {etapaFechamento >= 4 ? "✓" : "4"}
+                                            {comandas.length === 0
+                                                ? "Quando houver registros, eles aparecerão aqui."
+                                                : "Altere as datas ou limpe os filtros para consultar outras comandas."}
                                         </span>
-                                        <small>Concluído</small>
+
                                     </div>
 
-                                </div>
+                                ) : (
 
-                                {etapaFechamento < 4 && (
-                                    <p className="fechamento-aviso-espera-ie">
-                                        Aguarde alguns instantes. Não feche esta janela enquanto o fechamento está sendo processado.
-                                    </p>
+                                    comandasFiltradas.map((c) => (
+
+                                        <button
+                                            type="button"
+                                            key={c.id}
+                                            className="ie-caixa-comanda"
+                                            onClick={() => {
+                                                if (c.link) {
+                                                    window.open(
+                                                        c.link,
+                                                        "_blank",
+                                                        "noopener,noreferrer"
+                                                    );
+                                                }
+                                            }}
+                                            disabled={!c.link}
+                                        >
+
+                                            <div className="ie-caixa-comanda-icone">
+                                                <svg viewBox="0 0 24 24" fill="none">
+                                                    <path
+                                                        d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+                                                        stroke="currentColor"
+                                                        strokeWidth="1.6"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                    <path
+                                                        d="M14 3v5h5M8 13h8M8 17h6"
+                                                        stroke="currentColor"
+                                                        strokeWidth="1.6"
+                                                        strokeLinecap="round"
+                                                    />
+                                                </svg>
+                                            </div>
+
+                                            <div className="ie-caixa-comanda-info">
+                                                <strong>Comanda #{c.id}</strong>
+                                                <span>
+                                                    {c.data || ""}
+                                                    {c.hora ? ` às ${c.hora}` : ""}
+                                                </span>
+                                            </div>
+
+                                            <span className="ie-caixa-comanda-abrir">
+                                                Abrir
+                                                <span>↗</span>
+                                            </span>
+
+                                        </button>
+
+                                    ))
+
                                 )}
 
                             </div>
-                        )}
 
-                        {/* LISTA DE COMANDAS */}
-                        <div className="lista-comandas">
-                            {comandas.length === 0 && (
-                                <p className="sem-comandas">Nenhuma comanda registrada</p>
-                            )}
-
-                            {comandas.map(c => (
-                                <div
-                                    key={c.id}
-                                    className="item-comanda"
-                                    onClick={() => window.open(c.link, "_blank")}
-                                >
-                                    <strong>Comanda</strong>
-                                    <span>{c.data} {c.hora}</span>
-                                </div>
-                            ))}
                         </div>
 
-                    </div>
+                        {/* PROCESSAMENTO */}
+                        {(fechandoCaixa || etapaFechamento === 4) && (
+                            <div className="ie-caixa-processamento">
+
+                                {etapaFechamento === 4 ? (
+
+                                    <div className="ie-caixa-sucesso-icone">
+                                        ✓
+                                    </div>
+
+                                ) : (
+
+                                    <div className="ie-caixa-spinner" />
+
+                                )}
+
+                                <div>
+                                    <strong>
+                                        {etapaFechamento === 4
+                                            ? "Caixa fechado com sucesso!"
+                                            : "Processando fechamento..."}
+                                    </strong>
+
+                                    <span>
+                                        {etapaFechamento === 4
+                                            ? "O fechamento foi confirmado pelo servidor."
+                                            : "Aguarde a confirmação da operação."}
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        )}
+
+                        {/* ERRO */}
+                        {erroFechamento && (
+
+                            <div className="ie-caixa-erro">
+                                <strong>Não foi possível fechar o caixa</strong>
+                                <span>{erroFechamento}</span>
+                            </div>
+
+                        )}
+
+                        {/* RODAPÉ */}
+                        <footer className="ie-caixa-footer">
+
+                            <div className="ie-caixa-seguranca">
+
+
+
+                            </div>
+
+                            {etapaFechamento === 4 ? (
+
+                                <></>
+
+                            ) : (
+
+                                <></>
+
+                            )}
+
+                        </footer>
+
+                    </section>
                 </div>
             )}
+
+
             {abrirLembretesTarefas && lembretesTarefas && (
 
                 <ModalLembretesTarefas
