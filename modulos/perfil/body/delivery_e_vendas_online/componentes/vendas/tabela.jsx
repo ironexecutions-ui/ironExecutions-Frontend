@@ -950,6 +950,7 @@ export default function Tabela() {
     // EMITIR NF-e MODELO 55 DIRETAMENTE PELO PEDIDO
     // ========================================================
 
+
     const emitirNotaFiscalPedido = async (pedido) => {
 
         if (!pedido?.id || emitindoNotaFiscalId !== null) {
@@ -977,6 +978,59 @@ export default function Tabela() {
                 throw new Error("Sessão não encontrada. Faça login novamente.");
             }
 
+            // ================================================
+            // OBTER DADOS DO DESTINATÁRIO
+            // ================================================
+
+            const cliente = pedido.cliente || {};
+
+            const destinatario = {
+                nome: pedido.nome_cliente || "",
+                documento: cliente.cpf_cnpj || "",
+                email: cliente.email || null,
+                telefone: cliente.whatsapp || null,
+                inscricao_estadual: null,
+                indicador_inscricao_estadual: "9",
+
+                cep: String(cliente.cep || "").replace(/\D/g, ""),
+                logradouro: cliente.rua_avenida || "",
+                numero: String(cliente.numero || ""),
+                complemento: cliente.complemento || null,
+                bairro: cliente.bairro || "",
+
+                codigo_municipio: "",
+                municipio: cliente.cidade || "",
+                uf: cliente.uf || ""
+            };
+
+            // ================================================
+            // VALIDAR DADOS ESSENCIAIS
+            // ================================================
+
+            const camposObrigatorios = [
+                ["nome", destinatario.nome],
+                ["CPF/CNPJ", destinatario.documento],
+                ["CEP", destinatario.cep],
+                ["logradouro", destinatario.logradouro],
+                ["número", destinatario.numero],
+                ["bairro", destinatario.bairro],
+                ["município", destinatario.municipio]
+            ];
+
+            const camposFaltando = camposObrigatorios
+                .filter(([campo, valor]) => !String(valor || "").trim())
+                .map(([campo]) => campo);
+
+            if (camposFaltando.length > 0) {
+                throw new Error(
+                    `Dados do destinatário incompletos: ${camposFaltando.join(", ")}.`
+                );
+            }
+
+            // ================================================
+            // EMITIR NF-e MODELO 55
+            // ================================================
+
             const resposta = await fetch(
                 `${API_URL}/vendas/${pedido.id}/emitir-nfe`,
                 {
@@ -984,7 +1038,8 @@ export default function Tabela() {
                     headers: {
                         Authorization: `Bearer ${token}`,
                         "Content-Type": "application/json"
-                    }
+                    },
+                    body: JSON.stringify(destinatario)
                 }
             );
 
@@ -999,10 +1054,6 @@ export default function Tabela() {
             if (!resposta.ok) {
 
                 const detalhe = dados?.detail;
-
-                // ====================================================
-                // IDENTIFICAR ERROS RELACIONADOS AOS PRODUTOS
-                // ====================================================
 
                 const textoErro = JSON.stringify({
                     detalhe,
@@ -1048,13 +1099,7 @@ export default function Tabela() {
                         textoErro.includes(palavra)
                     );
 
-                setErroNotaFiscalProdutos(
-                    erroRelacionadoProduto
-                );
-
-                // ====================================================
-                // EXTRAIR MENSAGEM DO ERRO
-                // ====================================================
+                setErroNotaFiscalProdutos(erroRelacionadoProduto);
 
                 const mensagem =
                     typeof detalhe === "string"
@@ -1072,9 +1117,9 @@ export default function Tabela() {
                 throw new Error(mensagem);
             }
 
-            // ====================================================
+            // ================================================
             // EMISSÃO CONCLUÍDA
-            // ====================================================
+            // ================================================
 
             const chaveAcesso =
                 dados?.chave_acesso ||
@@ -1085,12 +1130,10 @@ export default function Tabela() {
             const chaveNormalizada = String(chaveAcesso).replace(/\D/g, "");
 
             if (chaveNormalizada) {
-
                 sessionStorage.setItem(
                     `ironstore_nfe_chave_${pedido.id}`,
                     chaveNormalizada
                 );
-
             }
 
             setNotasFiscaisPedidos(atuais => ({
@@ -1137,6 +1180,7 @@ export default function Tabela() {
         }
 
     };
+
 
     const copiarChaveAcessoNota = async (pedidoId, chave) => {
         if (!chave) return;
