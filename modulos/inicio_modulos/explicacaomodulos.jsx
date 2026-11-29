@@ -525,7 +525,7 @@ export default function ExplicacaoModulos() {
                             </span>
                         </div>
 
-                        <h3>Mais 5 GB</h3>
+                        <h3>Mais 2 GB</h3>
 
                         <div className="iron-plano-preco">
                             <strong>R$ 62,90</strong>
@@ -533,7 +533,7 @@ export default function ExplicacaoModulos() {
                         </div>
 
                         <div className="iron-plano-capacidade iron-plano-capacidade-azul">
-                            <strong>+5 GB</strong>
+                            <strong>+2 GB</strong>
                             <span>por contratação</span>
                         </div>
 
@@ -545,7 +545,7 @@ export default function ExplicacaoModulos() {
                         <ul>
                             <li>Pagamento avulso</li>
 
-                            <li>Pacote adicional de 5 GB</li>
+                            <li>Pacote adicional de 2 GB</li>
                             <li>Ampliação do espaço disponível</li>
                             <li>Contrate conforme sua necessidade</li>
                         </ul>
@@ -586,7 +586,7 @@ export default function ExplicacaoModulos() {
                         <ul>
                             <li>Armazenamento ilimitado</li>
                             <li>Mensalidade de R$ 97,90</li>
-                            <li>Sem contratação de pacotes de 5 GB</li>
+                            <li>Sem contratação de pacotes de 2 GB</li>
                         </ul>
 
                         <div className="iron-plano-rodape">
@@ -598,7 +598,7 @@ export default function ExplicacaoModulos() {
                 <div className="iron-planos-aviso">
                     <strong>Importante sobre a mudança para o ilimitado</strong>
                     <p>
-                        Se sua empresa contratar pacotes adicionais de 5 GB
+                        Se sua empresa contratar pacotes adicionais de 2 GB
                         e posteriormente optar pelo espaço ilimitado,
                         os valores pagos anteriormente pelos pacotes
                         adicionais não serão devolvidos, reembolsados
@@ -676,7 +676,7 @@ export default function ExplicacaoModulos() {
                     <div>
                         <strong>Expansão opcional</strong>
                         <p>
-                            Cada pacote adicional de 5 GB custa R$ 62,90.
+                            Cada pacote adicional de 2 GB custa R$ 62,90.
                             O espaço ilimitado custa R$ 97,90 por mês.
                         </p>
                     </div>

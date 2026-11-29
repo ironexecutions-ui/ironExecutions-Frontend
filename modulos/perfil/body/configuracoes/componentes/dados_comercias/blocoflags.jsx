@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 import { URL } from "../../../url";
@@ -18,6 +19,10 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
         Number(dados?.promocoes || 0)
     );
 
+    const [fechamentoLocal, setFechamentoLocal] = useState(
+        dados?.fechamento || "comanda"
+    );
+
     /*
     =========================================================
     SINCRONIZAR DADOS RECEBIDOS
@@ -26,22 +31,16 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
 
     useEffect(() => {
 
-        setConverteLocal(
-            Number(dados?.converte || 0)
-        );
-
-        setCambioLocal(
-            Number(dados?.cambio || 0)
-        );
-
-        setPromocoesLocal(
-            Number(dados?.promocoes || 0)
-        );
+        setConverteLocal(Number(dados?.converte || 0));
+        setCambioLocal(Number(dados?.cambio || 0));
+        setPromocoesLocal(Number(dados?.promocoes || 0));
+        setFechamentoLocal(dados?.fechamento || "comanda");
 
     }, [
         dados?.converte,
         dados?.cambio,
-        dados?.promocoes
+        dados?.promocoes,
+        dados?.fechamento
     ]);
 
     /*
@@ -60,12 +59,10 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                 `${URL}/comercio/cambio`,
                 {
                     method: "PUT",
-
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${token}`
                     },
-
                     body: JSON.stringify({
                         converte: novoConverte,
                         cambio: novoCambio
@@ -77,28 +74,19 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
 
                 const erro = await resposta.json().catch(() => null);
 
-                console.log(
-                    "Erro ao atualizar câmbio:",
-                    erro
-                );
+                console.log("Erro ao atualizar câmbio:", erro);
 
                 return;
             }
 
-            console.log(
-                "[CONFIGURAÇÕES] Câmbio atualizado:",
-                {
-                    converte: novoConverte,
-                    cambio: novoCambio
-                }
-            );
+            console.log("[CONFIGURAÇÕES] Câmbio atualizado:", {
+                converte: novoConverte,
+                cambio: novoCambio
+            });
 
         } catch (e) {
 
-            console.log(
-                "Erro ao atualizar câmbio",
-                e
-            );
+            console.log("Erro ao atualizar câmbio", e);
 
         }
 
@@ -120,12 +108,10 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                 `${URL}/comercio/promocoes`,
                 {
                     method: "PUT",
-
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${token}`
                     },
-
                     body: JSON.stringify({
                         promocoes: novoValor
                     })
@@ -136,27 +122,18 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
 
                 const erro = await resposta.json().catch(() => null);
 
-                console.log(
-                    "Erro ao atualizar promoções:",
-                    erro
-                );
+                console.log("Erro ao atualizar promoções:", erro);
 
                 return false;
             }
 
-            console.log(
-                "[CONFIGURAÇÕES] Promoções atualizadas:",
-                novoValor
-            );
+            console.log("[CONFIGURAÇÕES] Promoções atualizadas:", novoValor);
 
             return true;
 
         } catch (e) {
 
-            console.log(
-                "Erro ao atualizar promoções",
-                e
-            );
+            console.log("Erro ao atualizar promoções", e);
 
             return false;
 
@@ -174,21 +151,92 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
 
         const valorAnterior = promocoesLocal;
 
-        const novoValor = Number(
-            e.target.value
-        );
+        const novoValor = Number(e.target.value);
 
         setPromocoesLocal(novoValor);
 
-        const sucesso = await atualizarPromocoes(
-            novoValor
-        );
+        const sucesso = await atualizarPromocoes(novoValor);
+
+        if (!sucesso) {
+            setPromocoesLocal(valorAnterior);
+        }
+
+    }
+
+    /*
+    =========================================================
+    ATUALIZAR TIPO DE FECHAMENTO
+    =========================================================
+    */
+
+    async function atualizarFechamento(novoValor) {
+
+        try {
+
+            const token = localStorage.getItem("token");
+
+            const resposta = await fetch(
+                `${URL}/comercio/fechamento`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        fechamento: novoValor
+                    })
+                }
+            );
+
+            if (!resposta.ok) {
+
+                const erro = await resposta.json().catch(() => null);
+
+                console.log(
+                    "Erro ao atualizar tipo de fechamento:",
+                    erro
+                );
+
+                return false;
+            }
+
+            console.log(
+                "[CONFIGURAÇÕES] Tipo de fechamento atualizado:",
+                novoValor
+            );
+
+            return true;
+
+        } catch (e) {
+
+            console.log("Erro ao atualizar tipo de fechamento:", e);
+
+            return false;
+
+        }
+
+    }
+
+    /*
+    =========================================================
+    ALTERAR TIPO DE FECHAMENTO
+    =========================================================
+    */
+
+    async function handleFechamentoChange(e) {
+
+        const valorAnterior = fechamentoLocal;
+
+        const novoValor = e.target.value;
+
+        setFechamentoLocal(novoValor);
+
+        const sucesso = await atualizarFechamento(novoValor);
 
         if (!sucesso) {
 
-            setPromocoesLocal(
-                valorAnterior
-            );
+            setFechamentoLocal(valorAnterior);
 
         }
 
@@ -221,13 +269,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         onChange={handlePromocoesChange}
                     >
 
-                        <option value={0}>
-                            Não
-                        </option>
-
-                        <option value={1}>
-                            Sim
-                        </option>
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
 
                     </select>
 
@@ -249,9 +292,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         value={converteLocal}
                         onChange={e => {
 
-                            const valor = Number(
-                                e.target.value
-                            );
+                            const valor = Number(e.target.value);
 
                             setConverteLocal(valor);
 
@@ -263,13 +304,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         }}
                     >
 
-                        <option value={0}>
-                            Não
-                        </option>
-
-                        <option value={1}>
-                            Sim
-                        </option>
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
 
                     </select>
 
@@ -295,9 +331,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             value={cambioLocal}
                             onChange={e => {
 
-                                const valor = Number(
-                                    e.target.value
-                                );
+                                const valor = Number(e.target.value);
 
                                 setCambioLocal(valor);
 
@@ -335,17 +369,13 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         }
                     >
 
-                        <option value={0}>
-                            Não
-                        </option>
-
-                        <option value={1}>
-                            Sim
-                        </option>
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
 
                     </select>
 
                 </div>
+
                 {/* ================= PARCERIAS ================= */}
 
                 <div className="bf-item">
@@ -371,11 +401,14 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             )
                         }
                     >
+
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
+
                     </select>
 
                 </div>
+
                 {/* ================= COMANDA ================= */}
 
                 <div className="bf-item">
@@ -398,12 +431,40 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         }
                     >
 
-                        <option value={0}>
-                            Inativo
+                        <option value={0}>Inativo</option>
+                        <option value={1}>Ativo</option>
+
+                    </select>
+
+                </div>
+
+                {/* ================= TIPO DE FECHAMENTO ================= */}
+
+                <div className="bf-item">
+
+                    <label
+                        className="bf-label"
+                        htmlFor="bf-tipo-fechamento"
+                    >
+                        Tipo de fechamento
+                    </label>
+
+                    <br />
+
+                    <select
+                        id="bf-tipo-fechamento"
+                        className="bf-select bf-select-fechamento"
+                        disabled={!podeEditar}
+                        value={fechamentoLocal}
+                        onChange={handleFechamentoChange}
+                    >
+
+                        <option value="comanda">
+                            Comanda
                         </option>
 
-                        <option value={1}>
-                            Ativo
+                        <option value="documento">
+                            Documento
                         </option>
 
                     </select>
@@ -432,13 +493,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         }
                     >
 
-                        <option value={0}>
-                            Não
-                        </option>
-
-                        <option value={1}>
-                            Sim
-                        </option>
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
 
                     </select>
 
