@@ -5,6 +5,7 @@ import ModalQrcode from "./modals/modaqrcode";
 import { API_URL } from "../../../config";
 import ModalLembretesTarefas from "./modals/tarefas";
 import "./headerperfil.css";
+import "./fechamento.css";
 export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) {
     const [eventoInstalacao, setEventoInstalacao] = useState(null);
     const [confirmarLogout, setConfirmarLogout] = useState(false);
@@ -1053,9 +1054,10 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                 )}
             </div>
 
+
             {abrirFechamento && (
                 <div
-                    className="ie-caixa-overlay"
+                    className="iron-cash-closing-overlay"
                     onMouseDown={(e) => {
                         if (
                             e.target === e.currentTarget &&
@@ -1066,18 +1068,18 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                     }}
                 >
                     <section
-                        className="ie-caixa-modal"
+                        className="iron-cash-closing-modal"
                         role="dialog"
                         aria-modal="true"
-                        aria-labelledby="ie-caixa-titulo"
+                        aria-labelledby="iron-cash-closing-title"
                     >
 
                         {/* CABEÇALHO DA EMPRESA */}
-                        <header className="ie-caixa-header">
+                        <header className="iron-cash-closing-header">
 
-                            <div className="ie-caixa-identidade">
+                            <div className="iron-cash-closing-brand">
 
-                                <div className="ie-caixa-logo">
+                                <div className="iron-cash-closing-brand-logo">
                                     {loja?.imagem ? (
                                         <img
                                             src={loja.imagem}
@@ -1090,8 +1092,9 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                     )}
                                 </div>
 
-                                <div className="ie-caixa-empresa">
-                                    <span className="ie-caixa-sistema">
+                                <div className="iron-cash-closing-brand-info">
+
+                                    <span className="iron-cash-closing-system-name">
                                         IRON EXECUTIONS
                                     </span>
 
@@ -1099,16 +1102,17 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                         {loja?.loja || "Minha empresa"}
                                     </h2>
 
-                                    <span className="ie-caixa-operador">
+                                    <span className="iron-cash-closing-operator">
                                         Operador: {dados?.nome_completo || "Usuário"}
                                     </span>
+
                                 </div>
 
                             </div>
 
                             <button
                                 type="button"
-                                className="ie-caixa-fechar"
+                                className="iron-cash-closing-close"
                                 onClick={() => {
                                     if (!fechandoCaixa) {
                                         setAbrirFechamento(false);
@@ -1125,14 +1129,15 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                         </header>
 
                         {/* IDENTIFICAÇÃO */}
-                        <div className="ie-caixa-titulo-area">
+                        <div className="iron-cash-closing-intro">
 
-                            <div>
-                                <span className="ie-caixa-etiqueta">
+                            <div className="iron-cash-closing-intro-content">
+
+                                <span className="iron-cash-closing-eyebrow">
                                     CONTROLE FINANCEIRO
                                 </span>
 
-                                <h3 id="ie-caixa-titulo">
+                                <h3 id="iron-cash-closing-title">
                                     Fechamento de caixa
                                 </h3>
 
@@ -1140,27 +1145,32 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                     Confira os registros e finalize o movimento
                                     financeiro da empresa.
                                 </p>
+
                             </div>
 
-                            <div className="ie-caixa-status">
-                                <span className={`ie-caixa-status-indicador ${etapaFechamento === 4
-                                    ? "ie-caixa-status-sucesso"
-                                    : "ie-caixa-status-aberto"
-                                    }`} />
+                            <div className="iron-cash-closing-status">
+
+                                <span
+                                    className={`iron-cash-closing-status-dot ${etapaFechamento === 4
+                                        ? "iron-cash-closing-status-dot-success"
+                                        : "iron-cash-closing-status-dot-open"
+                                        }`}
+                                />
 
                                 {etapaFechamento === 4
                                     ? "Finalizado"
                                     : "Caixa em operação"}
+
                             </div>
 
                         </div>
 
                         {/* RESUMO */}
-                        <div className="ie-caixa-resumo">
+                        <div className="iron-cash-closing-summary">
 
-                            <div className="ie-caixa-resumo-card">
+                            <div className="iron-cash-closing-summary-card">
 
-                                <div className="ie-caixa-resumo-icone">
+                                <div className="iron-cash-closing-summary-icon">
                                     <svg viewBox="0 0 24 24" fill="none">
                                         <path
                                             d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 1 4 16.5v-11Z"
@@ -1176,16 +1186,16 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                     </svg>
                                 </div>
 
-                                <div>
+                                <div className="iron-cash-closing-summary-details">
                                     <span>Comandas registradas</span>
                                     <strong>{comandas.length}</strong>
                                 </div>
 
                             </div>
 
-                            <div className="ie-caixa-resumo-card">
+                            <div className="iron-cash-closing-summary-card">
 
-                                <div className="ie-caixa-resumo-icone ie-caixa-icone-data">
+                                <div className="iron-cash-closing-summary-icon iron-cash-closing-summary-icon-date">
                                     <svg viewBox="0 0 24 24" fill="none">
                                         <rect
                                             x="3"
@@ -1205,7 +1215,7 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                     </svg>
                                 </div>
 
-                                <div>
+                                <div className="iron-cash-closing-summary-details">
                                     <span>Data do fechamento</span>
                                     <strong>
                                         {new Date().toLocaleDateString("pt-BR")}
@@ -1216,18 +1226,24 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
 
                         </div>
 
-                        {/* LISTA DE COMANDAS */}
-                        <div className="ie-caixa-historico">
+                        {/* HISTÓRICO DE COMANDAS */}
+                        <div className="iron-cash-closing-history">
 
-                            <div className="ie-caixa-historico-header">
+                            <div className="iron-cash-closing-history-header">
 
-                                <div>
+                                <div className="iron-cash-closing-history-heading">
+
                                     <h4>Histórico de comandas</h4>
-                                    <p>Registros disponíveis para consulta</p>
+
+                                    <p>
+                                        Registros disponíveis para consulta
+                                    </p>
+
                                     <br />
+
                                     <button
                                         type="button"
-                                        className="ie-caixa-btn-principal"
+                                        className="iron-cash-closing-action-primary"
                                         disabled={fechandoCaixa}
                                         onClick={async () => {
 
@@ -1308,43 +1324,55 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                         Fechar caixa
 
                                     </button>
+
                                 </div>
 
-                                <span className="ie-caixa-contador">
+                                <span className="iron-cash-closing-record-counter">
                                     {comandasFiltradas.length} de {comandas.length} registros
                                 </span>
 
                             </div>
 
                             {/* FILTRO POR PERÍODO */}
-                            <div className="ie-caixa-filtros-data">
-                                <div className="ie-caixa-filtro-campo">
-                                    <label htmlFor="ie-caixa-data-inicial">De</label>
+                            <div className="iron-cash-closing-date-filters">
+
+                                <div className="iron-cash-closing-date-field">
+
+                                    <label htmlFor="iron-cash-closing-date-start">
+                                        De
+                                    </label>
+
                                     <input
-                                        id="ie-caixa-data-inicial"
+                                        id="iron-cash-closing-date-start"
                                         type="date"
                                         value={filtroDataInicialComandas}
                                         max={filtroDataFinalComandas || undefined}
                                         onChange={(e) => setFiltroDataInicialComandas(e.target.value)}
                                         disabled={fechandoCaixa}
                                     />
+
                                 </div>
 
-                                <div className="ie-caixa-filtro-campo">
-                                    <label htmlFor="ie-caixa-data-final">Até</label>
+                                <div className="iron-cash-closing-date-field">
+
+                                    <label htmlFor="iron-cash-closing-date-end">
+                                        Até
+                                    </label>
+
                                     <input
-                                        id="ie-caixa-data-final"
+                                        id="iron-cash-closing-date-end"
                                         type="date"
                                         value={filtroDataFinalComandas}
                                         min={filtroDataInicialComandas || undefined}
                                         onChange={(e) => setFiltroDataFinalComandas(e.target.value)}
                                         disabled={fechandoCaixa}
                                     />
+
                                 </div>
 
                                 <button
                                     type="button"
-                                    className="ie-caixa-filtro-limpar"
+                                    className="iron-cash-closing-filter-clear"
                                     onClick={() => {
                                         setFiltroDataInicialComandas("");
                                         setFiltroDataFinalComandas("");
@@ -1356,15 +1384,17 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                 >
                                     Limpar
                                 </button>
+
                             </div>
 
-                            <div className="ie-caixa-lista">
+                            {/* LISTA */}
+                            <div className="iron-cash-closing-record-list">
 
                                 {comandasFiltradas.length === 0 ? (
 
-                                    <div className="ie-caixa-vazio">
+                                    <div className="iron-cash-closing-empty">
 
-                                        <div className="ie-caixa-vazio-icone">
+                                        <div className="iron-cash-closing-empty-icon">
                                             <svg viewBox="0 0 24 24" fill="none">
                                                 <path
                                                     d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"
@@ -1397,7 +1427,7 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                         <button
                                             type="button"
                                             key={c.id}
-                                            className="ie-caixa-comanda"
+                                            className="iron-cash-closing-record"
                                             onClick={() => {
                                                 if (c.link) {
                                                     window.open(
@@ -1410,7 +1440,7 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                             disabled={!c.link}
                                         >
 
-                                            <div className="ie-caixa-comanda-icone">
+                                            <div className="iron-cash-closing-record-icon">
                                                 <svg viewBox="0 0 24 24" fill="none">
                                                     <path
                                                         d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
@@ -1427,15 +1457,18 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                                 </svg>
                                             </div>
 
-                                            <div className="ie-caixa-comanda-info">
+                                            <div className="iron-cash-closing-record-info">
+
                                                 <strong>Comanda #{c.id}</strong>
+
                                                 <span>
                                                     {c.data || ""}
                                                     {c.hora ? ` às ${c.hora}` : ""}
                                                 </span>
+
                                             </div>
 
-                                            <span className="ie-caixa-comanda-abrir">
+                                            <span className="iron-cash-closing-record-open">
                                                 Abrir
                                                 <span>↗</span>
                                             </span>
@@ -1452,21 +1485,23 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
 
                         {/* PROCESSAMENTO */}
                         {(fechandoCaixa || etapaFechamento === 4) && (
-                            <div className="ie-caixa-processamento">
+
+                            <div className="iron-cash-closing-processing">
 
                                 {etapaFechamento === 4 ? (
 
-                                    <div className="ie-caixa-sucesso-icone">
+                                    <div className="iron-cash-closing-success-icon">
                                         ✓
                                     </div>
 
                                 ) : (
 
-                                    <div className="ie-caixa-spinner" />
+                                    <div className="iron-cash-closing-spinner" />
 
                                 )}
 
-                                <div>
+                                <div className="iron-cash-closing-processing-info">
+
                                     <strong>
                                         {etapaFechamento === 4
                                             ? "Caixa fechado com sucesso!"
@@ -1478,6 +1513,7 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                                             ? "O fechamento foi confirmado pelo servidor."
                                             : "Aguarde a confirmação da operação."}
                                     </span>
+
                                 </div>
 
                             </div>
@@ -1487,19 +1523,22 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                         {/* ERRO */}
                         {erroFechamento && (
 
-                            <div className="ie-caixa-erro">
-                                <strong>Não foi possível fechar o caixa</strong>
+                            <div className="iron-cash-closing-error">
+
+                                <strong>
+                                    Não foi possível fechar o caixa
+                                </strong>
+
                                 <span>{erroFechamento}</span>
+
                             </div>
 
                         )}
 
                         {/* RODAPÉ */}
-                        <footer className="ie-caixa-footer">
+                        <footer className="iron-cash-closing-footer">
 
-                            <div className="ie-caixa-seguranca">
-
-
+                            <div className="iron-cash-closing-security">
 
                             </div>
 
@@ -1518,6 +1557,7 @@ export default function HeaderPerfil({ minimizado, setMinimizado, refreshKey }) 
                     </section>
                 </div>
             )}
+
 
 
             {abrirLembretesTarefas && lembretesTarefas && (

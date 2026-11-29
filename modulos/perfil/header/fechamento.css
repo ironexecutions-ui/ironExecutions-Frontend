@@ -1,0 +1,1367 @@
+/* ============================================================
+   IRON EXECUTIONS
+   MÓDULO: FECHAMENTO DE CAIXA
+   DESIGN SYSTEM FINANCEIRO PREMIUM
+   PRIORIDADE CSS: !important
+============================================================ */
+
+
+/* ============================================================
+   01. IDENTIDADE VISUAL
+============================================================ */
+
+.iron-cash-closing-overlay {
+    --icc-navy: #102b4e;
+    --icc-navy-dark: #091d36;
+    --icc-blue: #1d4775;
+    --icc-blue-soft: #eaf1f8;
+
+    --icc-orange: #ef8b24;
+    --icc-orange-dark: #d96b10;
+    --icc-orange-soft: #fff3e4;
+
+    --icc-yellow: #f3c64e;
+    --icc-yellow-soft: #fff9e7;
+
+    --icc-white: #ffffff;
+    --icc-gray-50: #fafbfd;
+    --icc-gray-100: #f3f5f8;
+    --icc-gray-200: #e6eaf0;
+    --icc-gray-300: #d6dde7;
+    --icc-gray-500: #718096;
+    --icc-gray-700: #3e4b5e;
+
+    --icc-black: #172334;
+    --icc-green: #16845a;
+    --icc-green-soft: #e8f7ef;
+    --icc-red: #c94343;
+
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 999999 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 20px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background:
+        radial-gradient(circle at 15% 15%, rgba(239, 139, 36, .10), transparent 35%),
+        rgba(8, 22, 40, .76) !important;
+
+    backdrop-filter: blur(9px) !important;
+    -webkit-backdrop-filter: blur(9px) !important;
+
+    animation: icc-overlay-appear .3s ease !important;
+}
+
+
+/* ============================================================
+   02. MODAL PRINCIPAL E SCROLL
+============================================================ */
+
+.iron-cash-closing-modal {
+    position: relative !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    max-width: 1050px !important;
+
+    height: auto !important;
+    max-height: calc(100vh - 40px) !important;
+    max-height: calc(100dvh - 40px) !important;
+
+    min-height: 0 !important;
+
+    flex: 0 0 auto !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid rgba(255, 255, 255, .8) !important;
+    border-radius: 20px !important;
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, .30),
+        0 8px 24px rgba(8, 29, 54, .12) !important;
+
+    color: #172334 !important;
+
+    animation: icc-modal-appear .38s cubic-bezier(.2, .8, .2, 1) !important;
+
+    scrollbar-width: thin !important;
+    scrollbar-color: #e58a2a #edf0f4 !important;
+
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+/* Scrollbar Chrome, Edge e Safari */
+
+.iron-cash-closing-modal::-webkit-scrollbar {
+    width: 9px !important;
+}
+
+.iron-cash-closing-modal::-webkit-scrollbar-track {
+    background: #edf0f4 !important;
+    border-radius: 20px !important;
+}
+
+.iron-cash-closing-modal::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f2ae55, #d97719) !important;
+    border: 2px solid #edf0f4 !important;
+    border-radius: 20px !important;
+}
+
+.iron-cash-closing-modal::-webkit-scrollbar-thumb:hover {
+    background: #c96b13 !important;
+}
+
+
+/* ============================================================
+   03. CABEÇALHO
+============================================================ */
+
+.iron-cash-closing-header {
+    position: relative !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-shrink: 0 !important;
+
+    min-height: 105px !important;
+    padding: 22px 30px !important;
+
+    background: linear-gradient(115deg,
+            #ffffff 0%,
+            #f8fafc 65%,
+            #fff8ef 100%) !important;
+
+    border-bottom: 1px solid #e6eaf0 !important;
+}
+
+.iron-cash-closing-header::after {
+    content: "" !important;
+
+    position: absolute !important;
+    bottom: -1px !important;
+    left: 30px !important;
+
+    width: 110px !important;
+    height: 3px !important;
+
+    background: linear-gradient(90deg,
+            #ef8b24,
+            #f3c64e) !important;
+
+    border-radius: 5px 5px 0 0 !important;
+}
+
+.iron-cash-closing-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+
+    min-width: 0 !important;
+}
+
+.iron-cash-closing-brand-logo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 64px !important;
+    height: 64px !important;
+    flex-shrink: 0 !important;
+
+    overflow: hidden !important;
+
+    background: linear-gradient(145deg, #173d67, #0b203c) !important;
+
+    border: 3px solid #e8edf3 !important;
+    border-radius: 16px !important;
+
+    box-shadow:
+        0 5px 14px rgba(16, 43, 78, .18),
+        0 0 0 3px rgba(239, 139, 36, .10) !important;
+}
+
+.iron-cash-closing-brand-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+.iron-cash-closing-brand-logo span {
+    color: #ffffff !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-brand-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+
+.iron-cash-closing-system-name {
+    color: #d96b10 !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+}
+
+.iron-cash-closing-brand-info h2 {
+    margin: 0 !important;
+    color: #102b4e !important;
+    font-size: 20px !important;
+    font-weight: 850 !important;
+    letter-spacing: -.5px !important;
+    overflow-wrap: anywhere !important;
+}
+
+.iron-cash-closing-operator {
+    color: #718096 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+}
+
+.iron-cash-closing-close {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 39px !important;
+    height: 39px !important;
+    flex-shrink: 0 !important;
+
+    background: #f1f3f6 !important;
+    border: 1px solid #e2e6ec !important;
+    border-radius: 11px !important;
+
+    color: #667387 !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+    transition: all .25s ease !important;
+}
+
+.iron-cash-closing-close:hover:not(:disabled) {
+    color: #ffffff !important;
+    background: #c94343 !important;
+    border-color: #c94343 !important;
+    transform: rotate(90deg) !important;
+    box-shadow: 0 5px 14px rgba(201, 67, 67, .22) !important;
+}
+
+.iron-cash-closing-close:disabled {
+    opacity: .4 !important;
+    cursor: not-allowed !important;
+}
+
+
+/* ============================================================
+   04. IDENTIFICAÇÃO E STATUS
+============================================================ */
+
+.iron-cash-closing-intro {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+
+    flex-shrink: 0 !important;
+
+    padding: 26px 30px 22px !important;
+
+    background: #ffffff !important;
+}
+
+.iron-cash-closing-intro-content {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+}
+
+.iron-cash-closing-eyebrow {
+    display: inline-flex !important;
+    align-items: center !important;
+
+    width: fit-content !important;
+
+    padding: 5px 10px !important;
+
+    color: #b96814 !important;
+    background: #fff3e4 !important;
+
+    border: 1px solid #f8d7b0 !important;
+    border-radius: 5px !important;
+
+    font-size: 9px !important;
+    font-weight: 900 !important;
+    letter-spacing: 1.5px !important;
+}
+
+.iron-cash-closing-intro h3 {
+    margin: 0 !important;
+    color: #102b4e !important;
+    font-size: 26px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.8px !important;
+}
+
+.iron-cash-closing-intro p {
+    margin: 0 !important;
+    color: #718096 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.6 !important;
+}
+
+.iron-cash-closing-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    padding: 11px 15px !important;
+
+    background: #f1f8f4 !important;
+    border: 1px solid #d5ecdd !important;
+    border-radius: 9px !important;
+
+    color: #23784d !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+
+.iron-cash-closing-status-dot {
+    width: 9px !important;
+    height: 9px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50% !important;
+}
+
+.iron-cash-closing-status-dot-open {
+    background: #1ca66b !important;
+    box-shadow: 0 0 0 4px rgba(28, 166, 107, .12) !important;
+    animation: icc-status-pulse 2s infinite !important;
+}
+
+.iron-cash-closing-status-dot-success {
+    background: #16845a !important;
+    box-shadow: 0 0 0 4px rgba(22, 132, 90, .12) !important;
+}
+
+
+/* ============================================================
+   05. RESUMO FINANCEIRO
+============================================================ */
+
+.iron-cash-closing-summary {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 15px !important;
+
+    flex-shrink: 0 !important;
+
+    padding: 0 30px 24px !important;
+}
+
+.iron-cash-closing-summary-card {
+    position: relative !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+
+    min-height: 92px !important;
+    padding: 18px !important;
+
+    background: linear-gradient(135deg, #ffffff, #f6f8fb) !important;
+
+    border: 1px solid #e6eaf0 !important;
+    border-radius: 13px !important;
+
+    box-shadow: 0 3px 12px rgba(16, 43, 78, .035) !important;
+
+    transition: all .25s ease !important;
+}
+
+.iron-cash-closing-summary-card::before {
+    content: "" !important;
+
+    position: absolute !important;
+    top: 17px !important;
+    bottom: 17px !important;
+    left: -1px !important;
+
+    width: 3px !important;
+
+    background: #ef8b24 !important;
+    border-radius: 0 5px 5px 0 !important;
+}
+
+.iron-cash-closing-summary-card:hover {
+    border-color: #efc18d !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 9px 22px rgba(16, 43, 78, .09) !important;
+}
+
+.iron-cash-closing-summary-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 49px !important;
+    height: 49px !important;
+    flex-shrink: 0 !important;
+
+    background: #eaf1f8 !important;
+    border: 1px solid #dce7f3 !important;
+    border-radius: 12px !important;
+
+    color: #102b4e !important;
+}
+
+.iron-cash-closing-summary-icon svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+.iron-cash-closing-summary-icon-date {
+    color: #c4771d !important;
+    background: #fff9e7 !important;
+    border-color: #f4e4b8 !important;
+}
+
+.iron-cash-closing-summary-details {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+}
+
+.iron-cash-closing-summary-details span {
+    color: #718096 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
+
+.iron-cash-closing-summary-details strong {
+    color: #102b4e !important;
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: -.5px !important;
+}
+
+
+/* ============================================================
+   06. HISTÓRICO
+============================================================ */
+
+.iron-cash-closing-history {
+    margin: 0 30px 24px !important;
+
+    flex-shrink: 0 !important;
+
+    overflow: hidden !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e6eaf0 !important;
+    border-radius: 15px !important;
+
+    box-shadow: 0 4px 15px rgba(16, 43, 78, .045) !important;
+}
+
+.iron-cash-closing-history-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 15px !important;
+
+    padding: 21px 22px !important;
+
+    background: linear-gradient(110deg, #f6f8fb, #ffffff) !important;
+
+    border-bottom: 1px solid #e6eaf0 !important;
+}
+
+.iron-cash-closing-history-heading {
+    min-width: 0 !important;
+}
+
+.iron-cash-closing-history-heading h4 {
+    margin: 0 0 5px !important;
+    color: #102b4e !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-history-heading p {
+    margin: 0 !important;
+    color: #718096 !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+}
+
+.iron-cash-closing-record-counter {
+    padding: 7px 11px !important;
+
+    color: #1d4775 !important;
+    background: #edf3fa !important;
+
+    border: 1px solid #dce7f2 !important;
+    border-radius: 7px !important;
+
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap !important;
+}
+
+
+/* ============================================================
+   07. BOTÃO FECHAR CAIXA
+============================================================ */
+
+.iron-cash-closing-action-primary {
+    position: relative !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+
+    min-height: 43px !important;
+    padding: 0 18px !important;
+
+    overflow: hidden !important;
+
+    color: #ffffff !important;
+
+    background: linear-gradient(115deg, #f09a35, #e87919) !important;
+
+    border: 1px solid #e47719 !important;
+    border-radius: 9px !important;
+
+    box-shadow:
+        0 5px 13px rgba(223, 119, 25, .20),
+        inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: .2px !important;
+
+    cursor: pointer !important;
+
+    transition: all .25s ease !important;
+}
+
+.iron-cash-closing-action-primary::before {
+    content: "" !important;
+
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+
+    width: 70% !important;
+    height: 100% !important;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, .24),
+            transparent) !important;
+
+    transform: skewX(-20deg) !important;
+    transition: left .55s ease !important;
+}
+
+.iron-cash-closing-action-primary:hover:not(:disabled) {
+    background: linear-gradient(115deg, #f6a847, #d9670c) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 19px rgba(223, 119, 25, .30) !important;
+}
+
+.iron-cash-closing-action-primary:hover::before {
+    left: 130% !important;
+}
+
+.iron-cash-closing-action-primary:active:not(:disabled) {
+    transform: scale(.97) !important;
+}
+
+.iron-cash-closing-action-primary:disabled {
+    opacity: .55 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+.iron-cash-closing-action-primary svg {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 17px !important;
+    height: 17px !important;
+    flex-shrink: 0 !important;
+}
+
+
+/* ============================================================
+   08. FILTROS DE DATA
+============================================================ */
+
+.iron-cash-closing-date-filters {
+    display: flex !important;
+    align-items: flex-end !important;
+    gap: 13px !important;
+
+    padding: 16px 22px !important;
+
+    background: #fbfcfe !important;
+
+    border-bottom: 1px solid #e6eaf0 !important;
+}
+
+.iron-cash-closing-date-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+
+    width: 190px !important;
+    max-width: 100% !important;
+}
+
+.iron-cash-closing-date-field label {
+    color: #102b4e !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+}
+
+.iron-cash-closing-date-field input {
+    width: 100% !important;
+    height: 39px !important;
+
+    padding: 0 11px !important;
+
+    color: #102b4e !important;
+    background: #ffffff !important;
+
+    border: 1px solid #dce2ea !important;
+    border-radius: 8px !important;
+
+    outline: none !important;
+
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+
+    transition: all .2s ease !important;
+}
+
+.iron-cash-closing-date-field input:hover {
+    border-color: #e6ad69 !important;
+}
+
+.iron-cash-closing-date-field input:focus {
+    border-color: #ef8b24 !important;
+    box-shadow: 0 0 0 3px rgba(239, 139, 36, .13) !important;
+}
+
+.iron-cash-closing-date-field input:disabled {
+    opacity: .5 !important;
+    cursor: not-allowed !important;
+}
+
+.iron-cash-closing-filter-clear {
+    height: 39px !important;
+    padding: 0 16px !important;
+
+    color: #1d4775 !important;
+    background: #ffffff !important;
+
+    border: 1px solid #dce4ee !important;
+    border-radius: 8px !important;
+
+    font-size: 11px !important;
+    font-weight: 800 !important;
+
+    cursor: pointer !important;
+    transition: all .2s ease !important;
+}
+
+.iron-cash-closing-filter-clear:hover:not(:disabled) {
+    color: #bd6b18 !important;
+    background: #fff3e4 !important;
+    border-color: #efc18d !important;
+}
+
+.iron-cash-closing-filter-clear:disabled {
+    opacity: .4 !important;
+    cursor: not-allowed !important;
+}
+
+
+/* ============================================================
+   09. LISTA DE COMANDAS
+   SEM SCROLL INTERNO
+============================================================ */
+
+.iron-cash-closing-record-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 9px !important;
+
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+
+    overflow: visible !important;
+
+    padding: 17px 20px !important;
+
+    background: #f7f9fc !important;
+}
+
+.iron-cash-closing-record {
+    position: relative !important;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+
+    width: 100% !important;
+    min-height: 74px !important;
+
+    padding: 12px 16px !important;
+
+    text-align: left !important;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e3e8ef !important;
+    border-left: 3px solid #d9e3ef !important;
+    border-radius: 10px !important;
+
+    box-shadow: 0 2px 6px rgba(16, 43, 78, .025) !important;
+
+    cursor: pointer !important;
+
+    transition: all .22s ease !important;
+}
+
+.iron-cash-closing-record:hover:not(:disabled) {
+    background: #fffdf9 !important;
+
+    border-color: #efc18d !important;
+    border-left-color: #ef8b24 !important;
+
+    transform: translateX(4px) !important;
+
+    box-shadow: 0 6px 16px rgba(16, 43, 78, .08) !important;
+}
+
+.iron-cash-closing-record:disabled {
+    opacity: .6 !important;
+    cursor: not-allowed !important;
+}
+
+.iron-cash-closing-record-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 43px !important;
+    height: 43px !important;
+    flex-shrink: 0 !important;
+
+    color: #1d4775 !important;
+
+    background: #edf3f9 !important;
+
+    border: 1px solid #dce7f1 !important;
+    border-radius: 10px !important;
+
+    transition: all .22s ease !important;
+}
+
+.iron-cash-closing-record:hover .iron-cash-closing-record-icon {
+    color: #c66c15 !important;
+    background: #fff3e4 !important;
+    border-color: #f4d2aa !important;
+}
+
+.iron-cash-closing-record-icon svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.iron-cash-closing-record-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+.iron-cash-closing-record-info strong {
+    color: #102b4e !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-record-info span {
+    color: #718096 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+.iron-cash-closing-record-open {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+
+    padding: 7px 10px !important;
+
+    color: #1d4775 !important;
+    background: #f2f6fb !important;
+
+    border: 1px solid #e0e8f1 !important;
+    border-radius: 7px !important;
+
+    font-size: 10px !important;
+    font-weight: 900 !important;
+
+    transition: all .2s ease !important;
+}
+
+.iron-cash-closing-record-open span {
+    font-size: 15px !important;
+    line-height: 1 !important;
+}
+
+.iron-cash-closing-record:hover .iron-cash-closing-record-open {
+    color: #ffffff !important;
+    background: #ef8b24 !important;
+    border-color: #ef8b24 !important;
+}
+
+
+/* ============================================================
+   10. ESTADO VAZIO
+============================================================ */
+
+.iron-cash-closing-empty {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 215px !important;
+    padding: 30px 20px !important;
+
+    text-align: center !important;
+
+    background: #ffffff !important;
+
+    border: 1px dashed #d6dfe9 !important;
+    border-radius: 11px !important;
+}
+
+.iron-cash-closing-empty-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 58px !important;
+    height: 58px !important;
+
+    margin-bottom: 14px !important;
+
+    color: #b9782d !important;
+    background: #fff9e7 !important;
+
+    border: 1px solid #f0dfb2 !important;
+    border-radius: 16px !important;
+}
+
+.iron-cash-closing-empty-icon svg {
+    width: 29px !important;
+    height: 29px !important;
+}
+
+.iron-cash-closing-empty strong {
+    margin-bottom: 7px !important;
+    color: #102b4e !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-empty span {
+    max-width: 340px !important;
+    color: #718096 !important;
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+}
+
+
+/* ============================================================
+   11. PROCESSAMENTO
+============================================================ */
+
+.iron-cash-closing-processing {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+
+    flex-shrink: 0 !important;
+
+    margin: 0 30px 20px !important;
+    padding: 17px 19px !important;
+
+    background: linear-gradient(110deg, #f0f6fd, #ffffff) !important;
+
+    border: 1px solid #dce8f4 !important;
+    border-left: 4px solid #1d4775 !important;
+    border-radius: 11px !important;
+
+    animation: icc-content-appear .3s ease !important;
+}
+
+.iron-cash-closing-processing-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+}
+
+.iron-cash-closing-processing-info strong {
+    color: #102b4e !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-processing-info span {
+    color: #718096 !important;
+    font-size: 11px !important;
+}
+
+.iron-cash-closing-spinner {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+
+    border: 3px solid #dce6f0 !important;
+    border-top-color: #ef8b24 !important;
+    border-radius: 50% !important;
+
+    animation: icc-spinner-rotate .8s linear infinite !important;
+}
+
+.iron-cash-closing-success-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+
+    color: #ffffff !important;
+    background: #16845a !important;
+
+    border-radius: 50% !important;
+
+    font-size: 20px !important;
+    font-weight: 900 !important;
+
+    box-shadow: 0 0 0 5px rgba(22, 132, 90, .10) !important;
+}
+
+
+/* ============================================================
+   12. ERRO
+============================================================ */
+
+.iron-cash-closing-error {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+
+    flex-shrink: 0 !important;
+
+    margin: 0 30px 20px !important;
+    padding: 16px 18px !important;
+
+    background: #fff5f4 !important;
+
+    border: 1px solid #f0ceca !important;
+    border-left: 4px solid #c94343 !important;
+    border-radius: 10px !important;
+
+    animation: icc-content-appear .25s ease !important;
+}
+
+.iron-cash-closing-error strong {
+    color: #a52f2f !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+}
+
+.iron-cash-closing-error span {
+    color: #7e4141 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+
+/* ============================================================
+   13. RODAPÉ
+============================================================ */
+
+.iron-cash-closing-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex-shrink: 0 !important;
+
+    min-height: 30px !important;
+    padding: 0 30px 20px !important;
+
+    background: #ffffff !important;
+}
+
+.iron-cash-closing-security {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+}
+
+
+/* ============================================================
+   14. ANIMAÇÕES
+============================================================ */
+
+@keyframes icc-overlay-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes icc-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes icc-content-appear {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes icc-spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes icc-status-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(28, 166, 107, .12);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(28, 166, 107, .04);
+    }
+}
+
+
+/* ============================================================
+   15. TABLETS
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .iron-cash-closing-overlay {
+        padding: 12px !important;
+    }
+
+    .iron-cash-closing-modal {
+        max-height: calc(100vh - 24px) !important;
+        max-height: calc(100dvh - 24px) !important;
+        border-radius: 15px !important;
+    }
+
+    .iron-cash-closing-header {
+        min-height: 85px !important;
+        padding: 17px 18px !important;
+    }
+
+    .iron-cash-closing-header::after {
+        left: 18px !important;
+    }
+
+    .iron-cash-closing-brand-logo {
+        width: 51px !important;
+        height: 51px !important;
+        border-radius: 12px !important;
+    }
+
+    .iron-cash-closing-brand-info h2 {
+        font-size: 16px !important;
+    }
+
+    .iron-cash-closing-intro {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+        padding: 21px 18px !important;
+    }
+
+    .iron-cash-closing-intro h3 {
+        font-size: 23px !important;
+    }
+
+    .iron-cash-closing-summary {
+        padding: 0 18px 20px !important;
+        gap: 10px !important;
+    }
+
+    .iron-cash-closing-summary-card {
+        gap: 10px !important;
+        min-height: 80px !important;
+        padding: 12px !important;
+    }
+
+    .iron-cash-closing-summary-icon {
+        width: 40px !important;
+        height: 40px !important;
+    }
+
+    .iron-cash-closing-summary-details strong {
+        font-size: 19px !important;
+    }
+
+    .iron-cash-closing-history {
+        margin: 0 18px 20px !important;
+    }
+
+    .iron-cash-closing-history-header {
+        flex-direction: column !important;
+        padding: 17px !important;
+    }
+
+    .iron-cash-closing-date-filters {
+        flex-wrap: wrap !important;
+        padding: 15px !important;
+    }
+
+    .iron-cash-closing-date-field {
+        flex: 1 1 140px !important;
+        width: auto !important;
+    }
+
+    .iron-cash-closing-record-list {
+        padding: 12px !important;
+    }
+
+    .iron-cash-closing-processing,
+    .iron-cash-closing-error {
+        margin-right: 18px !important;
+        margin-left: 18px !important;
+    }
+
+    .iron-cash-closing-footer {
+        padding-right: 18px !important;
+        padding-left: 18px !important;
+    }
+}
+
+
+/* ============================================================
+   16. CELULARES
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .iron-cash-closing-overlay {
+        align-items: flex-start !important;
+        padding: 7px !important;
+    }
+
+    .iron-cash-closing-modal {
+        width: 100% !important;
+        max-height: calc(100vh - 14px) !important;
+        max-height: calc(100dvh - 14px) !important;
+        border-radius: 12px !important;
+    }
+
+    .iron-cash-closing-header {
+        padding: 14px !important;
+    }
+
+    .iron-cash-closing-brand {
+        gap: 10px !important;
+    }
+
+    .iron-cash-closing-brand-logo {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    .iron-cash-closing-brand-info h2 {
+        font-size: 14px !important;
+    }
+
+    .iron-cash-closing-system-name {
+        font-size: 8px !important;
+    }
+
+    .iron-cash-closing-operator {
+        font-size: 10px !important;
+    }
+
+    .iron-cash-closing-close {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .iron-cash-closing-intro {
+        padding: 18px 14px !important;
+    }
+
+    .iron-cash-closing-intro h3 {
+        font-size: 21px !important;
+    }
+
+    .iron-cash-closing-intro p {
+        font-size: 11px !important;
+    }
+
+    .iron-cash-closing-summary {
+        grid-template-columns: 1fr !important;
+        padding: 0 14px 17px !important;
+    }
+
+    .iron-cash-closing-summary-card {
+        min-height: 70px !important;
+    }
+
+    .iron-cash-closing-history {
+        margin: 0 14px 17px !important;
+    }
+
+    .iron-cash-closing-history-header {
+        padding: 14px !important;
+    }
+
+    .iron-cash-closing-action-primary {
+        width: 100% !important;
+        margin-top: 12px !important;
+    }
+
+    .iron-cash-closing-date-filters {
+        gap: 10px !important;
+        padding: 13px !important;
+    }
+
+    .iron-cash-closing-date-field {
+        flex-basis: 100% !important;
+    }
+
+    .iron-cash-closing-filter-clear {
+        width: 100% !important;
+    }
+
+    .iron-cash-closing-record-list {
+        gap: 8px !important;
+        padding: 9px !important;
+    }
+
+    .iron-cash-closing-record {
+        gap: 9px !important;
+        min-height: 67px !important;
+        padding: 10px !important;
+    }
+
+    .iron-cash-closing-record-icon {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .iron-cash-closing-record-info strong {
+        font-size: 11px !important;
+    }
+
+    .iron-cash-closing-record-info span {
+        font-size: 9px !important;
+    }
+
+    .iron-cash-closing-record-open {
+        gap: 4px !important;
+        padding: 6px !important;
+        font-size: 9px !important;
+    }
+
+    .iron-cash-closing-processing {
+        margin-right: 14px !important;
+        margin-left: 14px !important;
+        padding: 13px !important;
+    }
+
+    .iron-cash-closing-error {
+        margin-right: 14px !important;
+        margin-left: 14px !important;
+    }
+
+    .iron-cash-closing-footer {
+        padding-right: 14px !important;
+        padding-left: 14px !important;
+    }
+}
+
+
+/* ============================================================
+   17. MOVIMENTO REDUZIDO
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .iron-cash-closing-overlay *,
+    .iron-cash-closing-overlay *::before,
+    .iron-cash-closing-overlay *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
