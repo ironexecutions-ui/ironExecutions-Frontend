@@ -1824,17 +1824,24 @@ export default function Tarefasloja() {
                 </article>
             </section>
 
-            {editando && (
+            {editando && createPortal(
                 <div
                     className="tl-modal-overlay"
                     onMouseDown={e => {
-                        if (e.target === e.currentTarget) setEditando(null);
+                        if (e.target === e.currentTarget) {
+                            setEditando(null);
+                        }
                     }}
                 >
                     <form className="tl-modal" onSubmit={salvarEdicao}>
                         <div className="tl-modal-heading">
                             <h2>Editar tarefa</h2>
-                            <button type="button" onClick={() => setEditando(null)}>×</button>
+                            <button
+                                type="button"
+                                onClick={() => setEditando(null)}
+                            >
+                                ×
+                            </button>
                         </div>
 
                         <label>
@@ -1850,28 +1857,44 @@ export default function Tarefasloja() {
                         </label>
 
                         <div className="tl-responsavel-group">
-                            <span className="tl-responsavel-label">Responsável</span>
+                            <span className="tl-responsavel-label">
+                                Responsável
+                            </span>
+
                             <div className="tl-responsavel-grid">
                                 <button
                                     type="button"
-                                    className={`tl-responsavel-option ${editando.responsavel === "" ? "tl-responsavel-active" : ""}`}
-                                    onClick={() => setEditando({ ...editando, responsavel: "" })}
+                                    className={`tl-responsavel-option ${editando.responsavel === ""
+                                            ? "tl-responsavel-active"
+                                            : ""
+                                        }`}
+                                    onClick={() => setEditando({
+                                        ...editando,
+                                        responsavel: ""
+                                    })}
                                 >
                                     <span className="tl-responsavel-avatar">
                                         <icon name="users" />
                                     </span>
+
                                     <span className="tl-responsavel-info">
                                         <strong>Sem responsável</strong>
                                         <small>Definir depois</small>
                                     </span>
-                                    {editando.responsavel === "" && <icon name="check-circle-2" />}
+
+                                    {editando.responsavel === "" && (
+                                        <icon name="check-circle-2" />
+                                    )}
                                 </button>
 
                                 {dados.funcionarios.map(func => (
                                     <button
                                         key={func.id}
                                         type="button"
-                                        className={`tl-responsavel-option ${String(editando.responsavel) === String(func.id) ? "tl-responsavel-active" : ""}`}
+                                        className={`tl-responsavel-option ${String(editando.responsavel) === String(func.id)
+                                                ? "tl-responsavel-active"
+                                                : ""
+                                            }`}
                                         onClick={() => setEditando({
                                             ...editando,
                                             responsavel: String(func.id)
@@ -1880,10 +1903,12 @@ export default function Tarefasloja() {
                                         <span className="tl-responsavel-avatar">
                                             {func.nome_completo?.charAt(0)?.toUpperCase()}
                                         </span>
+
                                         <span className="tl-responsavel-info">
                                             <strong>{func.nome_completo}</strong>
                                             <small>Responsável pela tarefa</small>
                                         </span>
+
                                         {String(editando.responsavel) === String(func.id) && (
                                             <icon name="check-circle-2" />
                                         )}
@@ -1905,13 +1930,20 @@ export default function Tarefasloja() {
                         </label>
 
                         <div className="tl-modal-actions">
-                            <button type="button" onClick={() => setEditando(null)}>
+                            <button
+                                type="button"
+                                onClick={() => setEditando(null)}
+                            >
                                 Cancelar
                             </button>
-                            <button type="submit">Salvar alterações</button>
+
+                            <button type="submit">
+                                Salvar alterações
+                            </button>
                         </div>
                     </form>
-                </div>
+                </div>,
+                document.body
             )}
 
             {alerta && createPortal(
