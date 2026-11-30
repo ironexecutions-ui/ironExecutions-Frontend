@@ -899,7 +899,8 @@
 .espaco-capacidade-preenchimento {
     display: block !important;
     height: 100% !important;
-    width: 0 !important;
+    /* A largura vem do style inline calculado no React. */
+    width: 0;
     background: linear-gradient(90deg, #0ca875, #36c995) !important;
     border-radius: 20px !important;
     transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease !important;

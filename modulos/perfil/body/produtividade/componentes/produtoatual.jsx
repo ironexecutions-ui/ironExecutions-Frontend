@@ -84,6 +84,33 @@ export default function ProdutoAtual() {
             );
         }
     }
+    function formatarPrecoMaquininha(valor) {
+        const centavos = Number(valor) || 0;
+
+        return (centavos / 100).toFixed(2);
+    }
+
+    function digitarPrecoMaquininha(digito) {
+        setNovoPreco((atual) => {
+            const somenteNumeros = String(atual || "").replace(/\D/g, "");
+
+            const numeros = (somenteNumeros + digito).slice(-12);
+
+            const centavos = Number(numeros || 0);
+
+            return (centavos / 100).toFixed(2);
+        });
+    }
+
+    function apagarDigitoPreco() {
+        setNovoPreco((atual) => {
+            const somenteNumeros = String(atual || "").replace(/\D/g, "");
+
+            const numeros = somenteNumeros.slice(0, -1);
+
+            return (Number(numeros || 0) / 100).toFixed(2);
+        });
+    }
     /* ===============================
        DEFINIR TEMA LOCAL
     =============================== */
@@ -158,7 +185,7 @@ export default function ProdutoAtual() {
 
             if (e.ctrlKey && (e.key === "m" || e.key === "M")) {
                 e.preventDefault();
-                setNovoPreco(produtoAtual.preco.toFixed(2));
+                setNovoPreco("0.00");
                 setEditando(true);
             }
         }
@@ -188,14 +215,16 @@ export default function ProdutoAtual() {
     async function salvarPreco() {
         if (salvandoRef.current) return;
 
-        const precoNumerico = parseFloat(novoPreco);
-        if (isNaN(precoNumerico) || precoNumerico <= 0) {
+        const precoNumerico = Number(novoPreco);
+
+        if (!Number.isFinite(precoNumerico) || precoNumerico <= 0) {
             alert("Preço inválido");
             return;
         }
 
         try {
             salvandoRef.current = true;
+
             const token = localStorage.getItem("token");
 
             const resp = await fetch(`${API_URL}/api/produtos/atualizar-preco`, {
@@ -211,8 +240,8 @@ export default function ProdutoAtual() {
             });
 
             if (!resp.ok) {
-                const text = await resp.text();
-                alert(text || "Erro ao atualizar preço");
+                const texto = await resp.text();
+                alert(texto || "Erro ao atualizar preço");
                 return;
             }
 
@@ -222,10 +251,7 @@ export default function ProdutoAtual() {
             };
 
             setProdutoAtual(atualizado);
-
             atualizarPrecoItem(atualizado);
-
-            /* ATUALIZA TAMBÉM O CACHE */
             atualizarProdutoNoCache(atualizado);
 
             setEditando(false);
@@ -329,76 +355,119 @@ export default function ProdutoAtual() {
         PREÇO CADASTRADO
     ===================================== */}
 
+
                     {!editando ? (
 
                         <p
-                            className={`produto-atual-preco ${podeEditar ? "clicavel" : ""
-                                }`}
+                            className={`produto-atual-preco ${podeEditar ? "clicavel" : ""}`}
                             onClick={() => {
-
                                 if (!podeEditar) return;
 
-                                setNovoPreco(
-                                    produtoAtual.preco.toFixed(2)
-                                );
-
+                                setNovoPreco("0.00");
                                 setEditando(true);
                             }}
+                            title={podeEditar ? "Clique para alterar o preço" : ""}
                         >
-
                             {ehPeso ? (
                                 <>
-                                    Preço por{" "}
-                                    {pesoBase.toLocaleString("pt-BR")}g R${" "}
-                                    <span>
-                                        {produtoAtual.preco.toFixed(2)}
-                                    </span>
+                                    Preço por {pesoBase.toLocaleString("pt-BR")}g R${" "}
+                                    <span>{produtoAtual.preco.toFixed(2)}</span>
                                 </>
                             ) : (
                                 <>
-                                    Preço R${" "}
-                                    <span>
-                                        {produtoAtual.preco.toFixed(2)}
-                                    </span>
+                                    R${" "}
+                                    <span>{produtoAtual.preco.toFixed(2)}</span>
                                 </>
                             )}
-
                         </p>
 
                     ) : (
 
                         <div className="preco-edicao">
 
-                            <input
-                                ref={inputRef}
-                                type="number"
-                                step="0.01"
-                                className="preco-inline-input"
-                                value={novoPreco}
-                                onChange={e =>
-                                    setNovoPreco(e.target.value)
-                                }
-                                onKeyDown={(e) => {
+                            <div className="preco-maquininha-cabecalho">
+                                <span className="preco-maquininha-indicador"></span>
+                                <strong>ALTERAÇÃO DE PREÇO</strong>
+                                <span className="preco-maquininha-status">
+                                    DIGITE O VALOR
+                                </span>
+                            </div>
 
-                                    if (e.key === "Enter") {
-                                        e.preventDefault();
-                                        salvarPreco();
-                                    }
+                            <div className="preco-maquininha-display">
 
-                                    if (e.key === "Escape") {
-                                        e.preventDefault();
-                                        setEditando(false);
-                                    }
+                                <span className="preco-maquininha-moeda">R$</span>
 
-                                }}
-                            />
+                                <input
+                                    ref={inputRef}
+                                    type="text"
+                                    inputMode="none"
+                                    autoComplete="off"
+                                    spellCheck={false}
+                                    className="preco-inline-input"
+                                    value={Number(novoPreco || 0).toLocaleString("pt-BR", {
+                                        minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2
+                                    })}
+                                    readOnly
+                                    onKeyDown={(e) => {
 
-                            <button
-                                className="btn-salvar-preco"
-                                onClick={salvarPreco}
-                            >
-                                Salvar
-                            </button>
+                                        if (/^\d$/.test(e.key)) {
+                                            e.preventDefault();
+                                            digitarPrecoMaquininha(e.key);
+                                        }
+
+                                        if (e.key === "Backspace") {
+                                            e.preventDefault();
+                                            apagarDigitoPreco();
+                                        }
+
+                                        if (e.key === "Delete") {
+                                            e.preventDefault();
+                                            setNovoPreco("0.00");
+                                        }
+
+                                        if (e.key === "Enter") {
+                                            e.preventDefault();
+                                            salvarPreco();
+                                        }
+
+                                        if (e.key === "Escape") {
+                                            e.preventDefault();
+                                            setEditando(false);
+                                        }
+                                    }}
+                                />
+
+                                <span className="preco-maquininha-cursor"></span>
+
+                            </div>
+
+                            <div className="preco-maquininha-ajuda">
+                                <span>BACKSPACE para apagar</span>
+                                <span>ENTER para confirmar</span>
+                            </div>
+
+                            <div className="preco-maquininha-acoes">
+
+                                <button
+                                    type="button"
+                                    className="btn-cancelar-preco"
+                                    onClick={() => setEditando(false)}
+                                >
+                                    <span>✕</span>
+                                    Cancelar
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="btn-salvar-preco"
+                                    onClick={salvarPreco}
+                                >
+                                    <span>✓</span>
+                                    Confirmar preço
+                                </button>
+
+                            </div>
 
                         </div>
 

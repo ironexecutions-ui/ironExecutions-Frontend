@@ -35,6 +35,15 @@ export default function Espaco() {
     const [carregandoComercios, setCarregandoComercios] = useState(false);
     const [salvandoEspacoComercio, setSalvandoEspacoComercio] = useState(false);
 
+    // Tabelas que já possuem regra não devem aparecer como opção para novo cadastro.
+    const nomesTabelasConfiguradas = new Set(
+        regras.map(regra => String(regra.tabela || "").trim().toLowerCase())
+    );
+
+    const tabelasDisponiveis = tabelas.filter(tabela =>
+        !nomesTabelasConfiguradas.has(String(tabela || "").trim().toLowerCase())
+    );
+
     // =====================================================
     // REQUISIÇÃO PADRÃO
     // =====================================================
@@ -125,12 +134,22 @@ export default function Espaco() {
 
             setColunas(lista);
 
-            const possuiComercio = lista.some(
-                coluna => coluna.nome === "comercio_id"
+            const possuiComercioId = lista.some(
+                coluna => coluna.nome.toLowerCase() === "comercio_id"
             );
 
+            const possuiDominio = lista.some(
+                coluna => coluna.nome.toLowerCase() === "dominio"
+            );
+
+            // Prioridade: comercio_id direto. Se não existir, usa dominio
+            // para localizar o ID em comercios_cadastradas.dominios.
             setColunaComercio(
-                possuiComercio ? "comercio_id" : ""
+                possuiComercioId
+                    ? lista.find(coluna => coluna.nome.toLowerCase() === "comercio_id").nome
+                    : possuiDominio
+                        ? lista.find(coluna => coluna.nome.toLowerCase() === "dominio").nome
+                        : ""
             );
 
             setColunasArquivos([]);
@@ -167,7 +186,7 @@ export default function Espaco() {
         setErro("");
         setSucesso("");
 
-        if (tabelas.includes(valor)) {
+        if (tabelasDisponiveis.includes(valor)) {
             carregarColunas(valor);
         } else {
             setColunas([]);
@@ -211,8 +230,10 @@ export default function Espaco() {
             return;
         }
 
-        if (!tabelas.includes(tabelaSelecionada)) {
-            setErro("Selecione uma tabela existente na lista.");
+        if (!tabelasDisponiveis.includes(tabelaSelecionada)) {
+            setErro(
+                "Essa tabela já possui uma regra cadastrada ou não está disponível. Selecione outra tabela."
+            );
             return;
         }
 
@@ -518,7 +539,7 @@ export default function Espaco() {
 
                             <datalist id="espaco-lista-tabelas">
 
-                                {tabelas.map(tabela => (
+                                {tabelasDisponiveis.map(tabela => (
 
                                     <option
                                         key={tabela}
@@ -541,9 +562,7 @@ export default function Espaco() {
                                     Coluna que identifica o comércio
                                 </label>
 
-                                {colunas.some(
-                                    coluna => coluna.nome === "comercio_id"
-                                ) ? (
+                                {colunaComercio === "comercio_id" ? (
 
                                     <div className="espaco-comercio-detectado">
 
@@ -552,6 +571,20 @@ export default function Espaco() {
                                         Coluna comercio_id identificada automaticamente.
 
                                         <strong>comercio_id</strong>
+
+                                    </div>
+
+                                ) : colunaComercio.toLowerCase() === "dominio" ? (
+
+                                    <div className="espaco-comercio-detectado">
+
+                                        <span>✓</span>
+
+                                        Coluna dominio identificada automaticamente.
+                                        O sistema localizará o ID correspondente em
+                                        comercios_cadastradas.dominios.
+
+                                        <strong>dominio → comercio_id</strong>
 
                                     </div>
 
@@ -584,9 +617,9 @@ export default function Espaco() {
                                         </select>
 
                                         <small>
-                                            Essa tabela não possui comercio_id.
-                                            Identifique manualmente a coluna
-                                            que guarda o ID do comércio.
+                                            Essa tabela não possui comercio_id nem dominio.
+                                            Identifique manualmente a coluna que guarda
+                                            o ID do comércio.
                                         </small>
 
                                     </>
@@ -699,7 +732,11 @@ export default function Espaco() {
                             <button
                                 type="submit"
                                 className="espaco-btn-salvar"
-                                disabled={salvando || !tabelaSelecionada}
+                                disabled={
+                                    salvando ||
+                                    !tabelaSelecionada ||
+                                    !tabelasDisponiveis.includes(tabelaSelecionada)
+                                }
                             >
                                 {salvando
                                     ? "Salvando..."

@@ -55,11 +55,23 @@ export default function EspacoCalculo() {
     const buscarComercios = useCallback(async () => {
         const dados = await requisicao("/comercios");
 
-        setComercios(
-            Array.isArray(dados.comercios)
-                ? dados.comercios
-                : []
-        );
+        const comerciosRecebidos = Array.isArray(dados.comercios)
+            ? dados.comercios
+            : [];
+
+        // Oculta cadastros sem nome verdadeiro e sem logo.
+        // O backend pode enviar "Comércio #ID" como nome genérico,
+        // portanto esse texto não conta como nome cadastrado.
+        const comerciosValidos = comerciosRecebidos.filter(comercio => {
+            const nome = String(comercio.loja || '').trim();
+            const nomeGenerico = /^com[eé]rcio(?:\s*#?\s*\d+)?$/i.test(nome);
+            const temNome = Boolean(nome) && !nomeGenerico;
+            const temLogo = Boolean(String(comercio.imagem || '').trim());
+
+            return temNome || temLogo;
+        });
+
+        setComercios(comerciosValidos);
     }, [requisicao]);
 
     // =====================================================
