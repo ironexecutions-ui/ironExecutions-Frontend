@@ -14,7 +14,7 @@ export default function AreaLogin() {
     const [qrcode, setQrcode] = useState("");
 
     const [erro, setErro] = useState("");
-
+    const [mostrarSenha, setMostrarSenha] = useState(false);
     const [cameraAberta, setCameraAberta] = useState(false);
     const [iniciandoCamera, setIniciandoCamera] = useState(false);
 
@@ -423,14 +423,23 @@ export default function AreaLogin() {
 
                     <label>Senha</label>
 
-                    <input
-                        type="password"
-                        value={senha}
-                        onChange={e =>
-                            setSenha(e.target.value)
-                        }
-                        autoComplete="current-password"
-                    />
+                    <div className="area-login-senha-container">
+                        <input
+                            type={mostrarSenha ? "text" : "password"}
+                            value={senha}
+                            onChange={e => setSenha(e.target.value)}
+                            autoComplete="current-password"
+                        />
+
+                        <button
+                            type="button"
+                            className="area-login-senha-visualizar"
+                            onClick={() => setMostrarSenha(!mostrarSenha)}
+                            aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                        >
+                            {mostrarSenha ? "Ocultar" : "Mostrar"}
+                        </button>
+                    </div>
 
                     <button type="submit">
                         Entrar

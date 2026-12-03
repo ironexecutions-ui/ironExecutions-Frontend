@@ -15,16 +15,12 @@
     border-radius: 28px;
 
     background:
-        radial-gradient(
-            500px 260px at 50% -100px,
+        radial-gradient(500px 260px at 50% -100px,
             rgba(37, 99, 235, 0.12),
-            transparent 70%
-        ),
-        linear-gradient(
-            145deg,
+            transparent 70%),
+        linear-gradient(145deg,
             rgba(255, 255, 255, 0.96),
-            rgba(241, 245, 249, 0.88)
-        );
+            rgba(241, 245, 249, 0.88));
 
     border: 1px solid rgba(15, 23, 42, 0.08);
 
@@ -87,12 +83,10 @@
     inset: 0;
 
     background:
-        linear-gradient(
-            120deg,
+        linear-gradient(120deg,
             transparent 25%,
             rgba(255, 255, 255, 0.55) 45%,
-            transparent 65%
-        );
+            transparent 65%);
 
     opacity: 0.35;
 
@@ -141,11 +135,9 @@
     border-radius: 999px;
 
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             #0f315d,
-            #2563eb
-        );
+            #2563eb);
 
     box-shadow:
         0 4px 10px rgba(37, 99, 235, 0.20);
@@ -234,12 +226,10 @@
     color: #ffffff;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #0f315d 0%,
             #164e8a 55%,
-            #1d5fa6 100%
-        );
+            #1d5fa6 100%);
 
     border-color: rgba(15, 49, 93, 0.30);
 
@@ -386,7 +376,7 @@
    BOTÃO ENTRAR
 ========================================================= */
 
-.area-login-form > button[type="submit"] {
+.area-login-form>button[type="submit"] {
     width: 100%;
 
     min-height: 53px;
@@ -402,12 +392,10 @@
     color: #ffffff;
 
     background:
-        linear-gradient(
-            135deg,
+        linear-gradient(135deg,
             #0f315d 0%,
             #164e8a 55%,
-            #1d5fa6 100%
-        );
+            #1d5fa6 100%);
 
     font-family: inherit;
 
@@ -430,7 +418,7 @@
 }
 
 
-.area-login-form > button[type="submit"]:hover {
+.area-login-form>button[type="submit"]:hover {
     transform: translateY(-2px);
 
     filter: brightness(1.06);
@@ -441,7 +429,7 @@
 }
 
 
-.area-login-form > button[type="submit"]:active {
+.area-login-form>button[type="submit"]:active {
     transform: scale(0.985);
 }
 
@@ -492,11 +480,9 @@
     border-radius: 20px;
 
     background:
-        radial-gradient(
-            300px 130px at 50% 0%,
+        radial-gradient(300px 130px at 50% 0%,
             rgba(37, 99, 235, 0.07),
-            transparent 75%
-        ),
+            transparent 75%),
         rgba(255, 255, 255, 0.65);
 
     cursor: pointer;
@@ -542,8 +528,7 @@
     border-radius: 5px;
 
     background:
-        repeating-linear-gradient(
-            90deg,
+        repeating-linear-gradient(90deg,
             #0f172a 0px,
             #0f172a 2px,
             transparent 2px,
@@ -555,8 +540,7 @@
             #0f172a 11px,
             #0f172a 12px,
             transparent 12px,
-            transparent 16px
-        );
+            transparent 16px);
 
     opacity: 0.88;
 }
@@ -598,11 +582,9 @@
     border-radius: 20px;
 
     background:
-        radial-gradient(
-            260px 160px at 50% 15%,
+        radial-gradient(260px 160px at 50% 15%,
             rgba(37, 99, 235, 0.07),
-            transparent 75%
-        ),
+            transparent 75%),
         rgba(255, 255, 255, 0.65);
 
     cursor: pointer;
@@ -646,15 +628,11 @@
     border-radius: 9px;
 
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             #0f172a 10px,
-            transparent 10px
-        ),
-        linear-gradient(
-            #0f172a 10px,
-            transparent 10px
-        );
+            transparent 10px),
+        linear-gradient(#0f172a 10px,
+            transparent 10px);
 
     background-size: 22px 22px;
 
@@ -731,11 +709,9 @@
     border-radius: 22px;
 
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             rgba(255, 255, 255, 0.97),
-            rgba(241, 245, 249, 0.92)
-        );
+            rgba(241, 245, 249, 0.92));
 
     border: 1px solid rgba(15, 39, 71, 0.10);
 
@@ -766,7 +742,7 @@
 }
 
 
-.area-login-camera-cabecalho > div {
+.area-login-camera-cabecalho>div {
     min-width: 0;
 
     display: flex;
@@ -887,7 +863,7 @@
 }
 
 
-.area-login-camera-reader > div {
+.area-login-camera-reader>div {
     border: none !important;
 }
 
@@ -1095,12 +1071,10 @@
         color: #ffffff;
 
         background:
-            linear-gradient(
-                135deg,
+            linear-gradient(135deg,
                 #0f315d 0%,
                 #164e8a 55%,
-                #1d5fa6 100%
-            );
+                #1d5fa6 100%);
 
         font-family: inherit;
 
@@ -1357,4 +1331,123 @@
         animation: none;
     }
 
+}
+
+/* =========================================================
+   CAMPO DE SENHA COM BOTÃO VISUALIZAR
+========================================================= */
+
+.area-login-senha-container {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.area-login-form .area-login-senha-container input {
+    width: 100%;
+    min-height: 52px;
+    box-sizing: border-box;
+
+    padding: 0 95px 0 16px;
+
+    border: 1px solid rgba(15, 39, 71, 0.12);
+    border-radius: 14px;
+
+    outline: none;
+
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.84);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    box-shadow:
+        inset 0 1px 2px rgba(15, 23, 42, 0.03),
+        0 4px 12px rgba(15, 23, 42, 0.03);
+
+    transition:
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        background 0.22s ease;
+}
+
+.area-login-form .area-login-senha-container input:hover {
+    border-color: rgba(37, 99, 235, 0.22);
+}
+
+.area-login-form .area-login-senha-container input:focus {
+    background: #ffffff;
+    border-color: rgba(37, 99, 235, 0.55);
+
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, 0.09),
+        0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+/* BOTÃO MOSTRAR / OCULTAR */
+
+.area-login-senha-visualizar {
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 72px;
+    min-height: 34px;
+
+    margin: 0;
+    padding: 6px 10px;
+
+    border: 1px solid rgba(37, 99, 235, 0.10);
+    border-radius: 9px;
+
+    background: rgba(37, 99, 235, 0.06);
+
+    color: #164e8a;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.area-login-senha-visualizar:hover {
+    background: #0f315d;
+    color: #ffffff;
+
+    border-color: #0f315d;
+}
+
+.area-login-senha-visualizar:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.area-login-senha-visualizar:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.20);
+    outline-offset: 3px;
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .area-login-form .area-login-senha-container input,
+    .area-login-senha-visualizar {
+        transition: none;
+    }
 }
