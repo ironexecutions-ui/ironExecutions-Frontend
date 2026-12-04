@@ -1,12 +1,30 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useVenda } from "./vendaprovider";
 import { API_URL } from "../../../../../config";
 import "./produtoatual.css";
-
+import "./produtoatual-plataforma.css";
+import logoInstagram from "./plataformas/instagram.jpeg";
+import logoMeli from "./plataformas/meli.png";
+import logoShopee from "./plataformas/shopee.png";
+import logoTikTok from "./plataformas/tiktok.jpeg";
+import logoWhatsApp from "./plataformas/whatsapp.png";
 export default function ProdutoAtual() {
 
-    const { produtoAtual, setProdutoAtual, atualizarPrecoItem } = useVenda();
+    const {
+        produtoAtual,
+        setProdutoAtual,
+        atualizarPrecoItem,
+        plataformaVenda,
+        setPlataformaVenda,
+        setModalAberto
+    } = useVenda();
 
+    const [modalPlataformas, setModalPlataformas] = useState(false);
+    const [plataformasComercio, setPlataformasComercio] = useState([]);
+    const [carregandoPlataformas, setCarregandoPlataformas] = useState(false);
+    const [erroPlataformas, setErroPlataformas] = useState("");
+    const [temPlataformas, setTemPlataformas] = useState(false);
     const [podeEditar, setPodeEditar] = useState(false);
     const [editando, setEditando] = useState(false);
     const [novoPreco, setNovoPreco] = useState("");
@@ -163,7 +181,59 @@ export default function ProdutoAtual() {
 
         verificarPermissao();
     }, []);
+    /* ===============================
+       VERIFICAR PLATAFORMAS DO COMÉRCIO
+    =============================== */
 
+    useEffect(() => {
+        let componenteAtivo = true;
+
+        async function verificarPlataformas() {
+            try {
+                const token = localStorage.getItem("token");
+
+                const resposta = await fetch(
+                    `${API_URL}/comercio/plataformas/verificar`,
+                    {
+                        method: "GET",
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                            "Cache-Control": "no-cache"
+                        },
+                        cache: "no-store"
+                    }
+                );
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao verificar plataformas.");
+                }
+
+                const dados = await resposta.json();
+
+                if (componenteAtivo) {
+                    setTemPlataformas(
+                        dados.tem_plataformas === true
+                    );
+                }
+
+            } catch (erro) {
+                console.error(
+                    "[PLATAFORMAS] Erro na verificação:",
+                    erro
+                );
+
+                if (componenteAtivo) {
+                    setTemPlataformas(false);
+                }
+            }
+        }
+
+        verificarPlataformas();
+
+        return () => {
+            componenteAtivo = false;
+        };
+    }, []);
     /* ===============================
        FOCO NO INPUT
     =============================== */
@@ -193,6 +263,67 @@ export default function ProdutoAtual() {
         window.addEventListener("keydown", atalhosTeclado);
         return () => window.removeEventListener("keydown", atalhosTeclado);
     }, [podeEditar, produtoAtual, editando]);
+
+    /* ===============================
+       PLATAFORMA DA VENDA
+    =============================== */
+
+    async function abrirSelecaoPlataformas() {
+        setModalPlataformas(true);
+        setModalAberto(true);
+        setErroPlataformas("");
+        setCarregandoPlataformas(true);
+
+        try {
+            const token = localStorage.getItem("token");
+            const resposta = await fetch(`${API_URL}/comercio/plataformas`, {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Cache-Control": "no-cache"
+                },
+                cache: "no-store"
+            });
+
+            const dados = await resposta.json().catch(() => []);
+
+            if (!resposta.ok) {
+                throw new Error(
+                    dados?.detail || "Não foi possível carregar as plataformas."
+                );
+            }
+
+            setPlataformasComercio(Array.isArray(dados) ? dados : []);
+        } catch (erro) {
+            setErroPlataformas(erro.message || "Erro ao carregar plataformas.");
+        } finally {
+            setCarregandoPlataformas(false);
+        }
+    }
+
+    function fecharSelecaoPlataformas() {
+        setModalPlataformas(false);
+        setModalAberto(false);
+    }
+
+    function selecionarPlataforma(nome) {
+        setPlataformaVenda(nome || "Sistema");
+        fecharSelecaoPlataformas();
+        setErroPlataformas("");
+    }
+
+    useEffect(() => {
+        if (!modalPlataformas) return;
+
+        function tratarEscape(evento) {
+            if (evento.key === "Escape") {
+                fecharSelecaoPlataformas();
+            }
+        }
+
+        window.addEventListener("keydown", tratarEscape);
+        return () => window.removeEventListener("keydown", tratarEscape);
+    }, [modalPlataformas]);
 
     /* ===============================
        RETORNO SEM PRODUTO
@@ -284,6 +415,26 @@ export default function ProdutoAtual() {
         Number(
             produtoAtual?.peso || 0
         );
+
+
+    function obterLogoPlataforma(nome) {
+        const nomeNormalizado = String(nome || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim()
+            .toLowerCase();
+
+        const logos = {
+            instagram: logoInstagram,
+            meli: logoMeli,
+            "mercado livre": logoMeli,
+            shopee: logoShopee,
+            tiktok: logoTikTok,
+            whatsapp: logoWhatsApp
+        };
+
+        return logos[nomeNormalizado] || null;
+    }
     return (
         <div className={`produto-atual-box tema-${tema}`}>
             <div className="produto-atual-conteudo">
@@ -484,6 +635,52 @@ export default function ProdutoAtual() {
                         </p>
                     )}
 
+                    {temPlataformas && (
+                        <div className="produto-atual-plataforma">
+
+                            <span className="produto-atual-plataforma-pergunta">
+                                Venda em outra plataforma?
+                            </span>
+
+                            <div className="produto-atual-plataforma-acoes">
+
+                                <button
+                                    type="button"
+                                    className={`produto-atual-plataforma-nao ${plataformaVenda === "Sistema" ? "selecionado" : ""
+                                        }`}
+                                    onClick={() => selecionarPlataforma("Sistema")}
+                                >
+                                    Não, Sistema
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className={`produto-atual-plataforma-sim ${plataformaVenda !== "Sistema" ? "selecionado" : ""
+                                        }`}
+                                    onClick={abrirSelecaoPlataformas}
+                                >
+                                    {plataformaVenda !== "Sistema" ? (
+                                        obterLogoPlataforma(plataformaVenda) ? (
+                                            <img
+                                                src={obterLogoPlataforma(plataformaVenda)}
+                                                alt={plataformaVenda}
+                                                title={plataformaVenda}
+                                                className="produto-atual-plataforma-logo-botao"
+                                            />
+                                        ) : (
+                                            <span className="produto-atual-plataforma-nome-botao">
+                                                {plataformaVenda}
+                                            </span>
+                                        )
+                                    ) : (
+                                        "Sim, selecionar"
+                                    )}
+                                </button>
+
+                            </div>
+                        </div>
+                    )}
+
                 </div>
 
             </div>
@@ -505,6 +702,170 @@ export default function ProdutoAtual() {
                     <kbd>Ctrl + 4</kbd> Dinheiro
                 </span>
             </div>
+
+
+            {modalPlataformas && createPortal(
+                <div
+                    className="produto-atual-plataforma-overlay"
+                    onMouseDown={(e) => {
+                        if (e.target === e.currentTarget) {
+                            fecharSelecaoPlataformas();
+                        }
+                    }}
+                >
+                    <div
+                        className="produto-atual-plataforma-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="produto-atual-plataforma-titulo"
+                    >
+
+                        {/* CABEÇALHO */}
+
+                        <div className="produto-atual-plataforma-modal-header">
+
+                            <div className="produto-atual-plataforma-cabecalho-info">
+
+                                <span className="produto-atual-plataforma-etiqueta">
+                                    CANAL DE VENDA
+                                </span>
+
+                                <h3 id="produto-atual-plataforma-titulo">
+                                    Selecione a plataforma
+                                </h3>
+
+                                <p>
+                                    Escolha onde esta venda foi realizada.
+                                </p>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                className="produto-atual-plataforma-fechar"
+                                onClick={fecharSelecaoPlataformas}
+                                aria-label="Fechar"
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+                        {/* ERRO */}
+
+                        {erroPlataformas && (
+                            <div className="produto-atual-plataforma-erro">
+                                {erroPlataformas}
+                            </div>
+                        )}
+
+                        {/* CARREGAMENTO */}
+
+                        {carregandoPlataformas ? (
+
+                            <div className="produto-atual-plataforma-carregando">
+                                <span />
+                                Carregando plataformas...
+                            </div>
+
+                        ) : plataformasComercio.length === 0 ? (
+
+                            <div className="produto-atual-plataforma-vazio">
+                                <strong>Nenhuma plataforma cadastrada</strong>
+
+                                <p>
+                                    Cadastre as plataformas do comércio nas configurações antes de utilizá-las.
+                                </p>
+                            </div>
+
+                        ) : (
+
+                            /* PLATAFORMAS DISPONÍVEIS */
+
+                            <div className="produto-atual-plataforma-grade">
+
+                                {plataformasComercio.map((item) => {
+
+                                    const logo = obterLogoPlataforma(item.plataforma);
+
+                                    const selecionada =
+                                        plataformaVenda === item.plataforma;
+
+                                    return (
+                                        <button
+                                            type="button"
+                                            key={item.id}
+                                            className={`produto-atual-plataforma-opcao ${selecionada ? "ativo" : ""
+                                                }`}
+                                            onClick={() => selecionarPlataforma(item.plataforma)}
+                                            title={`Selecionar ${item.plataforma}`}
+                                        >
+
+                                            <span className="produto-atual-plataforma-icone">
+
+                                                {logo ? (
+
+                                                    <img
+                                                        src={logo}
+                                                        alt={item.plataforma}
+                                                        className="produto-atual-plataforma-logo-card"
+                                                    />
+
+                                                ) : (
+
+                                                    <span className="produto-atual-plataforma-inicial">
+                                                        {String(item.plataforma || "?")
+                                                            .charAt(0)
+                                                            .toUpperCase()}
+                                                    </span>
+
+                                                )}
+
+                                            </span>
+
+                                            <span className="produto-atual-plataforma-detalhes">
+
+                                                <strong>
+                                                    {item.plataforma}
+                                                </strong>
+
+                                                <span className="produto-atual-plataforma-escolher">
+                                                    {selecionada
+                                                        ? "Selecionada"
+                                                        : "Selecionar plataforma"}
+                                                </span>
+
+                                            </span>
+
+                                            <span className="produto-atual-plataforma-status">
+                                                {selecionada ? "✓" : ""}
+                                            </span>
+
+                                        </button>
+                                    );
+                                })}
+
+                            </div>
+                        )}
+
+                        {/* RODAPÉ */}
+
+                        <div className="produto-atual-plataforma-rodape">
+
+                            <button
+                                type="button"
+                                onClick={fecharSelecaoPlataformas}
+                            >
+                                Voltar
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>,
+                document.body
+            )}
+
         </div>
     );
 }

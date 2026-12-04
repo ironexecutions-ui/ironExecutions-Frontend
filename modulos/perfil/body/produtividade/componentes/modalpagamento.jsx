@@ -10,6 +10,7 @@ export default function ModalPagamento({
     subtotal = null,
     desconto = 0,
     promocao = null,
+    plataforma = "Sistema",
 
     fechar,
     emitirNota = false,
@@ -253,6 +254,8 @@ INICIALIZAR PIX RÁPIDO
                     promocao?.codigo || null,
 
                 produtos: itens,
+
+                plataforma: plataforma || "Sistema",
 
                 forcar_manual: forcarManual,
 

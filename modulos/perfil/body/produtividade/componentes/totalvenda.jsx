@@ -161,6 +161,7 @@ export default function TotalVenda() {
         valorDesconto,
         totalComDesconto,
         promocaoAplicada,
+        plataformaVenda,
 
         itens,
         limparVenda,
@@ -905,6 +906,7 @@ export default function TotalVenda() {
                     subtotal={subtotalVenda}
                     desconto={valorDesconto}
                     promocao={promocaoAplicada}
+                    plataforma={plataformaVenda || "Sistema"}
 
                     emitirNota={
                         podeEmitirNfce

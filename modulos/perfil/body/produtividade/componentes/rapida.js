@@ -175,6 +175,8 @@ async function criarVenda(venda) {
 
                 produtos: venda.itens,
 
+                plataforma: venda.plataforma || "Sistema",
+
                 /*
                     Venda rápida continua sem CPF.
             

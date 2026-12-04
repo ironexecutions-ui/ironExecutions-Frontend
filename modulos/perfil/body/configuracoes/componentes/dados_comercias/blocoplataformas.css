@@ -1,0 +1,811 @@
+/* =========================================================
+   CONTAINER PRINCIPAL
+========================================================= */
+
+.bp-container {
+    width: 100%;
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 15px;
+    box-sizing: border-box;
+    color: #1d3045;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.bp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 23px;
+    border-bottom: 1px solid #edf0f3;
+}
+
+.bp-header-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.bp-titulo-linha {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.bp-titulo {
+    margin: 0;
+    color: #172e47;
+    font-size: 20px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+}
+
+.bp-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #edf4f8;
+    color: #315c7e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.bp-descricao {
+    max-width: 540px;
+    margin: 8px 0 0;
+    color: #7b8997;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.bp-resumo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 83px;
+    min-height: 70px;
+    padding: 8px;
+    border: 1px solid #e3eaf0;
+    border-radius: 11px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
+
+.bp-resumo-numero {
+    color: #193d5e;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.bp-resumo-texto {
+    margin-top: 5px;
+    color: #84909c;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   MENSAGENS
+========================================================= */
+
+.bp-mensagem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.bp-mensagem button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    border: none;
+    background: transparent;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.bp-mensagem-erro {
+    border: 1px solid #f0d1d1;
+    background: #fff5f5;
+    color: #a43c3c;
+}
+
+.bp-mensagem-erro button {
+    color: #a43c3c;
+}
+
+.bp-mensagem-sucesso {
+    border: 1px solid #cce5d4;
+    background: #f2faf4;
+    color: #287347;
+}
+
+.bp-mensagem-sucesso button {
+    color: #287347;
+}
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.bp-secao {
+    margin-top: 25px;
+}
+
+.bp-secao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.bp-subtitulo {
+    margin: 0;
+    color: #263e55;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.bp-ajuda {
+    margin: 5px 0 0;
+    color: #8a96a2;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.bp-total-disponiveis {
+    padding: 6px 10px;
+    border: 1px solid #e7ebef;
+    border-radius: 20px;
+    background: #fafbfd;
+    color: #63778a;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   GRADE DE PLATAFORMAS
+========================================================= */
+
+.bp-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,
+            minmax(125px, 1fr));
+    gap: 13px;
+}
+
+/* =========================================================
+   CARTÃO DE PLATAFORMA
+========================================================= */
+
+.bp-card-plataforma {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    min-height: 151px;
+    padding: 15px 10px 12px;
+    border: 1px solid #e7ebef;
+    border-radius: 11px;
+    background: #ffffff;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.bp-card-plataforma:hover:not(:disabled) {
+    border-color: #9db5c9;
+    background: #f9fbfd;
+    box-shadow: 0 5px 16px rgba(30, 65, 95, 0.09);
+    transform: translateY(-3px);
+}
+
+.bp-card-plataforma:focus-visible {
+    outline: 3px solid rgba(40, 91, 134, 0.2);
+    outline-offset: 3px;
+}
+
+.bp-logo-area {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 65px;
+    margin-bottom: 10px;
+}
+
+.bp-logo {
+    display: block;
+    width: 100%;
+    max-width: 95px;
+    height: 57px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.bp-card-plataforma:hover:not(:disabled) .bp-logo {
+    transform: scale(1.07);
+}
+
+.bp-nome-plataforma {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    color: #35495e;
+    font-size: 12px;
+    font-weight: 750;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bp-acao-plataforma {
+    margin-top: 9px;
+    color: #426a8b;
+    font-size: 10px;
+    font-weight: 750;
+    transition: color 0.2s ease;
+}
+
+.bp-card-plataforma:hover:not(:disabled) .bp-acao-plataforma {
+    color: #173e61;
+}
+
+/* =========================================================
+   PLATAFORMA JÁ ADICIONADA
+========================================================= */
+
+.bp-card-adicionada {
+    border-color: #b9d9c5;
+    background: #f5faf6;
+    cursor: default;
+}
+
+.bp-card-adicionada:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.bp-card-adicionada .bp-nome-plataforma {
+    color: #285d3e;
+}
+
+.bp-acao-adicionada {
+    color: #318252;
+}
+
+.bp-check {
+    position: absolute;
+    top: -4px;
+    right: calc(50% - 48px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #30915a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    box-sizing: border-box;
+}
+
+.bp-card-bloqueado {
+    cursor: default;
+}
+
+/* =========================================================
+   CARREGAMENTO DO LOGOTIPO
+========================================================= */
+
+.bp-logo-carregando {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 8px;
+}
+
+.bp-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #dbe4ec;
+    border-top-color: #27577d;
+    border-radius: 50%;
+    animation: bp-girar 0.7s linear infinite;
+}
+
+@keyframes bp-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.bp-carregando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 140px;
+    border: 1px solid #edf0f3;
+    border-radius: 10px;
+    color: #788796;
+    font-size: 13px;
+}
+
+.bp-carregando .bp-spinner {
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================================
+   ADICIONAR PLATAFORMA PERSONALIZADA
+========================================================= */
+
+.bp-personalizada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px dashed #cbd8e3;
+    border-radius: 10px;
+    background: #f9fbfd;
+}
+
+.bp-personalizada-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.bp-personalizada-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    border: 1px solid #dce6ee;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #315d80;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.bp-personalizada-info strong {
+    display: block;
+    color: #344b61;
+    font-size: 13px;
+}
+
+.bp-personalizada-info p {
+    margin: 5px 0 0;
+    color: #8693a0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.bp-botao-personalizada {
+    flex-shrink: 0;
+    padding: 10px 15px;
+    border: 1px solid #244e70;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #244e70;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bp-botao-personalizada:hover {
+    background: #244e70;
+    color: #ffffff;
+}
+
+/* =========================================================
+   FORMULÁRIO PERSONALIZADO
+========================================================= */
+
+.bp-form-personalizada {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 17px;
+    border: 1px solid #e5ebf0;
+    border-radius: 9px;
+    background: #ffffff;
+    animation: bp-aparecer 0.2s ease;
+}
+
+@keyframes bp-aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bp-input-personalizada {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.bp-input-personalizada label {
+    color: #43576b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bp-input-personalizada input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dce4eb;
+    border-radius: 7px;
+    outline: none;
+    background: #ffffff;
+    color: #263c50;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bp-input-personalizada input:focus {
+    border-color: #315f85;
+    box-shadow: 0 0 0 3px rgba(49, 95, 133, 0.09);
+}
+
+.bp-form-personalizada>button {
+    height: 43px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 7px;
+    background: #193e5e;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.bp-form-personalizada>button:hover:not(:disabled) {
+    background: #2b6086;
+}
+
+.bp-form-personalizada>button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   MINHAS PLATAFORMAS
+========================================================= */
+
+.bp-secao-cadastradas {
+    padding-top: 22px;
+    border-top: 1px solid #edf0f3;
+}
+
+.bp-lista-cadastradas {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.bp-item-cadastrado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 14px;
+    border: 1px solid #e7edf1;
+    border-radius: 9px;
+    background: #ffffff;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.bp-item-cadastrado:hover {
+    border-color: #cbd9e4;
+    background: #fbfcfd;
+}
+
+.bp-item-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.bp-item-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    padding: 5px;
+    border: 1px solid #edf0f3;
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.bp-item-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.bp-item-logo span {
+    color: #2a5274;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.bp-item-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.bp-item-texto strong {
+    overflow: hidden;
+    color: #30475d;
+    font-size: 13px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bp-item-texto>span {
+    color: #8b97a2;
+    font-size: 11px;
+}
+
+.bp-item-acoes {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bp-item-ativo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #398054;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bp-item-ativo>span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #39a567;
+}
+
+.bp-botao-excluir {
+    padding: 8px 11px;
+    border: 1px solid #eadada;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #a34848;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bp-botao-excluir:hover:not(:disabled) {
+    border-color: #c66b6b;
+    background: #fff4f4;
+}
+
+.bp-botao-excluir:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.bp-sem-plataformas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+    padding: 22px;
+    border: 1px dashed #dce4eb;
+    border-radius: 10px;
+    background: #fafcfd;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.bp-sem-plataformas-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 10px;
+    background: #eaf1f6;
+    color: #315e81;
+    font-size: 26px;
+}
+
+.bp-sem-plataformas strong {
+    margin-top: 11px;
+    color: #42586c;
+    font-size: 13px;
+}
+
+.bp-sem-plataformas p {
+    max-width: 330px;
+    margin: 6px 0 0;
+    color: #8995a1;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.bp-lista-carregando {
+    padding: 22px;
+    color: #8995a1;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 700px) {
+    .bp-container {
+        padding: 19px;
+    }
+
+    .bp-grade {
+        grid-template-columns: repeat(auto-fill,
+                minmax(110px, 1fr));
+        gap: 10px;
+    }
+
+    .bp-card-plataforma {
+        min-height: 143px;
+        padding: 12px 8px;
+    }
+
+    .bp-logo {
+        max-width: 82px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bp-container {
+        padding: 15px;
+        border-radius: 11px;
+    }
+
+    .bp-header {
+        align-items: flex-start;
+    }
+
+    .bp-titulo {
+        font-size: 17px;
+    }
+
+    .bp-resumo {
+        min-width: 67px;
+        min-height: 62px;
+    }
+
+    .bp-resumo-numero {
+        font-size: 21px;
+    }
+
+    .bp-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .bp-card-plataforma {
+        min-height: 140px;
+    }
+
+    .bp-personalizada {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .bp-botao-personalizada {
+        width: 100%;
+    }
+
+    .bp-form-personalizada {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .bp-form-personalizada>button {
+        width: 100%;
+    }
+
+    .bp-secao-cabecalho {
+        align-items: flex-start;
+    }
+
+    .bp-item-cadastrado {
+        align-items: flex-start;
+    }
+
+    .bp-item-acoes {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 350px) {
+    .bp-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bp-item-logo {
+        width: 36px;
+        height: 36px;
+    }
+
+    .bp-item-texto strong {
+        font-size: 11px;
+    }
+}

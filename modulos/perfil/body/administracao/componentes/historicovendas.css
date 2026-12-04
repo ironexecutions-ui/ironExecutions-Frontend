@@ -1563,3 +1563,141 @@
 .hv-protocolo-copiado .hv-protocolo-acao {
     color: #15803d !important;
 }
+
+/* ==========================================
+   PLATAFORMA | CÉLULA DA TABELA
+========================================== */
+
+.hv-plataforma {
+    min-width: 105px;
+    padding: 10px 14px !important;
+
+    text-align: center !important;
+    vertical-align: middle !important;
+
+    white-space: nowrap;
+}
+
+/* ==========================================
+   LOGO DA PLATAFORMA
+========================================== */
+
+.hv-plataforma-logo {
+    display: block;
+
+    width: 78px;
+    height: 36px;
+    max-width: 100%;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    border-radius: 5px;
+
+    filter: saturate(0.95);
+
+    transition:
+        transform 0.22s ease,
+        filter 0.22s ease,
+        opacity 0.22s ease;
+}
+
+.hv-plataforma-logo:hover {
+    transform: scale(1.09);
+    filter: saturate(1.15);
+}
+
+/* ==========================================
+   TEXTO DA PLATAFORMA
+   FALLBACK SEM LOGO
+========================================== */
+
+.hv-plataforma-texto,
+.hv-plataforma-valor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 29px;
+    box-sizing: border-box;
+
+    padding: 5px 12px;
+
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+
+    background: linear-gradient(145deg,
+            #ffffff 0%,
+            #f3f6fa 100%);
+
+    color: #244365;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+
+    line-height: 1.2;
+    white-space: nowrap;
+
+    box-shadow:
+        0 2px 5px rgba(15, 23, 42, 0.035),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.hv-plataforma-texto:hover,
+.hv-plataforma-valor:hover {
+    border-color: #b8cbe0;
+
+    background: #edf4fb;
+
+    box-shadow:
+        0 3px 9px rgba(30, 58, 138, 0.08);
+
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 768px) {
+    .hv-plataforma {
+        min-width: 88px;
+        padding: 9px 10px !important;
+    }
+
+    .hv-plataforma-logo {
+        width: 66px;
+        height: 31px;
+    }
+
+    .hv-plataforma-texto,
+    .hv-plataforma-valor {
+        min-height: 26px;
+        padding: 4px 9px;
+
+        font-size: 10px;
+        border-radius: 7px;
+    }
+}
+
+/* ==========================================
+   ACESSIBILIDADE
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hv-plataforma-logo,
+    .hv-plataforma-texto,
+    .hv-plataforma-valor {
+        transition: none;
+    }
+}

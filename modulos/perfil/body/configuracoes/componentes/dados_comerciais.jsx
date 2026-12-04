@@ -5,7 +5,7 @@ import ModalEndereco from "./dados_comercias/modalendereco";
 import "./dados_comerciais.css";
 import { URL } from "../../url";
 import BlocoPix from "./dados_comercias/blocopix";
-
+import BlocoPlataformas from "./dados_comercias/blocoplataformas";
 export default function DadosComerciais() {
 
     const [tiposLetra, setTiposLetra] = useState([]);
@@ -1254,7 +1254,19 @@ export default function DadosComerciais() {
                 />
 
             </section>
+            {/* =================================================
+    PLATAFORMAS DE VENDAS
+================================================= */}
 
+            <section className="dc-section">
+
+                <BlocoPlataformas
+                    comercioId={dados.id}
+                    podeEditar={podeEditar}
+                    token={token}
+                />
+
+            </section>
 
             {/* =================================================
                 PIX

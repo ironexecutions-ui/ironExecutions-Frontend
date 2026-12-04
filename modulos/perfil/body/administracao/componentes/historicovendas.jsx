@@ -3,9 +3,33 @@ import { createPortal } from "react-dom";
 
 import { API_URL } from "../../../../../config";
 import PreviewProdutosVenda from "./previewprodutosvendas";
-
+import logoInstagram from "./plataformas/instagram.jpeg";
+import logoMeli from "./plataformas/meli.png";
+import logoShopee from "./plataformas/shopee.png";
+import logoTiktok from "./plataformas/tiktok.jpeg";
+import logoWhatsapp from "./plataformas/whatsapp.png";
 import "./historicovendas.css";
+// ==========================================
+// LOGOS DAS PLATAFORMAS
+// ==========================================
 
+const logosPlataformas = {
+    instagram: logoInstagram,
+    meli: logoMeli,
+    shopee: logoShopee,
+    tiktok: logoTiktok,
+    whatsapp: logoWhatsapp
+};
+
+function obterLogoPlataforma(plataforma) {
+    const nome = String(plataforma || "Sistema")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    return logosPlataformas[nome] || null;
+}
 export default function HistoricoVendas() {
 
     const [previewAtivo, setPreviewAtivo] = useState(false);
@@ -25,6 +49,7 @@ export default function HistoricoVendas() {
     const [filtroValorMax, setFiltroValorMax] = useState("");
     const [filtroDataMin, setFiltroDataMin] = useState("");
     const [filtroStatus, setFiltroStatus] = useState("");
+    const [filtroPlataforma, setFiltroPlataforma] = useState("");
 
     const token = localStorage.getItem("token");
 
@@ -766,9 +791,33 @@ export default function HistoricoVendas() {
             }
 
 
+            /* =================================================
+               PLATAFORMA
+            ================================================= */
+
+            const plataformaVenda = String(
+                v.plataforma || "Sistema"
+            ).trim();
+
+            if (
+                filtroPlataforma &&
+                plataformaVenda.toLowerCase() !==
+                filtroPlataforma.toLowerCase()
+            ) {
+                return false;
+            }
+
             return true;
 
         });
+
+    const plataformasDisponiveis = [
+        ...new Set(
+            vendas.map(v =>
+                String(v.plataforma || "Sistema").trim() || "Sistema"
+            )
+        )
+    ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
     async function copiarProtocolo(protocolo) {
         const texto = String(protocolo);
@@ -944,6 +993,25 @@ export default function HistoricoVendas() {
 
                 </select>
 
+                <select
+                    value={filtroPlataforma}
+                    onChange={e =>
+                        setFiltroPlataforma(e.target.value)
+                    }
+                    aria-label="Filtrar por plataforma"
+                >
+                    <option value="">Todas as plataformas</option>
+
+                    {plataformasDisponiveis.map(plataforma => (
+                        <option
+                            key={plataforma}
+                            value={plataforma}
+                        >
+                            {plataforma}
+                        </option>
+                    ))}
+                </select>
+
 
                 <button
                     className={
@@ -988,6 +1056,7 @@ export default function HistoricoVendas() {
 
                             <th>Pagamento</th>
                             <th>Status</th>
+                            <th>Plataforma</th>
                             <th>Operador</th>
 
                             <th>Módulo</th>
@@ -1101,6 +1170,26 @@ export default function HistoricoVendas() {
                                         }
                                     >
                                         {v.status}
+                                    </td>
+
+                                    <td className="hv-plataforma">
+                                        {(() => {
+                                            const nomePlataforma = v.plataforma || "Sistema";
+                                            const logo = obterLogoPlataforma(nomePlataforma);
+
+                                            return logo ? (
+                                                <img
+                                                    src={logo}
+                                                    alt={nomePlataforma}
+                                                    title={nomePlataforma}
+                                                    className="hv-plataforma-logo"
+                                                />
+                                            ) : (
+                                                <span className="hv-plataforma-texto">
+                                                    {nomePlataforma}
+                                                </span>
+                                            );
+                                        })()}
                                     </td>
 
 

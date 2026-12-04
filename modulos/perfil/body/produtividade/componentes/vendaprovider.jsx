@@ -16,6 +16,9 @@ export function VendaProvider({ children }) {
 
     const [produtoAtual, setProdutoAtual] = useState(null);
 
+    // Plataforma vinculada somente à venda atualmente aberta.
+    const [plataformaVenda, setPlataformaVenda] = useState("Sistema");
+
     const [itens, setItens] = useState(() => {
         try {
             const salvos = localStorage.getItem("itensVenda");
@@ -257,6 +260,7 @@ export function VendaProvider({ children }) {
         setItens([]);
         setTotal(0);
         setPromocaoAplicada(null);
+        setPlataformaVenda("Sistema");
 
         localStorage.removeItem("itensVenda");
         localStorage.removeItem("promocaoVenda");
@@ -673,6 +677,9 @@ export function VendaProvider({ children }) {
 
                 pagamento,
 
+                // Congela a plataforma junto com os demais dados da venda.
+                plataforma: plataformaVenda || "Sistema",
+
                 /* TOTAL ANTES DA PROMOÇÃO */
                 subtotal:
                     Number(subtotalVenda),
@@ -716,7 +723,8 @@ export function VendaProvider({ children }) {
             valorDesconto,
             totalComDesconto,
             promocaoAplicada,
-            emitirNota
+            emitirNota,
+            plataformaVenda
         ]
     );
     /* ===============================
@@ -844,6 +852,9 @@ export function VendaProvider({ children }) {
 
                 produtoAtual,
                 setProdutoAtual,
+
+                plataformaVenda,
+                setPlataformaVenda,
 
                 itens,
                 adicionarItemPeso,

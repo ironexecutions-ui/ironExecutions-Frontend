@@ -343,3 +343,299 @@
         transition: none !important;
     }
 }
+
+
+/* =====================================================
+   PAINEL GERAL | VALIDAÇÃO DE ACESSO
+   IDENTIDADE VISUAL IRON EXECUTIONS
+   ===================================================== */
+
+.painel-geral-validacao-carregando,
+.painel-geral-validacao-negada {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    padding: 35px 20px !important;
+    box-sizing: border-box !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif !important;
+}
+
+.painel-geral-validacao-carregando *,
+.painel-geral-validacao-negada * {
+    box-sizing: border-box !important;
+}
+
+/* =====================================================
+   CARD CENTRAL
+   ===================================================== */
+
+.painel-geral-validacao-card {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 460px !important;
+    padding: 38px 32px 25px !important;
+    overflow: hidden !important;
+    background: linear-gradient(145deg,
+            #111827 0%,
+            #172033 55%,
+            #111827 100%) !important;
+    border: 1px solid #29364b !important;
+    border-radius: 17px !important;
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+    text-align: center !important;
+    animation: painel-geral-card-entrada 0.45s ease both !important;
+}
+
+/* Detalhe superior */
+
+.painel-geral-validacao-card::before {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 12% !important;
+    width: 76% !important;
+    height: 2px !important;
+    background: linear-gradient(90deg,
+            transparent,
+            #3b82f6,
+            transparent) !important;
+}
+
+/* =====================================================
+   ÍCONE DE CARREGAMENTO
+   ===================================================== */
+
+.painel-geral-loading-icone,
+.painel-geral-negado-icone {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 76px !important;
+    height: 76px !important;
+    margin-bottom: 25px !important;
+    border-radius: 19px !important;
+}
+
+.painel-geral-loading-icone {
+    background: rgba(37, 99, 235, 0.10) !important;
+    border: 1px solid rgba(96, 165, 250, 0.25) !important;
+    box-shadow: 0 0 30px rgba(37, 99, 235, 0.08) !important;
+}
+
+.painel-geral-loading-spinner {
+    display: block !important;
+    width: 35px !important;
+    height: 35px !important;
+    border: 3px solid rgba(96, 165, 250, 0.15) !important;
+    border-top-color: #60a5fa !important;
+    border-right-color: #3b82f6 !important;
+    border-radius: 50% !important;
+    animation: painel-geral-spinner 0.85s linear infinite !important;
+}
+
+/* =====================================================
+   TEXTOS
+   ===================================================== */
+
+.painel-geral-validacao-textos {
+    width: 100% !important;
+}
+
+.painel-geral-validacao-etiqueta {
+    display: inline-block !important;
+    margin-bottom: 11px !important;
+    color: #60a5fa !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.8px !important;
+}
+
+.painel-geral-validacao-textos h1 {
+    margin: 0 0 11px !important;
+    color: #f8fafc !important;
+    font-size: clamp(21px, 3vw, 25px) !important;
+    font-weight: 750 !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.painel-geral-validacao-textos p {
+    max-width: 350px !important;
+    margin: 0 auto !important;
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.8 !important;
+}
+
+/* =====================================================
+   BARRA DE PROGRESSO
+   ===================================================== */
+
+.painel-geral-loading-progresso {
+    width: 100% !important;
+    height: 4px !important;
+    margin-top: 29px !important;
+    overflow: hidden !important;
+    background: #263247 !important;
+    border-radius: 10px !important;
+}
+
+.painel-geral-loading-progresso span {
+    display: block !important;
+    width: 38% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg,
+            #2563eb,
+            #60a5fa) !important;
+    border-radius: inherit !important;
+    animation: painel-geral-progresso 1.6s ease-in-out infinite !important;
+}
+
+/* =====================================================
+   RODAPÉ
+   ===================================================== */
+
+.painel-geral-validacao-rodape {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 24px !important;
+    padding-top: 17px !important;
+    color: #64748b !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.12) !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+}
+
+/* =====================================================
+   ACESSO NEGADO
+   ===================================================== */
+
+.painel-geral-negado-icone {
+    color: #fca5a5 !important;
+    background: rgba(220, 38, 38, 0.10) !important;
+    border: 1px solid rgba(248, 113, 113, 0.23) !important;
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.06) !important;
+}
+
+.painel-geral-negado-icone span {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    border: 2px solid #f87171 !important;
+    border-radius: 50% !important;
+    font-size: 23px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+}
+
+.painel-geral-etiqueta-negada {
+    color: #f87171 !important;
+}
+
+.painel-geral-negado-aviso {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    width: 100% !important;
+    margin-top: 25px !important;
+    padding: 12px !important;
+    color: #fca5a5 !important;
+    background: rgba(220, 38, 38, 0.08) !important;
+    border: 1px solid rgba(248, 113, 113, 0.16) !important;
+    border-radius: 9px !important;
+    font-size: 11px !important;
+    font-weight: 650 !important;
+}
+
+.painel-geral-negado-ponto {
+    width: 7px !important;
+    height: 7px !important;
+    flex: 0 0 7px !important;
+    background: #ef4444 !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 9px rgba(239, 68, 68, 0.5) !important;
+}
+
+/* =====================================================
+   ANIMAÇÕES
+   ===================================================== */
+
+@keyframes painel-geral-spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes painel-geral-progresso {
+    0% {
+        transform: translateX(-110%);
+    }
+
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+@keyframes painel-geral-card-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   RESPONSIVIDADE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .painel-geral-validacao-carregando,
+    .painel-geral-validacao-negada {
+        min-height: 320px !important;
+        padding: 20px 12px !important;
+    }
+
+    .painel-geral-validacao-card {
+        max-width: 100% !important;
+        padding: 30px 20px 22px !important;
+        border-radius: 14px !important;
+    }
+
+    .painel-geral-loading-icone,
+    .painel-geral-negado-icone {
+        width: 66px !important;
+        height: 66px !important;
+        margin-bottom: 21px !important;
+    }
+
+    .painel-geral-validacao-textos p {
+        font-size: 12px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .painel-geral-loading-spinner,
+    .painel-geral-loading-progresso span,
+    .painel-geral-validacao-card {
+        animation: none !important;
+    }
+}
