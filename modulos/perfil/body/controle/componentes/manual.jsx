@@ -883,7 +883,6 @@ export default function Manual() {
 
                 <body>
                     <main class="documento">
-                        <h1 class="documento-titulo">${tituloDocumento}</h1>
 
                         <article class="documento-conteudo">
                             ${conteudoLimpo}
