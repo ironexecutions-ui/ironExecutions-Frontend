@@ -378,11 +378,25 @@ export default function ResumoProdutos() {
 
     useEffect(() => { carregar(); }, []);
 
+    function itemEhServico(item) {
+        return Boolean(
+            item?.tempo_servico ||
+            item?.termino ||
+            item?.tipo_paga_tempo
+        );
+    }
+
     function colunaUnidade(item) {
+        if (itemEhServico(item)) {
+            return item.tempo_servico || item.termino || "Tempo não informado";
+        }
+
         if (item.produto_id > 0)
             return `${item.unidades}x ${item.nome_produto_base}`;
+
         if (item.unidade) return item.unidade;
-        return item.tempo_servico;
+
+        return "Não informada";
     }
 
     if (modo !== "lista") {
@@ -968,6 +982,9 @@ export default function ResumoProdutos() {
                                         const unidadeProduto =
                                             colunaUnidade(item);
 
+                                        const ehServico =
+                                            itemEhServico(item);
+
                                         const categoriaProduto =
                                             String(item.categoria || "").trim();
 
@@ -975,7 +992,7 @@ export default function ResumoProdutos() {
 
                                             <div
                                                 className={`card-produto resumo-produto-card-atualizado ${item.duplicado ? "duplicado" : ""
-                                                    }`}
+                                                    } ${ehServico ? "resumo-produto-card-servico" : ""}`}
                                                 key={item.id}
                                             >
 
@@ -1041,6 +1058,12 @@ export default function ResumoProdutos() {
 
                                                                 <div className="resumo-produto-card-tags">
 
+                                                                    {ehServico && (
+                                                                        <span className="resumo-produto-card-tipo-servico">
+                                                                            Serviço
+                                                                        </span>
+                                                                    )}
+
                                                                     <span
                                                                         className={`resumo-produto-card-ironstore ${estaNaIronStore
                                                                             ? "resumo-produto-card-ironstore-ativo"
@@ -1096,7 +1119,7 @@ export default function ResumoProdutos() {
                                                             <div className="resumo-produto-card-detalhe">
 
                                                                 <span className="resumo-produto-card-detalhe-label">
-                                                                    Unidade
+                                                                    {ehServico ? "Tempo" : "Unidade"}
                                                                 </span>
 
                                                                 <strong className="resumo-produto-card-detalhe-valor">
@@ -1104,6 +1127,17 @@ export default function ResumoProdutos() {
                                                                 </strong>
 
                                                             </div>
+
+                                                            {ehServico && (
+                                                                <div className="resumo-produto-card-detalhe resumo-produto-card-detalhe-pagamento">
+                                                                    <span className="resumo-produto-card-detalhe-label">
+                                                                        Pagamento
+                                                                    </span>
+                                                                    <strong className="resumo-produto-card-detalhe-valor">
+                                                                        {item.tipo_paga_tempo || "Não informado"}
+                                                                    </strong>
+                                                                </div>
+                                                            )}
 
                                                             <div className="resumo-produto-card-detalhe resumo-produto-card-detalhe-categoria">
 

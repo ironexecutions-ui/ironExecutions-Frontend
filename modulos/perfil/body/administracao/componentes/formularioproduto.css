@@ -9275,3 +9275,446 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* =========================================================
+   TEMPO PARA CONCLUSÃO DO SERVIÇO
+   INTEGRAÇÃO COM O FORMULÁRIO PREMIUM LIGHT
+========================================================= */
+
+/* Grupo do novo campo */
+
+.form-produto .grid .formulario-produto-grupo-termino-servico {
+    grid-column: auto;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    box-sizing: border-box;
+}
+
+/* Label */
+
+.form-produto .grid .formulario-produto-label-termino-servico {
+    display: block;
+    margin: 0 0 7px 2px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: 0.15px;
+}
+
+/* Campo */
+
+.form-produto .grid .formulario-produto-campo-termino-servico {
+    width: 100%;
+    height: 49px;
+    min-height: 49px;
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+
+    background: linear-gradient(180deg,
+            #ffffff,
+            #f8fafc);
+
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    outline: none;
+
+    box-shadow:
+        inset 0 1px 2px rgba(15, 23, 42, 0.035),
+        0 2px 5px rgba(15, 23, 42, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease;
+}
+
+/* Placeholder */
+
+.form-produto .grid .formulario-produto-campo-termino-servico::placeholder {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Hover */
+
+.form-produto .grid .formulario-produto-campo-termino-servico:hover {
+    border-color: #94a3b8;
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 14px rgba(15, 23, 42, 0.055);
+}
+
+/* Focus */
+
+.form-produto .grid .formulario-produto-campo-termino-servico:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    color: #020617;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.11),
+        0 11px 25px rgba(37, 99, 235, 0.12);
+}
+
+/* Texto explicativo */
+
+.form-produto .grid .formulario-produto-ajuda-termino-servico {
+    display: block;
+    margin: 7px 2px 0;
+
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .form-produto .grid .formulario-produto-label-termino-servico {
+        margin-bottom: 6px;
+        font-size: 11px;
+    }
+
+    .form-produto .grid .formulario-produto-campo-termino-servico {
+        height: 48px;
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+    .form-produto .grid .formulario-produto-ajuda-termino-servico {
+        font-size: 10px;
+        line-height: 1.45;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .form-produto .grid .formulario-produto-campo-termino-servico {
+        height: 46px;
+        min-height: 46px;
+        padding: 0 13px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+
+    .form-produto .grid .formulario-produto-ajuda-termino-servico {
+        margin-top: 6px;
+        font-size: 10px;
+    }
+}
+
+/* =========================================================
+   ACESSIBILIDADE
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-produto .grid .formulario-produto-campo-termino-servico {
+        transition: none;
+    }
+}
+
+/* LABEL E ÍCONE DE AJUDA */
+
+.formulario-produto-label-termino-servico {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.formulario-produto-ajuda-tooltip-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formulario-produto-ajuda-tooltip-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 17px;
+    height: 17px;
+    min-width: 17px;
+
+    border: 1px solid #94a3b8;
+    border-radius: 50%;
+
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: help;
+    transition: all 0.2s ease;
+}
+
+.formulario-produto-ajuda-tooltip-icone:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+/* TOOLTIP */
+
+.formulario-produto-ajuda-tooltip-texto {
+    position: absolute;
+    z-index: 9999;
+
+    left: 50%;
+    bottom: calc(100% + 10px);
+
+    width: 250px;
+    padding: 12px 14px;
+
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #334155;
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.13);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateX(-50%);
+
+    transition:
+        opacity 0.18s ease,
+        visibility 0.18s ease;
+}
+
+/* PEQUENA SETA */
+
+.formulario-produto-ajuda-tooltip-texto::after {
+    content: "";
+
+    position: absolute;
+    top: 100%;
+    left: 50%;
+
+    width: 9px;
+    height: 9px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dbeafe;
+    border-bottom: 1px solid #dbeafe;
+
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* EXIBIR AO PASSAR O MOUSE */
+
+.formulario-produto-ajuda-tooltip-container:hover .formulario-produto-ajuda-tooltip-texto,
+.formulario-produto-ajuda-tooltip-container:focus-within .formulario-produto-ajuda-tooltip-texto {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .formulario-produto-ajuda-tooltip-texto {
+        left: 0;
+        width: 230px;
+        transform: translateX(-10%);
+    }
+}
+
+
+/* PERIODICIDADE DE PAGAMENTO DO SERVIÇO */
+
+.formulario-produto-grupo-periodicidade-pagamento {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    gap: 0;
+    box-sizing: border-box;
+}
+
+.formulario-produto-label-periodicidade-pagamento {
+    display: block;
+    margin: 0 0 7px 2px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.formulario-produto-campo-periodicidade-pagamento {
+    width: 100%;
+    height: 49px;
+    min-height: 49px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    color: #0f172a;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    outline: none;
+    cursor: pointer;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formulario-produto-campo-periodicidade-pagamento:hover {
+    border-color: #94a3b8;
+}
+
+.formulario-produto-campo-periodicidade-pagamento:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.11);
+}
+
+@media (max-width: 768px) {
+    .formulario-produto-campo-periodicidade-pagamento {
+        height: 48px;
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 420px) {
+    .formulario-produto-campo-periodicidade-pagamento {
+        height: 46px;
+        min-height: 46px;
+        padding: 0 12px;
+        font-size: 12px;
+        border-radius: 12px;
+    }
+}
+
+
+/* =========================================================
+   IDENTIDADE VISUAL DO CADASTRO DE SERVIÇOS
+   ========================================================= */
+
+.form-produto.form-produto-modo-servico {
+    background:
+        radial-gradient(circle at 0% 0%, rgba(13, 148, 136, 0.12), transparent 28%),
+        radial-gradient(circle at 100% 0%, rgba(20, 184, 166, 0.08), transparent 30%),
+        linear-gradient(145deg, #ffffff 0%, #f0fdfa 52%, #ecfeff 100%) !important;
+    border-color: rgba(13, 148, 136, 0.24) !important;
+    box-shadow:
+        0 24px 65px rgba(15, 23, 42, 0.09),
+        0 6px 20px rgba(13, 148, 136, 0.07),
+        inset 0 1px 0 #ffffff !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-topo-unico {
+    background: linear-gradient(135deg, #f0fdfa, #ecfeff) !important;
+    border-color: rgba(13, 148, 136, 0.22) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-topo-unico h4 {
+    color: #115e59 !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-topo-unico h4::before {
+    background: linear-gradient(180deg, #0f766e, #2dd4bf) !important;
+    box-shadow: 0 0 14px rgba(13, 148, 136, 0.28) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-grid-campos {
+    background: rgba(240, 253, 250, 0.62) !important;
+    border-color: rgba(13, 148, 136, 0.14) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-tipos-seletor button.ativo {
+    background: linear-gradient(135deg, #115e59, #0f766e) !important;
+    border-color: #14b8a6 !important;
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.20) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-salvar-principal {
+    background: linear-gradient(135deg, #115e59, #0f766e) !important;
+    border-color: #0f766e !important;
+    box-shadow: 0 9px 22px rgba(13, 148, 136, 0.20) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-salvar-principal:hover {
+    background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+    border-color: #2dd4bf !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-campo-preco,
+.form-produto.form-produto-modo-servico .formulario-produto-campo-tempo-servico,
+.form-produto.form-produto-modo-servico .formulario-produto-campo-periodicidade-pagamento {
+    border-color: #99cfc8 !important;
+    background: linear-gradient(180deg, #ffffff, #f0fdfa) !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-campo-preco:focus,
+.form-produto.form-produto-modo-servico .formulario-produto-campo-tempo-servico:focus,
+.form-produto.form-produto-modo-servico .formulario-produto-campo-periodicidade-pagamento:focus {
+    border-color: #0d9488 !important;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.13), 0 8px 18px rgba(13, 148, 136, 0.08) !important;
+}
+
+/* Preço, tempo e periodicidade ficam alinhados no mesmo bloco visual */
+
+.formulario-produto-grupo-tempo-servico-preco {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+}
+
+.formulario-produto-grupo-periodicidade-pagamento {
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    gap: 7px !important;
+}
+
+.form-produto.form-produto-modo-servico .formulario-produto-label-preco,
+.form-produto.form-produto-modo-servico .formulario-produto-label-tempo-servico,
+.form-produto.form-produto-modo-servico .formulario-produto-label-periodicidade-pagamento {
+    color: #115e59 !important;
+}
+
+@media (max-width: 700px) {
+
+    .formulario-produto-grupo-tempo-servico-preco,
+    .formulario-produto-grupo-periodicidade-pagamento {
+        grid-column: auto !important;
+        width: 100% !important;
+    }
+}

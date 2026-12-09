@@ -1,10 +1,11 @@
-/* =========================================================
+/* ==========================================================
    MENU CONTROLE
-   CONTAINER PRINCIPAL
-========================================================= */
+   DESIGN ADMINISTRATIVO PROFISSIONAL
+========================================================== */
 
-.menu-controle-container {
+.mcx-container {
     width: 100% !important;
+    min-width: 0 !important;
     min-height: 100% !important;
 
     display: flex !important;
@@ -14,492 +15,435 @@
 
     font-family:
         Inter,
-        system-ui,
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
         sans-serif !important;
+
+    color: #172b45 !important;
 }
 
 
-/* =========================================================
-   ÁREA DOS BOTÕES
-========================================================= */
+/* ==========================================================
+   NAVEGAÇÃO PRINCIPAL
+========================================================== */
 
-.menu-controle-botoes {
+.mcx-navigation {
     width: 100% !important;
+    min-width: 0 !important;
 
     display: flex !important;
     align-items: center !important;
-    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
 
-    gap: 10px !important;
+    gap: 9px !important;
 
-    padding: 10px !important;
-    margin: 0 0 20px 0 !important;
+    padding: 11px !important;
+    margin-bottom: 22px !important;
 
     box-sizing: border-box !important;
 
-    background: linear-gradient(180deg,
-            #f5f7fa 0%,
-            #edf1f5 100%) !important;
+    background: linear-gradient(145deg,
+            #ffffff 0%,
+            #f8fafc 100%) !important;
 
-    border: 1px solid #d5dde7 !important;
-    border-radius: 14px !important;
+    border: 1px solid #e1e8f0 !important;
+    border-radius: 15px !important;
 
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 2px 5px rgba(15, 23, 42, 0.05),
-        0 8px 20px rgba(15, 23, 42, 0.04) !important;
+        0 2px 5px rgba(15, 35, 65, 0.025),
+        0 8px 24px rgba(15, 35, 65, 0.045),
+        inset 0 1px 0 #ffffff !important;
 
     position: relative !important;
-
-    overflow: visible !important;
+    isolation: isolate !important;
 }
 
 
-/* =========================================================
-   BOTÃO BASE
-========================================================= */
+/* ==========================================================
+   BOTÕES
+========================================================== */
 
-.menu-controle-btn {
+.mcx-nav-btn {
     position: relative !important;
 
-    min-width: 135px !important;
-    min-height: 46px !important;
-    height: 46px !important;
+    min-width: 120px !important;
+    min-height: 45px !important;
 
     display: inline-flex !important;
-
     align-items: center !important;
     justify-content: center !important;
 
-    gap: 8px !important;
+    gap: 9px !important;
 
-    padding: 0 22px !important;
-    margin: 0 !important;
+    padding: 0 16px !important;
 
     box-sizing: border-box !important;
 
     background: #ffffff !important;
 
-    color: #344054 !important;
+    color: #52647a !important;
 
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 9px !important;
+    border: 1px solid #e1e7ef !important;
+    border-radius: 10px !important;
 
-    font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif !important;
-
-    font-size: 13px !important;
-    font-weight: 750 !important;
-    line-height: 1 !important;
+    font-family: inherit !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
     letter-spacing: 0.01em !important;
-
-    text-align: center !important;
-    text-decoration: none !important;
-
-    cursor: pointer !important;
 
     white-space: nowrap !important;
 
-    outline: none !important;
+    cursor: pointer !important;
 
     appearance: none !important;
     -webkit-appearance: none !important;
 
-    user-select: none !important;
-    -webkit-user-select: none !important;
+    outline: none !important;
 
+    user-select: none !important;
     -webkit-tap-highlight-color: transparent !important;
 
-    opacity: 1 !important;
-    visibility: visible !important;
-
     box-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.08),
-        0 3px 7px rgba(15, 23, 42, 0.06) !important;
+        0 1px 2px rgba(15, 35, 65, 0.035) !important;
 
     transition:
-        background 0.18s ease,
-        color 0.18s ease,
-        border-color 0.18s ease,
-        box-shadow 0.18s ease,
-        transform 0.18s ease !important;
+        background 0.22s ease,
+        color 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+
+    animation: mcxEntrada 0.55s cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 
 
-/* =========================================================
-   HOVER
-========================================================= */
+/* ==========================================================
+   ÍCONES
+========================================================== */
 
-.menu-controle-btn:hover {
-    background: #f8fafc !important;
+.mcx-nav-icon {
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px !important;
 
-    color: #123d72 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    border-color: #94a3b8 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
 
-    box-shadow:
-        0 2px 4px rgba(15, 23, 42, 0.10),
-        0 6px 14px rgba(15, 23, 42, 0.09) !important;
+    color: #8292a8 !important;
 
-    transform: translateY(-1px) !important;
+    background: #f1f5f9 !important;
+
+    border-radius: 6px !important;
+
+    transition:
+        color 0.22s ease,
+        background 0.22s ease,
+        transform 0.22s ease !important;
 }
 
 
-/* =========================================================
-   BOTÃO ATIVO
-========================================================= */
+/* ==========================================================
+   INDICADOR DE LINK EXTERNO
+========================================================== */
 
-.menu-controle-btn.ativo {
-    background: linear-gradient(180deg,
-            #174d8d 0%,
-            #123d72 100%) !important;
-
-    color: #ffffff !important;
-
-    border: 1px solid #0d3567 !important;
-
+.mcx-external {
+    font-size: 12px !important;
     font-weight: 800 !important;
 
-    opacity: 1 !important;
+    color: #a0aec0 !important;
 
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 2px 4px rgba(18, 61, 114, 0.25),
-        0 6px 15px rgba(18, 61, 114, 0.22) !important;
+    transition:
+        color 0.2s ease,
+        transform 0.2s ease !important;
 }
 
 
-/* =========================================================
-   INDICADOR DO BOTÃO ATIVO
-========================================================= */
+/* ==========================================================
+   HOVER
+========================================================== */
 
-.menu-controle-btn.ativo::before {
-    content: "" !important;
+.mcx-nav-btn:hover {
+    background: #f5f8fc !important;
 
-    display: block !important;
+    color: #174d8d !important;
 
-    width: 7px !important;
-    height: 7px !important;
+    border-color: #bdcde0 !important;
 
-    min-width: 7px !important;
-    min-height: 7px !important;
-
-    margin: 0 !important;
-
-    flex: 0 0 7px !important;
-
-    background: #ffffff !important;
-
-    border: none !important;
-    border-radius: 50% !important;
-
-    opacity: 1 !important;
+    transform: translateY(-2px) !important;
 
     box-shadow:
-        0 0 0 3px rgba(255, 255, 255, 0.17) !important;
+        0 3px 7px rgba(15, 35, 65, 0.045),
+        0 7px 15px rgba(15, 35, 65, 0.055) !important;
+}
+
+.mcx-nav-btn:hover .mcx-nav-icon {
+    color: #174d8d !important;
+    background: #e6effa !important;
+
+    transform: scale(1.06) !important;
+}
+
+.mcx-nav-btn:hover .mcx-external {
+    color: #174d8d !important;
+    transform: translate(2px, -2px) !important;
 }
 
 
-/* =========================================================
-   HOVER DO BOTÃO ATIVO
-========================================================= */
+/* ==========================================================
+   BOTÃO ATIVO
+========================================================== */
 
-.menu-controle-btn.ativo:hover {
-    background: linear-gradient(180deg,
-            #123f77 0%,
-            #0c315e 100%) !important;
-
+.mcx-nav-btn--ativo {
     color: #ffffff !important;
 
-    border-color: #0a2b55 !important;
+    background: linear-gradient(135deg,
+            #1d5da4 0%,
+            #123e73 100%) !important;
 
-    transform: translateY(-1px) !important;
+    border-color: #164a86 !important;
 
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 3px 6px rgba(18, 61, 114, 0.28),
-        0 8px 18px rgba(18, 61, 114, 0.25) !important;
+        0 3px 7px rgba(18, 61, 114, 0.18),
+        0 7px 17px rgba(18, 61, 114, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.mcx-nav-btn--ativo .mcx-nav-icon {
+    color: #ffffff !important;
+
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.mcx-nav-btn--ativo:hover {
+    color: #ffffff !important;
+
+    background: linear-gradient(135deg,
+            #174d8d 0%,
+            #0d315e 100%) !important;
+
+    border-color: #103b70 !important;
+
+    box-shadow:
+        0 5px 12px rgba(18, 61, 114, 0.23),
+        0 9px 20px rgba(18, 61, 114, 0.16) !important;
+}
+
+.mcx-nav-btn--ativo:hover .mcx-nav-icon {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.2) !important;
 }
 
 
-/* =========================================================
+/* ==========================================================
    CLIQUE
-========================================================= */
+========================================================== */
 
-.menu-controle-btn:active {
-    transform: translateY(0) scale(0.97) !important;
-
-    box-shadow:
-        0 1px 2px rgba(15, 23, 42, 0.10) !important;
+.mcx-nav-btn:active {
+    transform: scale(0.96) !important;
+    box-shadow: none !important;
 }
 
 
-/* =========================================================
-   FOCO
-========================================================= */
+/* ==========================================================
+   ACESSIBILIDADE E FOCO
+========================================================== */
 
-.menu-controle-btn:focus {
-    outline: none !important;
+.mcx-nav-btn:focus-visible {
+    outline: 3px solid rgba(29, 93, 164, 0.25) !important;
+    outline-offset: 3px !important;
 }
 
 
-.menu-controle-btn:focus-visible {
-    outline: none !important;
+/* ==========================================================
+   ANIMAÇÃO DE ENTRADA DOS BOTÕES
+========================================================== */
 
-    border-color: #123d72 !important;
+.mcx-nav-btn:nth-child(1) {
+    animation-delay: 0.04s !important;
+}
 
-    box-shadow:
-        0 0 0 3px rgba(18, 61, 114, 0.18),
-        0 3px 8px rgba(15, 23, 42, 0.08) !important;
+.mcx-nav-btn:nth-child(2) {
+    animation-delay: 0.08s !important;
+}
+
+.mcx-nav-btn:nth-child(3) {
+    animation-delay: 0.12s !important;
+}
+
+.mcx-nav-btn:nth-child(4) {
+    animation-delay: 0.16s !important;
+}
+
+.mcx-nav-btn:nth-child(5) {
+    animation-delay: 0.20s !important;
+}
+
+.mcx-nav-btn:nth-child(6) {
+    animation-delay: 0.24s !important;
+}
+
+.mcx-nav-btn:nth-child(7) {
+    animation-delay: 0.28s !important;
+}
+
+.mcx-nav-btn:nth-child(8) {
+    animation-delay: 0.32s !important;
+}
+
+.mcx-nav-btn:nth-child(9) {
+    animation-delay: 0.36s !important;
+}
+
+@keyframes mcxEntrada {
+    from {
+        opacity: 0 !important;
+        transform: translateY(-13px) !important;
+    }
+
+    to {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
 }
 
 
-/* =========================================================
-   CONTEÚDO
-========================================================= */
+/* ==========================================================
+   ÁREA DE CONTEÚDO
+========================================================== */
 
-.menu-controle-conteudo {
+.mcx-content {
     width: 100% !important;
-
     min-width: 0 !important;
-
     flex: 1 !important;
 
     position: relative !important;
 
-    display: block !important;
-
     box-sizing: border-box !important;
 
-    opacity: 1 !important;
-    visibility: visible !important;
+    animation: mcxConteudoEntrada 0.35s ease both !important;
+}
+
+@keyframes mcxConteudoEntrada {
+    from {
+        opacity: 0 !important;
+        transform: translateY(7px) !important;
+    }
+
+    to {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
 }
 
 
-/* =========================================================
-   TABLET
-========================================================= */
+/* ==========================================================
+   TABLETS
+========================================================== */
 
-@media (max-width: 800px) {
-
-    .menu-controle-botoes {
-        width: 100% !important;
-
-        display: flex !important;
-
-        align-items: center !important;
-        justify-content: flex-start !important;
-
+@media (max-width: 900px) {
+    .mcx-navigation {
         gap: 8px !important;
+        padding: 9px !important;
+    }
 
-        padding: 8px !important;
+    .mcx-nav-btn {
+        min-width: 112px !important;
+        padding: 0 13px !important;
+        font-size: 12px !important;
+    }
+}
+
+
+/* ==========================================================
+   CELULARES
+========================================================== */
+
+@media (max-width: 600px) {
+    .mcx-navigation {
+        flex-wrap: nowrap !important;
 
         overflow-x: auto !important;
         overflow-y: hidden !important;
 
+        padding: 8px !important;
+
+        gap: 7px !important;
+
+        margin-bottom: 16px !important;
+
+        border-radius: 12px !important;
+
         scrollbar-width: none !important;
-
         -webkit-overflow-scrolling: touch !important;
+
+        scroll-behavior: smooth !important;
     }
 
-
-    .menu-controle-botoes::-webkit-scrollbar {
+    .mcx-navigation::-webkit-scrollbar {
         display: none !important;
-
-        width: 0 !important;
-        height: 0 !important;
     }
 
-
-    .menu-controle-btn {
-        min-width: 125px !important;
-
-        flex-grow: 0 !important;
-        flex-shrink: 0 !important;
-
-        flex-basis: auto !important;
-    }
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 600px) {
-
-    .menu-controle-botoes {
-        gap: 7px !important;
-
-        padding: 7px !important;
-
-        margin-bottom: 14px !important;
-
-        border-radius: 11px !important;
-    }
-
-
-    .menu-controle-btn {
-        min-width: 115px !important;
-
+    .mcx-nav-btn {
+        min-width: 112px !important;
         min-height: 42px !important;
-        height: 42px !important;
 
-        padding: 0 15px !important;
+        flex: 0 0 auto !important;
 
-        border-radius: 8px !important;
-
-        font-size: 12px !important;
-        font-weight: 750 !important;
-    }
-
-
-    .menu-controle-btn.ativo::before {
-        width: 6px !important;
-        height: 6px !important;
-
-        min-width: 6px !important;
-        min-height: 6px !important;
-
-        flex-basis: 6px !important;
-
-        box-shadow:
-            0 0 0 2px rgba(255, 255, 255, 0.18) !important;
-    }
-}
-
-
-/* =========================================================
-   MOBILE PEQUENO
-========================================================= */
-
-@media (max-width: 420px) {
-
-    .menu-controle-botoes {
-        display: grid !important;
-
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr)) !important;
-
-        gap: 7px !important;
-
-        overflow: visible !important;
-    }
-
-
-    .menu-controle-btn {
-        width: 100% !important;
-
-        min-width: 0 !important;
-
-        min-height: 43px !important;
-        height: 43px !important;
-
-        padding: 0 10px !important;
-
-        display: flex !important;
-
-        align-items: center !important;
-        justify-content: center !important;
+        padding: 0 12px !important;
 
         font-size: 11.5px !important;
 
-        text-align: center !important;
+        border-radius: 9px !important;
+    }
+
+    .mcx-nav-icon {
+        width: 19px !important;
+        height: 19px !important;
+        flex-basis: 19px !important;
+
+        font-size: 15px !important;
     }
 }
 
 
-/* =========================================================
-   TELAS MUITO PEQUENAS
-========================================================= */
+/* ==========================================================
+   CELULARES PEQUENOS
+========================================================== */
 
-@media (max-width: 330px) {
-
-    .menu-controle-botoes {
-        grid-template-columns: 1fr !important;
+@media (max-width: 360px) {
+    .mcx-navigation {
+        gap: 6px !important;
+        padding: 6px !important;
     }
 
+    .mcx-nav-btn {
+        min-width: 105px !important;
+        min-height: 40px !important;
 
-    .menu-controle-btn {
-        width: 100% !important;
+        padding: 0 9px !important;
 
-        min-height: 41px !important;
-        height: 41px !important;
+        font-size: 11px !important;
     }
 }
 
 
-/* =========================================================
-   REDUZIR ANIMAÇÕES
-========================================================= */
+/* ==========================================================
+   REDUÇÃO DE MOVIMENTO
+========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .menu-controle-btn {
-        transition: none !important;
-    }
-}
-
-/* =========================================================
-   MENU CONTROLE — ENTRADA DOS BOTÕES
-   De cima para baixo, um após o outro
-========================================================= */
-
-.menu-controle-botoes .menu-controle-btn {
-    opacity: 0;
-    transform: translateY(-30px) rotateX(12deg);
-    transform-origin: top center;
-
-    animation: menuControleBotaoEntrada 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Sequência de entrada */
-.menu-controle-botoes .menu-controle-btn:nth-child(1) {
-    animation-delay: 0.08s;
-}
-
-.menu-controle-botoes .menu-controle-btn:nth-child(2) {
-    animation-delay: 0.20s;
-}
-
-.menu-controle-botoes .menu-controle-btn:nth-child(3) {
-    animation-delay: 0.32s;
-}
-
-.menu-controle-botoes .menu-controle-btn:nth-child(4) {
-    animation-delay: 0.44s;
-}
-
-@keyframes menuControleBotaoEntrada {
-    0% {
-        opacity: 0;
-        transform: translateY(-30px) rotateX(12deg);
-    }
-
-    70% {
-        opacity: 1;
-        transform: translateY(3px) rotateX(-2deg);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0) rotateX(0);
-    }
-}
-
-/* Acessibilidade */
-@media (prefers-reduced-motion: reduce) {
-    .menu-controle-botoes .menu-controle-btn {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
+    .mcx-container *,
+    .mcx-container *::before,
+    .mcx-container *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

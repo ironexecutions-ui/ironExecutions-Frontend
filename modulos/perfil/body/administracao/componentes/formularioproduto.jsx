@@ -127,7 +127,7 @@ export default function FormularioProduto({ item, voltar }) {
             return "pacote";
         }
 
-        if (itemAtual.tempo_servico) {
+        if (itemAtual.tempo_servico || itemAtual.termino || itemAtual.tipo_paga_tempo) {
             return "servico";
         }
 
@@ -167,6 +167,8 @@ export default function FormularioProduto({ item, voltar }) {
         produto_id: 0,
         unidades: 0,
         tempo_servico: "",
+        termino: "",
+        tipo_paga_tempo: "",
         data_vencimento: "",
 
         descricao: "",
@@ -608,6 +610,12 @@ export default function FormularioProduto({ item, voltar }) {
                 tempo_servico:
                     dados.tempo_servico || "",
 
+                termino:
+                    dados.termino || "",
+
+                tipo_paga_tempo:
+                    dados.tipo_paga_tempo || "",
+
                 data_vencimento:
                     dados.data_vencimento || "",
 
@@ -806,7 +814,8 @@ export default function FormularioProduto({ item, voltar }) {
                     !p.produto_id &&
                     p.unidade &&
                     !p.peso &&
-                    !p.tempo_servico
+                    !p.tempo_servico &&
+                    !p.termino
             )
         );
 
@@ -873,6 +882,16 @@ export default function FormularioProduto({ item, voltar }) {
             tempo_servico:
                 novoTipo === "servico"
                     ? prev.tempo_servico || ""
+                    : "",
+
+            termino:
+                novoTipo === "servico"
+                    ? prev.termino || ""
+                    : "",
+
+            tipo_paga_tempo:
+                novoTipo === "servico"
+                    ? prev.tipo_paga_tempo || ""
                     : ""
         }));
     }
@@ -1044,6 +1063,8 @@ export default function FormularioProduto({ item, voltar }) {
             produto_id: null,
             unidades: 0,
             tempo_servico: null,
+            termino: null,
+            tipo_paga_tempo: null,
 
             descricao:
                 form.descricao || null,
@@ -1124,6 +1145,12 @@ export default function FormularioProduto({ item, voltar }) {
         if (tipo === "servico") {
             payload.tempo_servico =
                 form.tempo_servico || null;
+
+            payload.termino =
+                form.termino || null;
+
+            payload.tipo_paga_tempo =
+                form.tipo_paga_tempo || null;
         }
 
 
@@ -1527,7 +1554,7 @@ export default function FormularioProduto({ item, voltar }) {
         }
     }
     return (
-        <div className="form-produto form-produto-cadastro-principal">
+        <div className={`form-produto form-produto-cadastro-principal ${tipo === "servico" ? "form-produto-modo-servico" : ""}`}>
 
             <div className="topo-form formulario-produto-topo-unico">
                 <button
@@ -1917,6 +1944,50 @@ export default function FormularioProduto({ item, voltar }) {
                             />
                         </div>
 
+                        {tipo === "servico" && (
+                            <div className="formulario-produto-grupo-tempo-servico formulario-produto-grupo-tempo-servico-preco">
+                                <label className="formulario-produto-label-tempo-servico">
+                                    Tempo
+                                </label>
+
+                                <input
+                                    className="formulario-produto-campo-tempo-servico"
+                                    type="text"
+                                    placeholder="Ex: 30 minutos por aula"
+                                    value={form.tempo_servico || ""}
+                                    onChange={e =>
+                                        alterar("tempo_servico", e.target.value)
+                                    }
+                                />
+                            </div>
+                        )}
+
+                        {tipo === "servico" && (
+                            <div className="formulario-produto-grupo-periodicidade-pagamento">
+                                <label className="formulario-produto-label-periodicidade-pagamento">
+                                    Periodicidade de pagamento
+                                </label>
+
+                                <select
+                                    className="formulario-produto-campo-periodicidade-pagamento"
+                                    value={form.tipo_paga_tempo || ""}
+                                    onChange={e =>
+                                        alterar("tipo_paga_tempo", e.target.value)
+                                    }
+                                >
+                                    <option value="">Selecione a periodicidade</option>
+                                    <option value="Avulso">Avulso, pagamento único</option>
+                                    <option value="Semanal">Semanal</option>
+                                    <option value="Quinzenal">Quinzenal</option>
+                                    <option value="Mensal">Mensal</option>
+                                    <option value="Bimestral">Bimestral</option>
+                                    <option value="Trimestral">Trimestral</option>
+                                    <option value="Semestral">Semestral</option>
+                                    <option value="Anual">Anual</option>
+                                </select>
+                            </div>
+                        )}
+
                         <div className="formulario-produto-grupo-preco-recebido">
                             <label className="formulario-produto-label-preco-recebido">
                                 Preço recebido
@@ -2012,24 +2083,38 @@ export default function FormularioProduto({ item, voltar }) {
 
 
                 {/* ===================================================== */}
-                {/* SERVIÇO */}
+                {/* INFORMAÇÕES COMPLEMENTARES DO SERVIÇO */}
                 {/* ===================================================== */}
 
                 {tipo === "servico" && (
-                    <div className="formulario-produto-grupo-tempo-servico">
-                        <label className="formulario-produto-label-tempo-servico">
-                            Tempo de serviço
-                        </label>
+                    <>
+                        <div className="formulario-produto-grupo-termino-servico">
+                            <label className="formulario-produto-label-termino-servico">
+                                Tempo para conclusão
 
-                        <input
-                            className="formulario-produto-campo-tempo-servico"
-                            placeholder="Ex: 30 min"
-                            value={form.tempo_servico || ""}
-                            onChange={e =>
-                                alterar("tempo_servico", e.target.value)
-                            }
-                        />
-                    </div>
+                                <span className="formulario-produto-ajuda-tooltip-container">
+                                    <span className="formulario-produto-ajuda-tooltip-icone">
+                                        ?
+                                    </span>
+
+                                    <span className="formulario-produto-ajuda-tooltip-texto">
+                                        Informe quanto tempo é necessário para concluir o
+                                        serviço ou curso completo. Exemplo: 6 meses, 1 ano
+                                        ou 40 horas.
+                                    </span>
+                                </span>
+                            </label>
+
+                            <input
+                                className="formulario-produto-campo-termino-servico"
+                                type="text"
+                                placeholder="Ex: 6 meses, 1 ano, 40 horas"
+                                value={form.termino || ""}
+                                onChange={e => alterar("termino", e.target.value)}
+                            />
+                        </div>
+
+                    </>
                 )}
 
 

@@ -1905,3 +1905,81 @@
         transform: none !important;
     }
 }
+
+/* =========================================================
+   IDENTIDADE VISUAL DOS CARDS DE SERVIÇO
+   ========================================================= */
+
+.resumo-produto-card-servico {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(20, 184, 166, 0.13), transparent 42%),
+        linear-gradient(145deg, #ffffff, #f0fdfa) !important;
+    border-color: rgba(13, 148, 136, 0.30) !important;
+    box-shadow:
+        0 7px 20px rgba(15, 23, 42, 0.05),
+        0 3px 12px rgba(13, 148, 136, 0.06),
+        inset 0 1px 0 #ffffff !important;
+}
+
+.resumo-produto-card-servico::before {
+    background: linear-gradient(180deg, #0f766e, #2dd4bf) !important;
+    opacity: 0.9 !important;
+    width: 4px !important;
+}
+
+.resumo-produto-card-servico:hover {
+    border-color: rgba(13, 148, 136, 0.48) !important;
+    box-shadow:
+        0 14px 30px rgba(15, 23, 42, 0.08),
+        0 5px 16px rgba(13, 148, 136, 0.12) !important;
+}
+
+.resumo-produto-card-servico .resumo-produto-card-preco-area {
+    background: linear-gradient(145deg, #ccfbf1, #f0fdfa) !important;
+    border-color: rgba(13, 148, 136, 0.22) !important;
+}
+
+.resumo-produto-card-servico .resumo-produto-card-preco-label,
+.resumo-produto-card-servico .resumo-produto-card-preco {
+    color: #115e59 !important;
+}
+
+.resumo-produto-card-tipo-servico {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 23px !important;
+    padding: 3px 9px !important;
+    border: 1px solid rgba(13, 148, 136, 0.24) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #ccfbf1, #f0fdfa) !important;
+    color: #0f766e !important;
+    font-size: 10px !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.35px !important;
+    text-transform: uppercase !important;
+}
+
+.resumo-produto-card-servico .resumo-produto-card-detalhe-label {
+    color: #0f766e !important;
+}
+
+.resumo-produto-card-servico .resumo-produto-card-detalhe-valor {
+    color: #134e4a !important;
+}
+
+.resumo-produto-card-servico .resumo-produto-card-detalhe-pagamento {
+    background: rgba(204, 251, 241, 0.48) !important;
+    border-color: rgba(13, 148, 136, 0.16) !important;
+}
+
+
+.resumo-produto-card-servico .resumo-produto-card-detalhes {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 600px) {
+    .resumo-produto-card-servico .resumo-produto-card-detalhes {
+        grid-template-columns: 1fr !important;
+    }
+}

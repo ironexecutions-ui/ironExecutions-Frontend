@@ -1,13 +1,16 @@
+
 import React, { useState } from "react";
 
 import Controlee from "./componentes/controle";
-import ProdutosComercio from "./componentes/produtoscomercio";
 import Tarefas from "./componentes/tarefas";
 import Impressaocontrole from "./componentes/impressaocontrole";
-import "./menucontrole.css";
 import Contatos from "./componentes/contatos";
 import Tarefasloja from "./componentes/tarefasloj";
 import Espaco from "./componentes/produtos";
+import Manual from "./componentes/manual";
+
+import "./menucontrole.css";
+
 export default function Controle() {
     const [abaAtiva, setAbaAtiva] = useState("tabelas");
 
@@ -33,118 +36,158 @@ export default function Controle() {
         );
     };
 
-    return (
-        <div className="menu-controle-container">
+    const classeBotao = (aba) =>
+        `mcx-nav-btn ${abaAtiva === aba ? "mcx-nav-btn--ativo" : ""}`;
 
-            {/* ===== BOTÕES ===== */}
-            <div className="menu-controle-botoes">
+    return (
+        <main className="mcx-container">
+
+            {/* NAVEGAÇÃO */}
+            <nav
+                className="mcx-navigation"
+                role="tablist"
+                aria-label="Menu de controle"
+            >
 
                 {isAdmin && (
                     <button
-                        className={
-                            abaAtiva === "tabelas"
-                                ? "menu-controle-btn ativo"
-                                : "menu-controle-btn"
-                        }
+                        type="button"
+                        role="tab"
+                        aria-selected={abaAtiva === "tabelas"}
+                        className={classeBotao("tabelas")}
                         onClick={() => setAbaAtiva("tabelas")}
                     >
-                        Funcionários
+                        <span className="mcx-nav-icon">♙</span>
+                        <span>Funcionários</span>
                     </button>
                 )}
 
                 <button
-                    className={
-                        abaAtiva === "tarefas"
-                            ? "menu-controle-btn ativo"
-                            : "menu-controle-btn"
-                    }
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "tarefas"}
+                    className={classeBotao("tarefas")}
                     onClick={() => setAbaAtiva("tarefas")}
                 >
-                    Lembretes
+                    <span className="mcx-nav-icon">◷</span>
+                    <span>Lembretes</span>
                 </button>
+
                 <button
-                    className={
-                        abaAtiva === "tarefasloja"
-                            ? "menu-controle-btn ativo"
-                            : "menu-controle-btn"
-                    }
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "tarefasloja"}
+                    className={classeBotao("tarefasloja")}
                     onClick={() => setAbaAtiva("tarefasloja")}
                 >
-                    Tarefas
+                    <span className="mcx-nav-icon">☷</span>
+                    <span>Tarefas</span>
                 </button>
 
                 <button
-                    className={
-                        abaAtiva === "produtoss"
-                            ? "menu-controle-btn ativo"
-                            : "menu-controle-btn"
-                    }
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "produtoss"}
+                    className={classeBotao("produtoss")}
                     onClick={() => setAbaAtiva("produtoss")}
                 >
-                    Espaço
+                    <span className="mcx-nav-icon">▦</span>
+                    <span>Espaço</span>
                 </button>
 
                 <button
-                    className={
-                        abaAtiva === "impressaocontrole"
-                            ? "menu-controle-btn ativo"
-                            : "menu-controle-btn"
-                    }
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "impressaocontrole"}
+                    className={classeBotao("impressaocontrole")}
                     onClick={() => setAbaAtiva("impressaocontrole")}
                 >
-                    Impressão
+                    <span className="mcx-nav-icon">▤</span>
+                    <span>Impressão</span>
                 </button>
+
                 <button
-                    className="menu-controle-btn"
+                    type="button"
+                    className="mcx-nav-btn"
                     onClick={irParaTermos}
                 >
-                    Termos
+                    <span className="mcx-nav-icon">§</span>
+                    <span>Termos</span>
+                    <span className="mcx-external">↗</span>
                 </button>
 
                 <button
-                    className="menu-controle-btn"
+                    type="button"
+                    className="mcx-nav-btn"
                     onClick={irParaApresentacao}
                 >
-                    Apresentação
+                    <span className="mcx-nav-icon">▣</span>
+                    <span>Apresentação</span>
+                    <span className="mcx-external">↗</span>
                 </button>
+
                 <button
-                    className="menu-controle-btn"
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "contatos"}
+                    className={classeBotao("contatos")}
                     onClick={() => setAbaAtiva("contatos")}
                 >
-                    Contatos
+                    <span className="mcx-nav-icon">♧</span>
+                    <span>Contatos</span>
                 </button>
-            </div>
 
-            {/* ===== CONTEÚDO ===== */}
-            <div className="menu-controle-conteudo">
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={abaAtiva === "manual"}
+                    className={classeBotao("manual")}
+                    onClick={() => setAbaAtiva("manual")}
+                >
+                    <span className="mcx-nav-icon">▤</span>
+                    <span>Documentos</span>
+                </button>
+
+            </nav>
+
+            {/* CONTEÚDO */}
+            <section
+                className="mcx-content"
+                key={abaAtiva}
+                role="region"
+                aria-live="polite"
+            >
 
                 {abaAtiva === "tabelas" && (
                     <Controlee />
                 )}
 
-                {abaAtiva === "produtos" && (
-                    <ProdutosComercio />
-                )}
                 {abaAtiva === "produtoss" && (
                     <Espaco />
                 )}
+
                 {abaAtiva === "tarefas" && (
                     <Tarefas />
                 )}
-                {abaAtiva === "produtos" && (
-                    <Produtos />
-                )}
+
                 {abaAtiva === "contatos" && (
                     <Contatos />
                 )}
+
                 {abaAtiva === "impressaocontrole" && (
                     <Impressaocontrole />
                 )}
+
                 {abaAtiva === "tarefasloja" && (
                     <Tarefasloja />
                 )}
-            </div>
 
-        </div>
+                {abaAtiva === "manual" && (
+                    <Manual />
+                )}
+
+            </section>
+
+        </main>
     );
 }
