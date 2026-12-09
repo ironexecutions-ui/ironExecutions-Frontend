@@ -242,6 +242,7 @@
 .manual-app .manual-cabecalho-acoes {
     display: flex !important;
     align-items: center !important;
+    margin-right: 140px;
     gap: 12px !important;
     min-width: 0 !important;
 }
@@ -1454,4 +1455,48 @@
         display: grid !important;
         grid-template-columns: 1fr 1fr !important;
     }
+}
+
+/* =========================================
+   ÁREA SUPERIOR FIXA DO EDITOR
+   Mantém cabeçalho, título e ferramentas
+   visíveis durante a rolagem.
+========================================= */
+
+.manual-principal {
+    --manual-sticky-cabecalho: 70px;
+    --manual-sticky-titulo: 55px;
+
+    overflow: visible;
+}
+
+/* Cabeçalho com breadcrumb, salvar e exportar PDF */
+.manual-cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: #ffffff;
+}
+
+/* Título do documento e contador de páginas */
+.manual-documento-topo {
+    position: sticky;
+    top: var(--manual-sticky-cabecalho);
+    z-index: 119;
+    background: #f4f6f9;
+}
+
+/* Barra completa de ferramentas */
+.manual-toolbar {
+    position: sticky;
+    top: calc(var(--manual-sticky-cabecalho) + var(--manual-sticky-titulo));
+    z-index: 118;
+    background: #ffffff;
+    box-shadow: 0 3px 8px rgba(20, 40, 60, 0.06);
+}
+
+/* Evita que o conteúdo passe visualmente por baixo */
+.manual-documento-topo,
+.manual-toolbar {
+    isolation: isolate;
 }
