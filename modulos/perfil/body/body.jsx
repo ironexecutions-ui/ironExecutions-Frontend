@@ -1422,21 +1422,8 @@ export default function Body({ setHeaderMinimizado, atualizarHeader }) {
 
 
     function podeAcessarControle() {
-
-        if (!cliente) return false;
-
-
-
-        return (
-
-            cliente.funcao === "Administrador(a)" ||
-
-            cliente.funcao === "Supervisor(a)"
-
-        );
-
+        return true;
     }
-
 
 
     /* ===============================*
@@ -1707,25 +1694,24 @@ export default function Body({ setHeaderMinimizado, atualizarHeader }) {
 
 
 
-                        {podeAcessarControle() && (
 
-                            <button
+                        <button
 
-                                className="modulo-card"
+                            className="modulo-card"
 
-                                onClick={() => abrirModulo("Controle")}
+                            onClick={() => abrirModulo("Controle")}
 
-                            >
+                        >
 
-                                <span>
+                            <span>
 
-                                    Controle
+                                Controle
 
-                                </span>
+                            </span>
 
-                            </button>
+                        </button>
 
-                        )}
+
 
 
 

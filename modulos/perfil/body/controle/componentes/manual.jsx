@@ -144,6 +144,22 @@ export default function Manual() {
     const [modalCriarPastaAberto, setModalCriarPastaAberto] = useState(false);
     const [nomeNovaPasta, setNomeNovaPasta] = useState("");
     const [criandoPasta, setCriandoPasta] = useState(false);
+    const [modalPermissoesAberto, setModalPermissoesAberto] = useState(false);
+    const [documentoPermissoes, setDocumentoPermissoes] = useState(null);
+    const [permissoesDocumento, setPermissoesDocumento] = useState([]);
+    const [usuariosDisponiveis, setUsuariosDisponiveis] = useState([]);
+    const [usuarioSelecionado, setUsuarioSelecionado] = useState("");
+    const [carregandoPermissoes, setCarregandoPermissoes] = useState(false);
+    const [salvandoPermissao, setSalvandoPermissao] = useState(false);
+    const [modalCorAberto, setModalCorAberto] = useState(false);
+    const [documentoCor, setDocumentoCor] = useState(null);
+    const [corSelecionada, setCorSelecionada] = useState("#2563eb");
+    const [salvandoCor, setSalvandoCor] = useState(false);
+    const [modalHistoricoAberto, setModalHistoricoAberto] = useState(false);
+    const [documentoHistorico, setDocumentoHistorico] = useState(null);
+    const [historicoDocumento, setHistoricoDocumento] = useState([]);
+    const [carregandoHistorico, setCarregandoHistorico] = useState(false);
+    const [baixandoHistoricoId, setBaixandoHistoricoId] = useState(null);
 
     const timeoutSalvamento = useRef(null);
     const alteracoesPendentes = useRef(false);
@@ -170,10 +186,16 @@ export default function Manual() {
      * Mede a altura real do conteúdo para desenhar os limites das páginas
      * enquanto o usuário digita. A medição não altera o conteúdo do TipTap.
      */
+    const podeEditarDocumento = useCallback((doc) => {
+        return administrador || doc?.pode_editar === true || Number(doc?.pode_editar) === 1;
+    }, [administrador]);
+
+    const podeEditarDocumentoAtual = podeEditarDocumento(documentoAtual);
+
     useEffect(() => {
         if (!editor) return;
-        editor.setEditable(administrador);
-    }, [editor, administrador]);
+        editor.setEditable(podeEditarDocumentoAtual);
+    }, [editor, podeEditarDocumentoAtual]);
 
     useEffect(() => {
         if (!editor) return;
@@ -233,7 +255,7 @@ export default function Manual() {
     }, [editor]);
 
     const salvarDocumento = useCallback(async (silencioso = false) => {
-        if (!administrador || !editor || !documentoIdRef.current) return;
+        if (!podeEditarDocumento(documentoAtual) || !editor || !documentoIdRef.current) return;
 
         const tituloLimpo = titulo.trim();
         if (!tituloLimpo) {
@@ -269,13 +291,13 @@ export default function Manual() {
         } finally {
             setSalvando(false);
         }
-    }, [editor, titulo, conteudoAtual, administrador]);
+    }, [editor, titulo, conteudoAtual, podeEditarDocumento, documentoAtual]);
 
     /*
      * Salvamento automático após 1,2 segundo sem digitação.
      */
     useEffect(() => {
-        if (!administrador || !documentoAtual || !editor || !alteracoesPendentes.current) return;
+        if (!podeEditarDocumento(documentoAtual) || !documentoAtual || !editor || !alteracoesPendentes.current) return;
 
         if (timeoutSalvamento.current) {
             clearTimeout(timeoutSalvamento.current);
@@ -290,7 +312,7 @@ export default function Manual() {
                 clearTimeout(timeoutSalvamento.current);
             }
         };
-    }, [titulo, documentoAtual, editor, salvarDocumento, revisaoConteudo, administrador]);
+    }, [titulo, documentoAtual, editor, salvarDocumento, revisaoConteudo, podeEditarDocumento]);
 
     async function carregarPastas() {
         const dados = await requisicaoDocumentos("/documentos/pastas");
@@ -448,7 +470,7 @@ export default function Manual() {
     }
 
     async function copiarDocumento(doc) {
-        if (!administrador) return;
+        if (!podeEditarDocumento(doc)) return;
         try {
             const dados = await requisicaoDocumentos(`/documentos/${doc.id}/copiar`, {
                 method: "POST",
@@ -464,6 +486,157 @@ export default function Manual() {
             setMensagem("Cópia criada com sucesso.");
         } catch (e) {
             setErro(e.message);
+        }
+    }
+
+    function abrirModalCor(doc) {
+        if (!podeEditarDocumento(doc)) return;
+        setDocumentoCor(doc);
+        setCorSelecionada(doc.cor || "#2563eb");
+        setErro("");
+        setModalCorAberto(true);
+    }
+
+    async function salvarCorDocumento() {
+        if (!documentoCor || salvandoCor) return;
+        setSalvandoCor(true);
+        setErro("");
+        try {
+            const dados = await requisicaoDocumentos(`/documentos/${documentoCor.id}/cor`, {
+                method: "PUT",
+                body: JSON.stringify({ cor: corSelecionada })
+            });
+            const corSalva = dados.documento?.cor || corSelecionada;
+            setDocumentos(lista => lista.map(item => Number(item.id) === Number(documentoCor.id) ? { ...item, cor: corSalva } : item));
+            setDocumentoAtual(atual => atual && Number(atual.id) === Number(documentoCor.id) ? { ...atual, cor: corSalva } : atual);
+            setDocumentoCor(atual => atual ? { ...atual, cor: corSalva } : atual);
+            setModalCorAberto(false);
+            setMensagem("Cor do documento atualizada.");
+        } catch (e) {
+            setErro(e.message);
+        } finally {
+            setSalvandoCor(false);
+        }
+    }
+
+    async function abrirModalPermissoes(doc) {
+        if (!administrador) return;
+
+        setDocumentoPermissoes(doc);
+        setPermissoesDocumento([]);
+        setUsuariosDisponiveis([]);
+        setUsuarioSelecionado("");
+        setErro("");
+        setModalPermissoesAberto(true);
+        setCarregandoPermissoes(true);
+
+        try {
+            const dados = await requisicaoDocumentos(`/documentos/${doc.id}/permissoes`);
+            setPermissoesDocumento(dados.permissoes || []);
+            setUsuariosDisponiveis(dados.usuarios_disponiveis || []);
+        } catch (e) {
+            setErro(e.message);
+        } finally {
+            setCarregandoPermissoes(false);
+        }
+    }
+
+    async function concederPermissaoDocumento(event) {
+        event?.preventDefault();
+        if (!administrador || !documentoPermissoes || !usuarioSelecionado || salvandoPermissao) return;
+
+        setSalvandoPermissao(true);
+        setErro("");
+
+        try {
+            await requisicaoDocumentos(`/documentos/${documentoPermissoes.id}/permissoes`, {
+                method: "POST",
+                body: JSON.stringify({ usuario_id: Number(usuarioSelecionado) })
+            });
+
+            const dados = await requisicaoDocumentos(`/documentos/${documentoPermissoes.id}/permissoes`);
+            setPermissoesDocumento(dados.permissoes || []);
+            setUsuariosDisponiveis(dados.usuarios_disponiveis || []);
+            setUsuarioSelecionado("");
+            setMensagem("Permissão concedida com sucesso.");
+        } catch (e) {
+            setErro(e.message);
+        } finally {
+            setSalvandoPermissao(false);
+        }
+    }
+
+    async function removerPermissaoDocumento(usuarioId) {
+        if (!administrador || !documentoPermissoes || salvandoPermissao) return;
+
+        const usuario = permissoesDocumento.find(item => Number(item.usuario_id) === Number(usuarioId));
+        const confirmar = window.confirm(
+            `Remover o acesso de ${usuario?.nome_completo || "este usuário"} a este documento?`
+        );
+        if (!confirmar) return;
+
+        setSalvandoPermissao(true);
+        setErro("");
+
+        try {
+            await requisicaoDocumentos(`/documentos/${documentoPermissoes.id}/permissoes/${usuarioId}`, {
+                method: "DELETE"
+            });
+
+            setPermissoesDocumento(lista => lista.filter(item => Number(item.usuario_id) !== Number(usuarioId)));
+            setMensagem("Permissão removida.");
+        } catch (e) {
+            setErro(e.message);
+        } finally {
+            setSalvandoPermissao(false);
+        }
+    }
+
+    async function abrirHistoricoDocumento(doc) {
+        if (!administrador) return;
+        setDocumentoHistorico(doc);
+        setHistoricoDocumento([]);
+        setModalHistoricoAberto(true);
+        setCarregandoHistorico(true);
+        setErro("");
+        try {
+            const dados = await requisicaoDocumentos(`/documentos/${doc.id}/historico`);
+            setHistoricoDocumento(dados.historico || []);
+        } catch (e) {
+            setErro(e.message || "Não foi possível carregar o histórico.");
+        } finally {
+            setCarregandoHistorico(false);
+        }
+    }
+
+    async function baixarVersaoHistorico(item) {
+        if (!administrador || !documentoHistorico || baixandoHistoricoId) return;
+        const janela = window.open("", "_blank");
+        if (!janela) {
+            setErro("O navegador bloqueou a janela do PDF. Permita pop-ups para este site.");
+            return;
+        }
+        setBaixandoHistoricoId(item.id);
+        setErro("");
+        try {
+            const dados = await requisicaoDocumentos(`/documentos/${documentoHistorico.id}/historico/${item.id}`);
+            const versao = dados.historico;
+            const sanitizado = DOMPurify.sanitize(versao.texto || "<p></p>", { USE_PROFILES: { html: true } });
+            const escapar = valor => String(valor ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            const data = versao.data_hora ? new Date(versao.data_hora).toLocaleString("pt-BR") : "Data não disponível";
+            const tituloVersao = escapar(versao.titulo || "Documento sem título");
+            janela.document.open();
+            janela.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${tituloVersao} - Histórico</title><style>
+                @page{size:A4;margin:18mm}*{box-sizing:border-box}body{margin:0;color:#202936;font:11pt/1.6 Arial,sans-serif}.cabecalho{border-bottom:2px solid #dbe3eb;padding-bottom:14px;margin-bottom:24px}.cabecalho h1{font-size:21pt;margin:0 0 8px;color:#173b63}.meta{font-size:9pt;color:#64748b}.conteudo{overflow-wrap:anywhere}.conteudo img{max-width:100%;height:auto}.conteudo table{width:100%;border-collapse:collapse}.conteudo td,.conteudo th{border:1px solid #dbe3eb;padding:7px}.conteudo blockquote{border-left:4px solid #cbd5e1;padding:8px 14px;background:#f8fafc}.conteudo [data-page-break="true"]{break-after:page}
+                @media screen{body{padding:35px;background:#e9edf2}.pagina{max-width:794px;min-height:1123px;margin:auto;padding:65px 70px;background:#fff;box-shadow:0 3px 18px #0002}}
+                </style></head><body><main class="pagina"><header class="cabecalho"><h1>${tituloVersao}</h1><div class="meta">Versão anterior registrada em ${escapar(data)}<br>Alteração realizada por: ${escapar(versao.usuario_nome || "Usuário")}</div></header><article class="conteudo">${sanitizado}</article></main><script>window.onload=()=>setTimeout(()=>window.print(),350);window.onafterprint=()=>window.close();</script></body></html>`);
+            janela.document.close();
+            janela.focus();
+        } catch (e) {
+            janela.close();
+            setErro(e.message || "Não foi possível gerar o PDF desta versão.");
+        } finally {
+            setBaixandoHistoricoId(null);
         }
     }
 
@@ -528,7 +701,7 @@ export default function Manual() {
     }
 
     async function excluirDocumento(doc) {
-        if (!administrador) return;
+        if (!podeEditarDocumento(doc)) return;
         const confirmar = window.confirm(
             `Deseja excluir o documento "${doc.titulo}"? Esta ação não pode ser desfeita.`
         );
@@ -591,7 +764,7 @@ export default function Manual() {
             const conteudo = editor.getHTML();
             const tituloFinal = titulo.trim() || "Documento sem título";
 
-            if (administrador) {
+            if (podeEditarDocumento(documentoAtual)) {
                 await requisicaoDocumentos(`/documentos/${documentoAtual.id}`, {
                     method: "PUT",
                     body: JSON.stringify({
@@ -1085,6 +1258,7 @@ export default function Manual() {
                             <div
                                 key={doc.id}
                                 className={`manual-item-documento ${documentoAtual?.id === doc.id ? "manual-item-ativo" : ""} ${Number(documentoArrastadoId) === Number(doc.id) ? "manual-documento-arrastando" : ""}`}
+                                style={{ "--manual-documento-cor": doc.cor || "#e4eaf0" }}
                                 draggable={administrador && menuAberto}
                                 onDragStart={administrador ? event => iniciarArrasteDocumento(event, doc) : undefined}
                                 onDragEnd={administrador ? finalizarArrasteDocumento : undefined}
@@ -1099,32 +1273,82 @@ export default function Manual() {
                                     {menuAberto && <span className="manual-item-nome">{doc.titulo}</span>}
                                 </button>
 
-                                {administrador && menuAberto && (
+                                {menuAberto && podeEditarDocumento(doc) ? (
                                     <div className="manual-documento-acoes-pasta">
-                                        <span
-                                            className="manual-documento-alca-arraste"
-                                            title="Segure e arraste o documento até uma pasta"
-                                            aria-label="Arraste o documento para uma pasta"
+                                        {administrador && (
+                                            <span
+                                                className="manual-documento-alca-arraste"
+                                                title="Segure e arraste o documento até uma pasta"
+                                                aria-label="Arraste o documento para uma pasta"
+                                            >
+                                                ⠿
+                                            </span>
+                                        )}
+                                        <button
+                                            type="button"
+                                            onClick={() => abrirDocumento(doc)}
+                                            title="Editar documento"
+                                            aria-label={`Editar ${doc.titulo}`}
                                         >
-                                            ⠿
-                                        </span>
+                                            ✎
+                                        </button>
                                         <button
                                             type="button"
                                             onClick={() => copiarDocumento(doc)}
                                             title="Criar uma cópia"
+                                            aria-label={`Copiar ${doc.titulo}`}
                                         >
                                             ⧉
                                         </button>
                                         <button
                                             type="button"
+                                            className="manual-botao-cor-documento"
+                                            onClick={() => abrirModalCor(doc)}
+                                            title="Designar cor da borda"
+                                            aria-label={`Designar cor para ${doc.titulo}`}
+                                        >
+                                            <span style={{ backgroundColor: doc.cor || "#d1d5db" }} />
+                                        </button>
+                                        {administrador && (
+                                            <button
+                                                type="button"
+                                                className="manual-botao-historico-documento"
+                                                onClick={() => abrirHistoricoDocumento(doc)}
+                                                title="Histórico de alterações"
+                                                aria-label={`Ver histórico de ${doc.titulo}`}
+                                            >
+                                                ↶
+                                            </button>
+                                        )}
+                                        {administrador && (
+                                            <button
+                                                type="button"
+                                                className="manual-botao-permissao-documento"
+                                                onClick={() => abrirModalPermissoes(doc)}
+                                                title="Gerenciar permissões"
+                                                aria-label={`Gerenciar permissões de ${doc.titulo}`}
+                                            >
+                                                🔑
+                                            </button>
+                                        )}
+                                        <button
+                                            type="button"
                                             className="manual-item-excluir"
                                             onClick={() => excluirDocumento(doc)}
                                             title="Excluir documento"
+                                            aria-label={`Excluir ${doc.titulo}`}
                                         >
                                             🗑️
                                         </button>
                                     </div>
-                                )}
+                                ) : menuAberto ? (
+                                    <span
+                                        className="manual-documento-somente-leitura"
+                                        title="Você pode visualizar, mas não editar este documento"
+                                    >
+                                        Visualização
+                                    </span>
+                                ) : null}
                             </div>
                         );
                     })}
@@ -1145,19 +1369,57 @@ export default function Manual() {
                         <span className="manual-breadcrumb-separador">/</span>
                         <strong>{documentoAtual ? titulo || "Sem título" : "Editor"}</strong>
                     </div>
+
                     <div className="manual-cabecalho-acoes">
+
                         <span className={`manual-status-salvamento ${salvando ? "manual-status-salvando" : ""}`}>
-                            <span />{!administrador ? "Somente visualização" : salvando ? "Salvando..." : mensagem || "Pronto"}
+                            <span />
+                            {!podeEditarDocumentoAtual
+                                ? "Somente visualização"
+                                : salvando
+                                    ? "Salvando..."
+                                    : mensagem || "Pronto"
+                            }
                         </span>
-                        {administrador && (
-                            <button className="manual-botao-secundario" onClick={() => salvarDocumento(false)} disabled={!documentoAtual || salvando}>
+
+                        {documentoAtual && (
+                            <div className="manual-autor-documento">
+
+
+                                <div className="manual-autor-documento-info">
+                                    <strong>
+                                        {documentoAtual.usuario_nome || "Usuário não identificado"}
+                                    </strong>
+
+                                    <small>
+                                        {documentoAtual.usuario_funcao || "Função não informada"}
+                                    </small>
+                                </div>
+                            </div>
+                        )}
+
+                        {podeEditarDocumentoAtual && (
+                            <button
+                                className="manual-botao-secundario"
+                                onClick={() => salvarDocumento(false)}
+                                disabled={!documentoAtual || salvando}
+                            >
                                 Salvar
                             </button>
                         )}
-                        <button className="manual-botao-pdf" onClick={imprimirPDF} disabled={!documentoAtual}>
-                            <span>↓</span> Exportar PDF
-                        </button>
+
+                        {podeEditarDocumentoAtual && (
+                            <button
+                                className="manual-botao-pdf"
+                                onClick={imprimirPDF}
+                                disabled={!documentoAtual}
+                            >
+                                <span>↓</span> Exportar PDF
+                            </button>
+                        )}
+
                     </div>
+
                 </header>
 
                 {erro && <div className="manual-alerta-erro">{erro}</div>}
@@ -1176,19 +1438,19 @@ export default function Manual() {
                                 className="manual-titulo-input"
                                 value={titulo}
                                 onChange={e => {
-                                    if (!administrador) return;
+                                    if (!podeEditarDocumentoAtual) return;
                                     setTitulo(e.target.value);
                                     alteracoesPendentes.current = true;
                                     setMensagem("Alterações não salvas");
                                 }}
-                                readOnly={!administrador}
+                                readOnly={!podeEditarDocumentoAtual}
                                 placeholder="Título do documento"
                                 maxLength={255}
                             />
                             <span className="manual-contador-paginas">{Math.max(paginaAtual, quantidadePaginasVisual)} {Math.max(paginaAtual, quantidadePaginasVisual) === 1 ? "página" : "páginas"}</span>
                         </div>
 
-                        {administrador && <div className="manual-toolbar" role="toolbar" aria-label="Formatação do documento">
+                        {podeEditarDocumentoAtual && <div className="manual-toolbar" role="toolbar" aria-label="Formatação do documento">
                             <div className="manual-toolbar-grupo">
                                 <button title="Desfazer (Ctrl+Z)" onClick={() => editor?.chain().focus().undo().run()}>↶</button>
                                 <button title="Refazer (Ctrl+Y)" onClick={() => editor?.chain().focus().redo().run()}>↷</button>
@@ -1361,6 +1623,214 @@ export default function Manual() {
                                     </button>
                                 </div>
                             </form>
+                        </div>
+                    </section>
+                </div>,
+                document.body
+            )}
+
+            {modalCorAberto && createPortal(
+                <div className="manual-modal-cor-overlay" onMouseDown={event => {
+                    if (event.target === event.currentTarget && !salvandoCor) setModalCorAberto(false);
+                }}>
+                    <section className="manual-modal-cor" role="dialog" aria-modal="true" aria-labelledby="manual-modal-cor-titulo">
+                        <header className="manual-modal-cor-cabecalho">
+                            <div>
+                                <span>PERSONALIZAÇÃO DO DOCUMENTO</span>
+                                <h2 id="manual-modal-cor-titulo">Designar cor</h2>
+                                <p>{documentoCor?.titulo || "Documento"}</p>
+                            </div>
+                            <button type="button" onClick={() => setModalCorAberto(false)} disabled={salvandoCor} aria-label="Fechar">×</button>
+                        </header>
+                        <div className="manual-modal-cor-conteudo">
+                            <label htmlFor="manual-seletor-cor">Escolha a cor da borda</label>
+                            <div className="manual-cor-seletor-linha">
+                                <input id="manual-seletor-cor" type="color" value={corSelecionada} onChange={event => setCorSelecionada(event.target.value)} />
+                                <strong>{corSelecionada.toUpperCase()}</strong>
+                                <span className="manual-cor-amostra" style={{ borderLeftColor: corSelecionada }} />
+                            </div>
+                            <div className="manual-cor-paleta">
+                                {["#2563EB", "#16A34A", "#DC2626", "#9333EA", "#EA580C", "#0891B2", "#DB2777", "#CA8A04", "#475569", "#111827", "#0F766E", "#7C3AED"].map(cor => (
+                                    <button key={cor} type="button" style={{ backgroundColor: cor }} className={corSelecionada.toUpperCase() === cor ? "manual-cor-escolhida" : ""} onClick={() => setCorSelecionada(cor)} title={cor} aria-label={`Selecionar cor ${cor}`} />
+                                ))}
+                            </div>
+                            <button type="button" className="manual-cor-remover" onClick={() => setCorSelecionada("#ffffff")}>Usar borda branca</button>
+                            {erro && <p className="manual-modal-cor-erro">{erro}</p>}
+                        </div>
+                        <footer className="manual-modal-cor-rodape">
+                            <button type="button" onClick={() => setModalCorAberto(false)} disabled={salvandoCor}>Cancelar</button>
+                            <button type="button" onClick={salvarCorDocumento} disabled={salvandoCor}>{salvandoCor ? "Salvando..." : "Salvar cor"}</button>
+                        </footer>
+                    </section>
+                </div>,
+                document.body
+            )}
+
+            {administrador && modalHistoricoAberto && createPortal(
+                <div
+                    className="manual-modal-historico-overlay"
+                    onMouseDown={event => {
+                        if (event.target === event.currentTarget && !baixandoHistoricoId) setModalHistoricoAberto(false);
+                    }}
+                >
+                    <section className="manual-modal-historico" role="dialog" aria-modal="true" aria-labelledby="manual-modal-historico-titulo">
+                        <header className="manual-modal-historico-cabecalho">
+                            <div>
+                                <span>RASTREAMENTO DE ALTERAÇÕES</span>
+                                <h2 id="manual-modal-historico-titulo">Histórico do documento</h2>
+                                <p>{documentoHistorico?.titulo || "Documento"}</p>
+                            </div>
+                            <button type="button" onClick={() => setModalHistoricoAberto(false)} disabled={!!baixandoHistoricoId} aria-label="Fechar">×</button>
+                        </header>
+                        <div className="manual-modal-historico-corpo">
+                            {carregandoHistorico ? (
+                                <div className="manual-historico-vazio">Carregando histórico...</div>
+                            ) : historicoDocumento.length === 0 ? (
+                                <div className="manual-historico-vazio">
+                                    <span>◷</span>
+                                    <strong>Nenhuma alteração registrada</strong>
+                                    <p>As próximas alterações feitas neste documento aparecerão aqui.</p>
+                                </div>
+                            ) : (
+                                <div className="manual-historico-lista">
+                                    {historicoDocumento.map(item => (
+                                        <button
+                                            type="button"
+                                            className="manual-historico-item"
+                                            key={item.id}
+                                            onClick={() => baixarVersaoHistorico(item)}
+                                            disabled={!!baixandoHistoricoId}
+                                            title="Baixar PDF desta versão anterior"
+                                        >
+                                            <span className="manual-historico-item-icone">↓</span>
+                                            <span className="manual-historico-item-dados">
+                                                <strong>{item.usuario_nome || "Usuário"}</strong>
+                                                <small>{item.data_hora ? new Date(item.data_hora).toLocaleString("pt-BR") : "Data não disponível"}</small>
+                                            </span>
+                                            <span className="manual-historico-item-acao">{baixandoHistoricoId === item.id ? "Preparando PDF..." : "Baixar PDF"}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                            {erro && <p className="manual-modal-historico-erro" role="alert">{erro}</p>}
+                        </div>
+                        <footer className="manual-modal-historico-rodape">
+                            <span>Cada registro contém o conteúdo anterior à alteração.</span>
+                            <button type="button" onClick={() => setModalHistoricoAberto(false)} disabled={!!baixandoHistoricoId}>Fechar</button>
+                        </footer>
+                    </section>
+                </div>,
+                document.body
+            )}
+
+            {administrador && modalPermissoesAberto && createPortal(
+                <div
+                    className="manual-modal-permissoes-overlay"
+                    onMouseDown={event => {
+                        if (event.target === event.currentTarget && !salvandoPermissao) {
+                            setModalPermissoesAberto(false);
+                        }
+                    }}
+                >
+                    <section
+                        className="manual-modal-permissoes"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="manual-modal-permissoes-titulo"
+                    >
+                        <div className="manual-modal-permissoes-cabecalho">
+                            <div className="manual-modal-permissoes-icone" aria-hidden="true">🔑</div>
+                            <button
+                                type="button"
+                                className="manual-modal-permissoes-fechar"
+                                onClick={() => setModalPermissoesAberto(false)}
+                                disabled={salvandoPermissao}
+                                aria-label="Fechar janela"
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <div className="manual-modal-permissoes-conteudo">
+                            <span className="manual-modal-permissoes-etiqueta">ACESSO AO DOCUMENTO</span>
+                            <h2 id="manual-modal-permissoes-titulo">Gerenciar permissões</h2>
+                            <p>
+                                Conceda acesso individual a funcionários que não são administradores.
+                                Eles poderão visualizar, editar, copiar e excluir este documento.
+                            </p>
+                            <div className="manual-modal-permissoes-documento">
+                                <span>Documento selecionado</span>
+                                <strong>{documentoPermissoes?.titulo || "Documento"}</strong>
+                            </div>
+
+                            <form className="manual-form-permissoes" onSubmit={concederPermissaoDocumento}>
+                                <label htmlFor="manual-permissao-usuario">Conceder acesso a</label>
+                                <div className="manual-permissoes-seletor-linha">
+                                    <select
+                                        id="manual-permissao-usuario"
+                                        value={usuarioSelecionado}
+                                        onChange={event => setUsuarioSelecionado(event.target.value)}
+                                        disabled={carregandoPermissoes || salvandoPermissao}
+                                    >
+                                        <option value="">Selecione um funcionário...</option>
+                                        {usuariosDisponiveis
+                                            .filter(usuario => !permissoesDocumento.some(permissao => Number(permissao.usuario_id) === Number(usuario.id)))
+                                            .map(usuario => (
+                                                <option key={usuario.id} value={usuario.id}>
+                                                    {usuario.nome_completo} · {usuario.funcao || "Sem função"}
+                                                </option>
+                                            ))}
+                                    </select>
+                                    <button type="submit" disabled={!usuarioSelecionado || salvandoPermissao || carregandoPermissoes}>
+                                        {salvandoPermissao ? "Salvando..." : "Conceder"}
+                                    </button>
+                                </div>
+                            </form>
+
+                            <div className="manual-permissoes-lista-topo">
+                                <strong>Pessoas com acesso</strong>
+                                <span>{permissoesDocumento.length}</span>
+                            </div>
+
+                            {carregandoPermissoes ? (
+                                <div className="manual-permissoes-vazio">Carregando permissões...</div>
+                            ) : permissoesDocumento.length === 0 ? (
+                                <div className="manual-permissoes-vazio">
+                                    Nenhum funcionário recebeu acesso a este documento.
+                                </div>
+                            ) : (
+                                <div className="manual-permissoes-lista">
+                                    {permissoesDocumento.map(permissao => (
+                                        <div className="manual-permissao-usuario" key={permissao.usuario_id}>
+                                            <div className="manual-permissao-avatar">
+                                                {(permissao.nome_completo || "U").trim().charAt(0).toUpperCase()}
+                                            </div>
+                                            <div className="manual-permissao-identificacao">
+                                                <strong>{permissao.nome_completo || "Usuário"}</strong>
+                                                <small>{permissao.funcao || "Sem função informada"}</small>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={() => removerPermissaoDocumento(permissao.usuario_id)}
+                                                disabled={salvandoPermissao}
+                                                title="Remover permissão"
+                                                aria-label={`Remover acesso de ${permissao.nome_completo}`}
+                                            >
+                                                ×
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+
+                            {erro && <div className="manual-modal-permissoes-erro" role="alert">{erro}</div>}
+
+                            <div className="manual-modal-permissoes-rodape">
+                                <span>Somente administradores podem alterar estas permissões.</span>
+                                <button type="button" onClick={() => setModalPermissoesAberto(false)} disabled={salvandoPermissao}>
+                                    Concluir
+                                </button>
+                            </div>
                         </div>
                     </section>
                 </div>,
