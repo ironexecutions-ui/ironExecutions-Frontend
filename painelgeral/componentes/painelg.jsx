@@ -23,6 +23,10 @@ export default function PainelG() {
     const [painelGValorEdicao, setPainelGValorEdicao] = useState("");
     const [painelGSalvandoCelula, setPainelGSalvandoCelula] = useState(false);
     const [painelGColunas, setPainelGColunas] = useState([]);
+    const [painelGNovaLinha, setPainelGNovaLinha] = useState(null);
+    const [painelGCamposFaltantes, setPainelGCamposFaltantes] = useState([]);
+    const [painelGSalvandoNovaLinha, setPainelGSalvandoNovaLinha] = useState(false);
+    const [painelGExcluindoLinha, setPainelGExcluindoLinha] = useState(null);
     const [painelGLinhas, setPainelGLinhas] = useState([]);
     const [painelGFiltrosCelula, setPainelGFiltrosCelula] = useState([]);
     const [painelGCarregando, setPainelGCarregando] = useState(false);
@@ -218,6 +222,8 @@ export default function PainelG() {
     async function abrirTabelaPainelG(nomeTabela) {
 
         setPainelGTabelaSelecionada(nomeTabela);
+        setPainelGNovaLinha(null);
+        setPainelGCamposFaltantes([]);
         setPainelGFiltrosCelula([]);
         setPainelGCarregando(true);
         setPainelGErro("");
@@ -571,6 +577,167 @@ export default function PainelG() {
 
         }
     }
+    /* =====================================================
+       PREPARAR NOVA LINHA
+    ===================================================== */
+
+    function iniciarNovaLinhaPainelG() {
+        if (!painelGTabelaSelecionada || !painelGColunas.length) return;
+
+        const valoresIniciais = {};
+        painelGColunas.forEach(coluna => {
+            const extra = String(coluna.Extra || "").toLowerCase();
+            const automatica =
+                extra.includes("auto_increment") ||
+                extra.includes("generated") ||
+                Boolean(coluna.Generation_expression);
+
+            if (!automatica) valoresIniciais[coluna.Field] = "";
+        });
+
+        setPainelGNovaLinha(valoresIniciais);
+        setPainelGCamposFaltantes([]);
+        setPainelGErro("");
+    }
+
+    function cancelarNovaLinhaPainelG() {
+        setPainelGNovaLinha(null);
+        setPainelGCamposFaltantes([]);
+    }
+
+    async function salvarNovaLinhaPainelG() {
+        if (!painelGNovaLinha || !painelGTabelaSelecionada) return;
+
+        const obrigatorias = painelGColunas
+            .filter(coluna => {
+                const extra = String(coluna.Extra || "").toLowerCase();
+                const automatica =
+                    extra.includes("auto_increment") ||
+                    extra.includes("generated") ||
+                    Boolean(coluna.Generation_expression);
+
+                return coluna.Null === "NO" &&
+                    coluna.Default === null &&
+                    !automatica;
+            })
+            .map(coluna => coluna.Field);
+
+        const faltantes = obrigatorias.filter(nome => {
+            const valor = painelGNovaLinha[nome];
+            return valor === undefined || valor === null || String(valor).trim() === "";
+        });
+
+        if (faltantes.length) {
+            setPainelGCamposFaltantes(faltantes);
+            setPainelGErro(`Preencha os campos obrigatórios: ${faltantes.join(", ")}.`);
+            return;
+        }
+
+        setPainelGSalvandoNovaLinha(true);
+        setPainelGErro("");
+        setPainelGCamposFaltantes([]);
+
+        try {
+            const resposta = await fetch(`${API_URL}/panel/database/linha`, {
+                method: "POST",
+                headers: headersPainelG(),
+                body: JSON.stringify({
+                    tabela: painelGTabelaSelecionada,
+                    valores: painelGNovaLinha
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                const detalhe = dados.detail;
+
+                if (detalhe && typeof detalhe === "object") {
+                    const campos = detalhe.campos_faltantes || [];
+                    setPainelGCamposFaltantes(campos);
+                    throw new Error(
+                        campos.length
+                            ? `Faltam preencher: ${campos.join(", ")}.`
+                            : detalhe.mensagem || "Não foi possível adicionar a linha."
+                    );
+                }
+
+                throw new Error(
+                    typeof detalhe === "string"
+                        ? detalhe
+                        : "Não foi possível adicionar a linha."
+                );
+            }
+
+            setPainelGNovaLinha(null);
+            setPainelGCamposFaltantes([]);
+            await abrirTabelaPainelG(painelGTabelaSelecionada);
+
+        } catch (error) {
+            console.error("[PAINEL] Erro ao adicionar linha:", error);
+            setPainelGErro(error.message);
+        } finally {
+            setPainelGSalvandoNovaLinha(false);
+        }
+    }
+
+    async function excluirLinhaPainelG(linha) {
+        const colunaPrimaria = painelGColunas.find(
+            coluna => coluna.Key === "PRI"
+        );
+
+        if (!colunaPrimaria) {
+            setPainelGErro("Esta tabela não possui PRIMARY KEY. Não é possível excluir uma linha com segurança.");
+            return;
+        }
+
+        const valorId = linha[colunaPrimaria.Field];
+
+        if (valorId === null || valorId === undefined) {
+            setPainelGErro("Não foi possível identificar a linha que será excluída.");
+            return;
+        }
+
+        const confirmar = window.confirm(
+            `Tem certeza que deseja excluir esta linha de ${painelGTabelaSelecionada}?\n\n${colunaPrimaria.Field}: ${valorId}\n\nEssa ação não poderá ser desfeita.`
+        );
+
+        if (!confirmar) return;
+
+        setPainelGExcluindoLinha(String(valorId));
+        setPainelGErro("");
+
+        try {
+            const resposta = await fetch(`${API_URL}/panel/database/linha`, {
+                method: "DELETE",
+                headers: headersPainelG(),
+                body: JSON.stringify({
+                    tabela: painelGTabelaSelecionada,
+                    valor_id: valorId
+                })
+            });
+
+            const dados = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    typeof dados.detail === "string"
+                        ? dados.detail
+                        : dados.detail?.mensagem || "Erro ao excluir a linha."
+                );
+            }
+
+            await abrirTabelaPainelG(painelGTabelaSelecionada);
+
+        } catch (error) {
+            console.error("[PAINEL] Erro ao excluir linha:", error);
+            setPainelGErro(error.message);
+        } finally {
+            setPainelGExcluindoLinha(null);
+        }
+    }
+
+
     /* =====================================================
        CARREGAR TABELAS FIXADAS
     ===================================================== */
@@ -1071,6 +1238,45 @@ ATALHOS SQL DA TABELA
                 });
             })
             : painelGLinhas;
+
+
+    /* =====================================================
+COLAR SQL AUTOMATICAMENTE AO ENTRAR NO TERMINAL
+===================================================== */
+
+    useEffect(() => {
+        if (painelGSecaoAtiva !== "sql") return;
+
+        let ativo = true;
+
+        async function verificarClipboardSql() {
+            try {
+                const texto = await navigator.clipboard.readText();
+
+                if (!ativo || !texto.trim()) return;
+
+                // Só preenche se o editor estiver vazio
+                setPainelGSql(sqlAtual => {
+                    if (sqlAtual.trim()) return sqlAtual;
+
+                    return texto;
+                });
+
+            } catch (error) {
+                console.warn(
+                    "[PAINEL] Não foi possível acessar a área de transferência:",
+                    error
+                );
+            }
+        }
+
+        verificarClipboardSql();
+
+        return () => {
+            ativo = false;
+        };
+
+    }, [painelGSecaoAtiva]);
     return (
 
         <div className="painel-g-administrador-container">
@@ -1539,6 +1745,15 @@ ATALHOS SQL DA TABELA
 
                                         <button
                                             type="button"
+                                            className="painel-g-ferramenta-botao painel-g-ferramenta-adicionar-linha"
+                                            onClick={iniciarNovaLinhaPainelG}
+                                            disabled={Boolean(painelGNovaLinha)}
+                                        >
+                                            + Adicionar linha
+                                        </button>
+
+                                        <button
+                                            type="button"
                                             className="painel-g-ferramenta-botao painel-g-ferramenta-copiar"
                                             onClick={copiarDadosTabelaPainelG}
                                         >
@@ -1744,12 +1959,83 @@ ATALHOS SQL DA TABELA
 
                                                 ))}
 
+                                                <th className="painel-g-coluna-acoes-linha">
+                                                    Ações
+                                                </th>
+
                                             </tr>
 
                                         </thead>
 
 
                                         <tbody>
+
+                                            {painelGNovaLinha && (
+                                                <tr className="painel-g-linha-nova">
+                                                    {painelGColunas.map(coluna => {
+                                                        const extra = String(coluna.Extra || "").toLowerCase();
+                                                        const automatica =
+                                                            extra.includes("auto_increment") ||
+                                                            Boolean(coluna.Generation_expression);
+                                                        const faltando = painelGCamposFaltantes.includes(coluna.Field);
+
+                                                        return (
+                                                            <td key={coluna.Field}>
+                                                                {automatica ? (
+                                                                    <span className="painel-g-campo-automatico">
+                                                                        Automático
+                                                                    </span>
+                                                                ) : (
+                                                                    <input
+                                                                        className={
+                                                                            faltando
+                                                                                ? "painel-g-nova-linha-input painel-g-nova-linha-input-erro"
+                                                                                : "painel-g-nova-linha-input"
+                                                                        }
+                                                                        value={painelGNovaLinha[coluna.Field] ?? ""}
+                                                                        disabled={painelGSalvandoNovaLinha}
+                                                                        onChange={evento => {
+                                                                            const valor = evento.target.value;
+                                                                            setPainelGNovaLinha(atual => ({
+                                                                                ...atual,
+                                                                                [coluna.Field]: valor
+                                                                            }));
+                                                                            setPainelGCamposFaltantes(atual =>
+                                                                                atual.filter(nome => nome !== coluna.Field)
+                                                                            );
+                                                                        }}
+                                                                        placeholder={
+                                                                            coluna.Null === "NO" && coluna.Default === null
+                                                                                ? "Obrigatório"
+                                                                                : "NULL / opcional"
+                                                                        }
+                                                                        title={`${coluna.Field} | ${coluna.Type}`}
+                                                                    />
+                                                                )}
+                                                            </td>
+                                                        );
+                                                    })}
+
+                                                    <td className="painel-g-acoes-nova-linha">
+                                                        <button
+                                                            type="button"
+                                                            className="painel-g-nova-linha-salvar"
+                                                            onClick={salvarNovaLinhaPainelG}
+                                                            disabled={painelGSalvandoNovaLinha}
+                                                        >
+                                                            {painelGSalvandoNovaLinha ? "..." : "Salvar"}
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            className="painel-g-nova-linha-cancelar"
+                                                            onClick={cancelarNovaLinhaPainelG}
+                                                            disabled={painelGSalvandoNovaLinha}
+                                                        >
+                                                            Cancelar
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            )}
 
                                             {painelGLinhasVisiveis.map((linha, indexLinha) => (
                                                 <tr key={indexLinha}>
@@ -1873,6 +2159,25 @@ ATALHOS SQL DA TABELA
 
                                                     })}
 
+                                                    <td className="painel-g-acoes-linha-existente">
+                                                        <button
+                                                            type="button"
+                                                            className="painel-g-linha-excluir"
+                                                            onClick={() => excluirLinhaPainelG(linha)}
+                                                            disabled={
+                                                                !painelGColunas.some(coluna => coluna.Key === "PRI") ||
+                                                                painelGExcluindoLinha === String(
+                                                                    linha[painelGColunas.find(coluna => coluna.Key === "PRI")?.Field]
+                                                                )
+                                                            }
+                                                            title="Excluir esta linha"
+                                                        >
+                                                            {painelGExcluindoLinha === String(
+                                                                linha[painelGColunas.find(coluna => coluna.Key === "PRI")?.Field]
+                                                            ) ? "..." : "Excluir"}
+                                                        </button>
+                                                    </td>
+
                                                 </tr>
 
                                             ))}
@@ -1936,26 +2241,47 @@ ATALHOS SQL DA TABELA
                         onKeyDown={e => {
 
                             // CTRL + →
-                            if (
-                                e.ctrlKey &&
-                                e.key === "ArrowRight"
-                            ) {
+                            if (e.ctrlKey && e.key === "ArrowRight") {
                                 e.preventDefault();
-
                                 navegarHistoricoSql("anterior");
-
                                 return;
                             }
 
                             // CTRL + ←
-                            if (
-                                e.ctrlKey &&
-                                e.key === "ArrowLeft"
-                            ) {
+                            if (e.ctrlKey && e.key === "ArrowLeft") {
+                                e.preventDefault();
+                                navegarHistoricoSql("proximo");
+                                return;
+                            }
+
+                            // CTRL + ENTER: quebra de linha normal
+                            if (e.ctrlKey && e.key === "Enter") {
                                 e.preventDefault();
 
-                                navegarHistoricoSql("proximo");
+                                const inicio = e.target.selectionStart;
+                                const fim = e.target.selectionEnd;
 
+                                const novoSql =
+                                    painelGSql.substring(0, inicio) +
+                                    "\n" +
+                                    painelGSql.substring(fim);
+
+                                setPainelGSql(novoSql);
+                                setPainelGIndiceHistoricoSql(-1);
+
+                                requestAnimationFrame(() => {
+                                    e.target.selectionStart = inicio + 1;
+                                    e.target.selectionEnd = inicio + 1;
+                                });
+
+                                return;
+                            }
+
+                            // ENTER: executa SQL
+                            if (e.key === "Enter" && !e.shiftKey) {
+                                e.preventDefault();
+
+                                executarSqlPainelG();
                                 return;
                             }
 

@@ -3503,3 +3503,344 @@
     font-size: 13px;
     font-weight: 800;
 }
+
+
+
+/* =========================================================
+   PAINEL G | ADICIONAR E EXCLUIR LINHAS
+   Visual moderno, interativo e responsivo
+========================================================= */
+
+/* BOTÃO ADICIONAR LINHA */
+.painel-g-ferramenta-adicionar-linha {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #15803d !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #166534 0%, #15803d 55%, #16a34a 100%) !important;
+    color: #ffffff !important;
+    font-weight: 750;
+    box-shadow:
+        0 3px 8px rgba(22, 101, 52, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+}
+
+.painel-g-ferramenta-adicionar-linha::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    transform: skewX(-25deg);
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.22),
+            transparent);
+    transition: left 0.55s ease;
+    pointer-events: none;
+}
+
+.painel-g-ferramenta-adicionar-linha:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+        0 7px 16px rgba(22, 101, 52, 0.25),
+        0 2px 5px rgba(22, 101, 52, 0.12);
+}
+
+.painel-g-ferramenta-adicionar-linha:hover::before {
+    left: 140%;
+}
+
+.painel-g-ferramenta-adicionar-linha:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 2px 5px rgba(22, 101, 52, 0.2);
+}
+
+.painel-g-ferramenta-adicionar-linha:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    filter: grayscale(0.3);
+    box-shadow: none;
+}
+
+/* LINHA DE CADASTRO */
+.painel-g-linha-nova td {
+    position: relative;
+    padding: 11px 9px !important;
+    vertical-align: middle;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%) !important;
+    border-top: 2px solid #86efac !important;
+    border-bottom: 2px solid #86efac !important;
+    animation: painelGEntradaLinha 0.3s ease both;
+}
+
+.painel-g-linha-nova td:first-child {
+    border-left: 3px solid #16a34a !important;
+}
+
+@keyframes painelGEntradaLinha {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CAMPOS DE ENTRADA */
+.painel-g-nova-linha-input {
+    display: block;
+    width: 100%;
+    min-width: 125px;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #d0d9e5;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+    color: #172b4d;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow:
+        0 1px 2px rgba(16, 24, 40, 0.04),
+        inset 0 1px 2px rgba(16, 24, 40, 0.02);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.painel-g-nova-linha-input:hover {
+    border-color: #94a3b8;
+    background: #fcfdff;
+}
+
+.painel-g-nova-linha-input:focus {
+    position: relative;
+    z-index: 2;
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.12),
+        0 3px 8px rgba(37, 99, 235, 0.07);
+}
+
+.painel-g-nova-linha-input::placeholder {
+    color: #98a2b3;
+    font-weight: 400;
+}
+
+.painel-g-nova-linha-input-erro {
+    border-color: #dc2626 !important;
+    background: #fff7f7 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
+    animation: painelGErroCampo 0.25s ease;
+}
+
+@keyframes painelGErroCampo {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    75% {
+        transform: translateX(3px);
+    }
+}
+
+/* CAMPOS AUTOMÁTICOS */
+.painel-g-campo-automatico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 35px;
+    padding: 0 11px;
+    border: 1px dashed #b7c5d6;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f1f5f9, #e9eff6);
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+/* ÁREAS DE AÇÕES */
+.painel-g-acoes-nova-linha,
+.painel-g-acoes-linha-existente {
+    min-width: 150px;
+    padding: 8px !important;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.painel-g-coluna-acoes-linha {
+    min-width: 150px;
+    text-align: center;
+}
+
+/* BOTÕES DE AÇÃO */
+.painel-g-nova-linha-salvar,
+.painel-g-nova-linha-cancelar,
+.painel-g-linha-excluir {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* SALVAR */
+.painel-g-nova-linha-salvar {
+    margin-right: 5px;
+    border: 1px solid #15803d;
+    background: linear-gradient(135deg, #15803d, #16a34a);
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(21, 128, 61, 0.17);
+}
+
+.painel-g-nova-linha-salvar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #166534, #15803d);
+    box-shadow: 0 5px 12px rgba(21, 128, 61, 0.24);
+}
+
+.painel-g-nova-linha-salvar:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* CANCELAR */
+.painel-g-nova-linha-cancelar {
+    border: 1px solid #d5dce5;
+    background: #ffffff;
+    color: #475467;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04);
+}
+
+.painel-g-nova-linha-cancelar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #aab7c8;
+    background: #f8fafc;
+    color: #1e293b;
+    box-shadow: 0 4px 9px rgba(16, 24, 40, 0.08);
+}
+
+.painel-g-nova-linha-cancelar:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* EXCLUIR */
+.painel-g-linha-excluir {
+    border: 1px solid #fecaca;
+    background: linear-gradient(135deg, #fff7f7, #fff1f2);
+    color: #b42318;
+    box-shadow: 0 1px 3px rgba(180, 35, 24, 0.06);
+}
+
+.painel-g-linha-excluir:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #f87171;
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    box-shadow: 0 5px 12px rgba(220, 38, 38, 0.13);
+}
+
+.painel-g-linha-excluir:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+/* ESTADO DESABILITADO */
+.painel-g-nova-linha-salvar:disabled,
+.painel-g-nova-linha-cancelar:disabled,
+.painel-g-linha-excluir:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ACESSIBILIDADE */
+.painel-g-nova-linha-input:focus-visible,
+.painel-g-nova-linha-salvar:focus-visible,
+.painel-g-nova-linha-cancelar:focus-visible,
+.painel-g-linha-excluir:focus-visible,
+.painel-g-ferramenta-adicionar-linha:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.25);
+    outline-offset: 2px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 760px) {
+    .painel-g-linha-nova td {
+        padding: 9px 7px !important;
+    }
+
+    .painel-g-nova-linha-input {
+        min-width: 150px;
+        min-height: 42px;
+        font-size: 13px;
+    }
+
+    .painel-g-acoes-nova-linha,
+    .painel-g-acoes-linha-existente,
+    .painel-g-coluna-acoes-linha {
+        min-width: 135px;
+    }
+
+    .painel-g-nova-linha-salvar,
+    .painel-g-nova-linha-cancelar,
+    .painel-g-linha-excluir {
+        min-height: 38px;
+        padding: 0 10px;
+    }
+}
+
+/* RESPEITA A PREFERÊNCIA DE MOVIMENTO DO USUÁRIO */
+@media (prefers-reduced-motion: reduce) {
+
+    .painel-g-ferramenta-adicionar-linha,
+    .painel-g-nova-linha-input,
+    .painel-g-nova-linha-salvar,
+    .painel-g-nova-linha-cancelar,
+    .painel-g-linha-excluir {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .painel-g-linha-nova td {
+        animation: none !important;
+    }
+}
