@@ -632,20 +632,29 @@ export default function Prima() {
                 )}
             </section>
 
-            {modalCadastro && (
+            {modalCadastro && createPortal(
                 <div
                     className="prima-iron-modal-fundo"
+                    role="presentation"
                     onMouseDown={(evento) => {
                         if (evento.target === evento.currentTarget) {
                             setModalCadastro(false);
                         }
                     }}
                 >
-                    <form className="prima-iron-modal" onSubmit={salvarMateriaPrima}>
+                    <form
+                        className="prima-iron-modal"
+                        onSubmit={salvarMateriaPrima}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="prima-iron-titulo-modal-cadastro"
+                    >
                         <div className="prima-iron-modal-topo">
                             <div>
                                 <span>CADASTRO</span>
-                                <h2>{itemEditando ? "Editar matéria-prima" : "Nova matéria-prima"}</h2>
+                                <h2 id="prima-iron-titulo-modal-cadastro">
+                                    {itemEditando ? "Editar matéria-prima" : "Nova matéria-prima"}
+                                </h2>
                             </div>
 
                             <button
@@ -735,7 +744,8 @@ export default function Prima() {
                             </button>
                         </div>
                     </form>
-                </div>
+                </div>,
+                document.body
             )}
 
             {modalEstoque && materiaEstoque && createPortal(
@@ -845,20 +855,26 @@ export default function Prima() {
                 document.body
             )}
 
-            {modalReposicao && (
+            {modalReposicao && createPortal(
                 <div
                     className="prima-iron-modal-fundo"
+                    role="presentation"
                     onMouseDown={(evento) => {
                         if (evento.target === evento.currentTarget) {
                             setModalReposicao(false);
                         }
                     }}
                 >
-                    <div className="prima-iron-modal prima-iron-modal-reposicao">
+                    <div
+                        className="prima-iron-modal prima-iron-modal-reposicao"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="prima-iron-titulo-modal-reposicao"
+                    >
                         <div className="prima-iron-modal-topo">
                             <div>
                                 <span>LISTA DE COMPRAS</span>
-                                <h2>Nova reposição</h2>
+                                <h2 id="prima-iron-titulo-modal-reposicao">Nova reposição</h2>
                             </div>
 
                             <button
@@ -934,7 +950,8 @@ export default function Prima() {
                             </button>
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             )}
         </div>
     );

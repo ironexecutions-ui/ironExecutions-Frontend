@@ -4,7 +4,7 @@ import { API_URL } from "../../../../../config";
 import "./resumoprodutos.css";
 import Etiquetas from "./etiquetas";
 import Categorias from "./categorias";
-
+import Outros from "./outros";
 export default function ResumoProdutos() {
 
     const [lista, setLista] = useState([]);
@@ -833,17 +833,26 @@ export default function ResumoProdutos() {
                 >
                     Categorias
                 </button>
+                <button
+                    type="button"
+                    className={`resumo-produtos-botao-etiquetas ${visualizacao === "outros" ? "ativo" : ""
+                        }`}
+                    onClick={() => setVisualizacao("outros")}
+                >
+                    Outros
+                </button>
             </div>
 
 
             {/* ===============================
             CONTEÚDO
         =============================== */}
-
             {visualizacao === "etiquetas" ? (
                 <Etiquetas />
             ) : visualizacao === "categorias" ? (
                 <Categorias />
+            ) : visualizacao === "outros" ? (
+                <Outros />
             ) : (
 
                 <>
