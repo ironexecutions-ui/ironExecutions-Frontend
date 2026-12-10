@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import Prima from "./prima";
 
 import { API_URL } from "../../../../../config";
 import "./reposicao.css";
@@ -15,6 +16,8 @@ export default function Reposicao() {
     const [salvando, setSalvando] = useState(false);
     const [erro, setErro] = useState("");
     const [reposicaoEditandoId, setReposicaoEditandoId] = useState(null);
+    const [materiaPrima, setMateriaPrima] = useState(0);
+    const [abaAtiva, setAbaAtiva] = useState("produtos");
 
     const token = localStorage.getItem("token");
 
@@ -80,7 +83,7 @@ export default function Reposicao() {
         setErro("");
 
         try {
-            const [respProdutos, respEmpresa, respReposicoes] = await Promise.all([
+            const [respProdutos, respEmpresa, respReposicoes, respConfiguracao] = await Promise.all([
                 fetch(`${API_URL}/reposicoes/produtos`, {
                     headers: { Authorization: `Bearer ${token}` }
                 }),
@@ -89,18 +92,26 @@ export default function Reposicao() {
                 }),
                 fetch(`${API_URL}/reposicoes`, {
                     headers: { Authorization: `Bearer ${token}` }
+                }),
+                fetch(`${API_URL}/reposicoes/configuracao`, {
+                    headers: { Authorization: `Bearer ${token}` }
                 })
             ]);
 
-            const [listaProdutos, dadosEmpresa, listaReposicoes] = await Promise.all([
+            const [listaProdutos, dadosEmpresa, listaReposicoes, configuracao] = await Promise.all([
                 lerResposta(respProdutos),
                 lerResposta(respEmpresa),
-                lerResposta(respReposicoes)
+                lerResposta(respReposicoes),
+                lerResposta(respConfiguracao)
             ]);
+
+            const utilizaMateriaPrima = Number(configuracao?.materia_prima ?? 0);
 
             setProdutos(Array.isArray(listaProdutos) ? listaProdutos : []);
             setEmpresa(dadosEmpresa);
             setReposicoes(Array.isArray(listaReposicoes) ? listaReposicoes : []);
+            setMateriaPrima(utilizaMateriaPrima === 1 ? 1 : 0);
+            setAbaAtiva("produtos");
         } catch (err) {
             setErro(err.message);
         } finally {
@@ -252,245 +263,272 @@ export default function Reposicao() {
 
     return (
         <div className="administracao-reposicao-pagina">
-            <div className="administracao-reposicao-cabecalho">
-                <div className="administracao-reposicao-identidade">
-                    {empresa?.imagem ? (
-                        <div className="administracao-reposicao-logo-area">
-                            <img
-                                src={empresa.imagem}
-                                alt={empresa?.loja || "Logo da empresa"}
-                                className="administracao-reposicao-logo"
-                            />
-                        </div>
-                    ) : (
-                        <div className="administracao-reposicao-logo-placeholder">R</div>
-                    )}
-
-                    <div>
-                        <span className="administracao-reposicao-legenda">
-                            {empresa?.loja || "Controle de compras"}
-                        </span>
-                        <h1 className="administracao-reposicao-titulo">Reposição</h1>
-                        <p className="administracao-reposicao-subtitulo">
-                            Organize os produtos da próxima compra da empresa.
-                        </p>
-                    </div>
-                </div>
-
-                <button
-                    type="button"
-                    className="administracao-reposicao-nova-botao"
-                    onClick={abrirNovaReposicao}
-                >
-                    <span className="administracao-reposicao-nova-icone">+</span>
-                    Nova reposição
-                </button>
-            </div>
-
-            <div className="administracao-reposicao-indicadores">
-                <div className="administracao-reposicao-indicador administracao-reposicao-indicador-destaque">
-                    <span>Pendentes</span>
-                    <strong>{totalPendentes}</strong>
-                    <small>listas aguardando compra</small>
-                </div>
-
-                <div className="administracao-reposicao-indicador">
-                    <span>Produtos pendentes</span>
-                    <strong>{totalProdutosPendentes}</strong>
-                    <small>itens para repor</small>
-                </div>
-
-                <div className="administracao-reposicao-indicador">
-                    <span>Concluídas</span>
-                    <strong>{totalConcluidas}</strong>
-                    <small>listas já finalizadas</small>
-                </div>
-            </div>
-
-            {erro && (
-                <div className="administracao-reposicao-erro">{erro}</div>
+            {materiaPrima === 1 && (
+                <nav className="administracao-reposicao-abas" aria-label="Áreas de reposição">
+                    <button
+                        type="button"
+                        className={`administracao-reposicao-aba ${abaAtiva === "produtos" ? "administracao-reposicao-aba-ativa" : ""}`}
+                        onClick={() => setAbaAtiva("produtos")}
+                        aria-pressed={abaAtiva === "produtos"}
+                    >
+                        Produtos
+                    </button>
+                    <button
+                        type="button"
+                        className={`administracao-reposicao-aba ${abaAtiva === "materia-prima" ? "administracao-reposicao-aba-ativa" : ""}`}
+                        onClick={() => setAbaAtiva("materia-prima")}
+                        aria-pressed={abaAtiva === "materia-prima"}
+                    >
+                        Matéria-prima
+                    </button>
+                </nav>
             )}
 
-            {carregando ? (
-                <div className="administracao-reposicao-vazio">Carregando...</div>
-            ) : reposicoes.length === 0 ? (
-                <div className="administracao-reposicao-vazio">
-                    Nenhuma reposição cadastrada.
-                </div>
+            {materiaPrima === 1 && abaAtiva === "materia-prima" ? (
+                <Prima />
             ) : (
-                <div className="administracao-reposicao-lista">
-                    {reposicoes.map((reposicao) => (
-                        <article
-                            key={reposicao.id}
-                            className={`administracao-reposicao-card ${reposicao.feito ? "administracao-reposicao-card-feito" : ""
-                                }`}
-                        >
-                            <div className="administracao-reposicao-card-informacoes">
-                                <span className="administracao-reposicao-card-codigo">
-                                    <span className={`administracao-reposicao-status ${reposicao.feito
-                                        ? "administracao-reposicao-status-feito"
-                                        : "administracao-reposicao-status-pendente"
-                                        }`}>
-                                        {reposicao.feito ? "Concluída" : "Pendente"}
-                                    </span>
-                                    Reposição #{reposicao.id}
+                <div className="administracao-reposicao-conteudo">
+                    <div className="administracao-reposicao-cabecalho">
+                        <div className="administracao-reposicao-identidade">
+                            {empresa?.imagem ? (
+                                <div className="administracao-reposicao-logo-area">
+                                    <img
+                                        src={empresa.imagem}
+                                        alt={empresa?.loja || "Logo da empresa"}
+                                        className="administracao-reposicao-logo"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="administracao-reposicao-logo-placeholder">R</div>
+                            )}
+
+                            <div>
+                                <span className="administracao-reposicao-legenda">
+                                    {empresa?.loja || "Controle de compras"}
                                 </span>
-
-                                {reposicao.data && (
-                                    <strong className="administracao-reposicao-card-data">
-                                        Compra em {formatarData(reposicao.data)}
-                                    </strong>
-                                )}
-
-                                <span className="administracao-reposicao-card-quantidade">
-                                    {reposicao.produtos?.length || 0} produto(s)
-                                </span>
-
-                                <p className="administracao-reposicao-card-produtos">
-                                    {(reposicao.produtos || [])
-                                        .map((produto) => produto.nome)
-                                        .join(", ")}
+                                <h1 className="administracao-reposicao-titulo">Reposição</h1>
+                                <p className="administracao-reposicao-subtitulo">
+                                    Organize os produtos da próxima compra da empresa.
                                 </p>
                             </div>
+                        </div>
 
-                            <div className="administracao-reposicao-card-acoes">
-                                {!reposicao.feito && (
-                                    <button
-                                        type="button"
-                                        className="administracao-reposicao-editar-botao"
-                                        onClick={() => abrirEditarReposicao(reposicao)}
-                                    >
-                                        Editar
-                                    </button>
-                                )}
+                        <button
+                            type="button"
+                            className="administracao-reposicao-nova-botao"
+                            onClick={abrirNovaReposicao}
+                        >
+                            <span className="administracao-reposicao-nova-icone">+</span>
+                            Nova reposição
+                        </button>
+                    </div>
 
-                                <label className="administracao-reposicao-feito-controle">
-                                    <input
-                                        type="checkbox"
-                                        checked={Boolean(reposicao.feito)}
-                                        onChange={(evento) =>
-                                            alterarFeito(reposicao.id, evento.target.checked)
-                                        }
-                                    />
-                                    Feito
-                                </label>
+                    <div className="administracao-reposicao-indicadores">
+                        <div className="administracao-reposicao-indicador administracao-reposicao-indicador-destaque">
+                            <span>Pendentes</span>
+                            <strong>{totalPendentes}</strong>
+                            <small>listas aguardando compra</small>
+                        </div>
 
-                                <button
-                                    type="button"
-                                    className="administracao-reposicao-pdf-botao"
-                                    onClick={() => baixarPdf(reposicao)}
+                        <div className="administracao-reposicao-indicador">
+                            <span>Produtos pendentes</span>
+                            <strong>{totalProdutosPendentes}</strong>
+                            <small>itens para repor</small>
+                        </div>
+
+                        <div className="administracao-reposicao-indicador">
+                            <span>Concluídas</span>
+                            <strong>{totalConcluidas}</strong>
+                            <small>listas já finalizadas</small>
+                        </div>
+                    </div>
+
+                    {erro && (
+                        <div className="administracao-reposicao-erro">{erro}</div>
+                    )}
+
+                    {carregando ? (
+                        <div className="administracao-reposicao-vazio">Carregando...</div>
+                    ) : reposicoes.length === 0 ? (
+                        <div className="administracao-reposicao-vazio">
+                            Nenhuma reposição cadastrada.
+                        </div>
+                    ) : (
+                        <div className="administracao-reposicao-lista">
+                            {reposicoes.map((reposicao) => (
+                                <article
+                                    key={reposicao.id}
+                                    className={`administracao-reposicao-card ${reposicao.feito ? "administracao-reposicao-card-feito" : ""
+                                        }`}
                                 >
-                                    <span aria-hidden="true">↓</span>
-                                    Baixar PDF
-                                </button>
-                            </div>
-                        </article>
-                    ))}
-                </div>
-            )}
-
-            {modalAberto &&
-                createPortal(
-                    <div
-                        className="administracao-reposicao-modal-fundo"
-                        onMouseDown={(evento) => {
-                            if (evento.target === evento.currentTarget) {
-                                setModalAberto(false);
-                            }
-                        }}
-                    >
-                        <div className="administracao-reposicao-modal">
-                            <div className="administracao-reposicao-modal-topo">
-                                <div className="administracao-reposicao-modal-titulo-area">
-                                    <div className="administracao-reposicao-modal-icone">
-                                        {reposicaoEditandoId !== null ? "✎" : "+"}
-                                    </div>
-                                    <div>
-                                        <span className="administracao-reposicao-modal-legenda">
-                                            Lista de compras
+                                    <div className="administracao-reposicao-card-informacoes">
+                                        <span className="administracao-reposicao-card-codigo">
+                                            <span className={`administracao-reposicao-status ${reposicao.feito
+                                                ? "administracao-reposicao-status-feito"
+                                                : "administracao-reposicao-status-pendente"
+                                                }`}>
+                                                {reposicao.feito ? "Concluída" : "Pendente"}
+                                            </span>
+                                            Reposição #{reposicao.id}
                                         </span>
-                                        <h2>
-                                            {reposicaoEditandoId !== null
-                                                ? "Editar reposição"
-                                                : "Nova reposição"}
-                                        </h2>
+
+                                        {reposicao.data && (
+                                            <strong className="administracao-reposicao-card-data">
+                                                Compra em {formatarData(reposicao.data)}
+                                            </strong>
+                                        )}
+
+                                        <span className="administracao-reposicao-card-quantidade">
+                                            {reposicao.produtos?.length || 0} produto(s)
+                                        </span>
+
+                                        <p className="administracao-reposicao-card-produtos">
+                                            {(reposicao.produtos || [])
+                                                .map((produto) => produto.nome)
+                                                .join(", ")}
+                                        </p>
                                     </div>
-                                </div>
 
-                                <button
-                                    type="button"
-                                    className="administracao-reposicao-modal-fechar"
-                                    onClick={() => setModalAberto(false)}
-                                    aria-label="Fechar"
-                                >
-                                    ×
-                                </button>
-                            </div>
+                                    <div className="administracao-reposicao-card-acoes">
+                                        {!reposicao.feito && (
+                                            <button
+                                                type="button"
+                                                className="administracao-reposicao-editar-botao"
+                                                onClick={() => abrirEditarReposicao(reposicao)}
+                                            >
+                                                Editar
+                                            </button>
+                                        )}
 
-                            <label className="administracao-reposicao-campo">
-                                <span>Data da compra, opcional</span>
-                                <input
-                                    type="date"
-                                    value={dataCompra}
-                                    onChange={(evento) => setDataCompra(evento.target.value)}
-                                />
-                            </label>
+                                        <label className="administracao-reposicao-feito-controle">
+                                            <input
+                                                type="checkbox"
+                                                checked={Boolean(reposicao.feito)}
+                                                onChange={(evento) =>
+                                                    alterarFeito(reposicao.id, evento.target.checked)
+                                                }
+                                            />
+                                            Feito
+                                        </label>
 
-                            <label className="administracao-reposicao-campo">
-                                <span>Procurar produto</span>
-                                <input
-                                    type="search"
-                                    value={busca}
-                                    onChange={(evento) => setBusca(evento.target.value)}
-                                    placeholder="Digite o nome ou código de barras"
-                                    autoFocus
-                                />
-                            </label>
-
-                            <div className="administracao-reposicao-produtos-lista">
-                                {produtosFiltrados.map((produto) => {
-                                    const selecionado = produtosSelecionados.includes(produto.id);
-
-                                    return (
                                         <button
                                             type="button"
-                                            key={produto.id}
-                                            className={`administracao-reposicao-produto-opcao ${selecionado
-                                                ? "administracao-reposicao-produto-selecionado"
-                                                : ""
-                                                }`}
-                                            onClick={() => alternarProduto(produto.id)}
+                                            className="administracao-reposicao-pdf-botao"
+                                            onClick={() => baixarPdf(reposicao)}
                                         >
-                                            <span className="administracao-reposicao-produto-check">
-                                                {selecionado ? "✓" : ""}
-                                            </span>
-                                            <span>{produto.nome}</span>
+                                            <span aria-hidden="true">↓</span>
+                                            Baixar PDF
                                         </button>
-                                    );
-                                })}
-                            </div>
-
-                            <div className="administracao-reposicao-modal-rodape">
-                                <span>{produtosSelecionados.length} selecionado(s)</span>
-
-                                <button
-                                    type="button"
-                                    className="administracao-reposicao-salvar-botao"
-                                    onClick={salvarReposicao}
-                                    disabled={salvando}
-                                >
-                                    {salvando
-                                        ? "Salvando..."
-                                        : reposicaoEditandoId !== null
-                                            ? "Salvar alterações"
-                                            : "Salvar reposição"}
-                                </button>
-                            </div>
+                                    </div>
+                                </article>
+                            ))}
                         </div>
-                    </div>,
-                    document.body
+                    )}
 
-                )}
+                    {modalAberto &&
+                        createPortal(
+                            <div
+                                className="administracao-reposicao-modal-fundo"
+                                onMouseDown={(evento) => {
+                                    if (evento.target === evento.currentTarget) {
+                                        setModalAberto(false);
+                                    }
+                                }}
+                            >
+                                <div className="administracao-reposicao-modal">
+                                    <div className="administracao-reposicao-modal-topo">
+                                        <div className="administracao-reposicao-modal-titulo-area">
+                                            <div className="administracao-reposicao-modal-icone">
+                                                {reposicaoEditandoId !== null ? "✎" : "+"}
+                                            </div>
+                                            <div>
+                                                <span className="administracao-reposicao-modal-legenda">
+                                                    Lista de compras
+                                                </span>
+                                                <h2>
+                                                    {reposicaoEditandoId !== null
+                                                        ? "Editar reposição"
+                                                        : "Nova reposição"}
+                                                </h2>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className="administracao-reposicao-modal-fechar"
+                                            onClick={() => setModalAberto(false)}
+                                            aria-label="Fechar"
+                                        >
+                                            ×
+                                        </button>
+                                    </div>
+
+                                    <label className="administracao-reposicao-campo">
+                                        <span>Data da compra, opcional</span>
+                                        <input
+                                            type="date"
+                                            value={dataCompra}
+                                            onChange={(evento) => setDataCompra(evento.target.value)}
+                                        />
+                                    </label>
+
+                                    <label className="administracao-reposicao-campo">
+                                        <span>Procurar produto</span>
+                                        <input
+                                            type="search"
+                                            value={busca}
+                                            onChange={(evento) => setBusca(evento.target.value)}
+                                            placeholder="Digite o nome ou código de barras"
+                                            autoFocus
+                                        />
+                                    </label>
+
+                                    <div className="administracao-reposicao-produtos-lista">
+                                        {produtosFiltrados.map((produto) => {
+                                            const selecionado = produtosSelecionados.includes(produto.id);
+
+                                            return (
+                                                <button
+                                                    type="button"
+                                                    key={produto.id}
+                                                    className={`administracao-reposicao-produto-opcao ${selecionado
+                                                        ? "administracao-reposicao-produto-selecionado"
+                                                        : ""
+                                                        }`}
+                                                    onClick={() => alternarProduto(produto.id)}
+                                                >
+                                                    <span className="administracao-reposicao-produto-check">
+                                                        {selecionado ? "✓" : ""}
+                                                    </span>
+                                                    <span>{produto.nome}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+
+                                    <div className="administracao-reposicao-modal-rodape">
+                                        <span>{produtosSelecionados.length} selecionado(s)</span>
+
+                                        <button
+                                            type="button"
+                                            className="administracao-reposicao-salvar-botao"
+                                            onClick={salvarReposicao}
+                                            disabled={salvando}
+                                        >
+                                            {salvando
+                                                ? "Salvando..."
+                                                : reposicaoEditandoId !== null
+                                                    ? "Salvar alterações"
+                                                    : "Salvar reposição"}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>,
+                            document.body
+
+                        )}
+                </div>
+            )}
         </div>
     );
 }

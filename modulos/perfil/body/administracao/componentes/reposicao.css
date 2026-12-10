@@ -1764,3 +1764,234 @@
         transition: none !important;
     }
 }
+
+/* =========================================================
+   NAVEGAÇÃO ENTRE PRODUTOS E MATÉRIA-PRIMA
+========================================================= */
+
+.administracao-reposicao-abas {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+
+    width: 100% !important;
+    margin: 0 0 25px !important;
+    padding: 0 0 16px !important;
+
+    border-bottom: 1px solid #dce2ea !important;
+}
+
+/* BOTÕES DAS ABAS */
+
+.administracao-reposicao-aba {
+    position: relative !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    min-width: 145px !important;
+    min-height: 46px !important;
+    padding: 11px 22px !important;
+
+    border: 1px solid #d5deea !important;
+    border-radius: 11px !important;
+
+    color: #34445a !important;
+    background: #ffffff !important;
+
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+
+    cursor: pointer !important;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+/* HOVER */
+
+.administracao-reposicao-aba:hover {
+    transform: translateY(-2px) !important;
+
+    border-color: #8eafd3 !important;
+
+    color: #123d72 !important;
+    background: #edf4fc !important;
+
+    box-shadow: 0 5px 14px rgba(18, 61, 114, 0.09) !important;
+}
+
+/* ABA SELECIONADA */
+
+.administracao-reposicao-aba-ativa {
+    border-color: #123d72 !important;
+
+    color: #ffffff !important;
+
+    background: linear-gradient(135deg,
+            #164f91 0%,
+            #0a366e 100%) !important;
+
+    box-shadow: 0 7px 17px rgba(10, 54, 110, 0.20) !important;
+}
+
+.administracao-reposicao-aba-ativa:hover {
+    border-color: #0a366e !important;
+
+    color: #ffffff !important;
+
+    background: linear-gradient(135deg,
+            #164f91 0%,
+            #0a366e 100%) !important;
+
+    box-shadow: 0 9px 20px rgba(10, 54, 110, 0.25) !important;
+}
+
+.administracao-reposicao-aba:active {
+    transform: scale(0.98) !important;
+}
+
+/* FOCO DE ACESSIBILIDADE */
+
+.administracao-reposicao-aba:focus-visible {
+    outline: 3px solid rgba(22, 79, 145, 0.25) !important;
+    outline-offset: 3px !important;
+}
+
+/* =========================================================
+   CONTEÚDO INTERNO DA ABA PRODUTOS
+========================================================= */
+
+.administracao-reposicao-conteudo {
+    width: 100% !important;
+    min-width: 0 !important;
+    animation: administracao-reposicao-conteudo-entrada 0.25s ease !important;
+}
+
+/* =========================================================
+   CONTEÚDO DA ABA MATÉRIA-PRIMA
+========================================================= */
+
+.administracao-materia-prima-pagina {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 350px !important;
+
+    padding: 25px !important;
+
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 17px !important;
+
+    color: #111827 !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+
+    box-shadow: 0 7px 24px rgba(22, 25, 31, 0.055) !important;
+
+    animation: administracao-reposicao-conteudo-entrada 0.25s ease !important;
+}
+
+.administracao-materia-prima-pagina h1 {
+    margin: 0 !important;
+    padding: 0 0 16px !important;
+
+    border-bottom: 1px solid #e5eaf0 !important;
+
+    color: #123d72 !important;
+
+    font-size: clamp(24px, 3vw, 32px) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.5px !important;
+}
+
+/* =========================================================
+   ANIMAÇÃO
+========================================================= */
+
+@keyframes administracao-reposicao-conteudo-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   TABLETS
+========================================================= */
+
+@media (max-width: 760px) {
+    .administracao-reposicao-abas {
+        gap: 8px !important;
+        margin-bottom: 20px !important;
+        padding-bottom: 13px !important;
+    }
+
+    .administracao-reposicao-aba {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        min-height: 45px !important;
+        padding: 10px 13px !important;
+        font-size: 13px !important;
+    }
+
+    .administracao-materia-prima-pagina {
+        min-height: 300px !important;
+        padding: 20px !important;
+    }
+}
+
+/* =========================================================
+   CELULARES
+========================================================= */
+
+@media (max-width: 480px) {
+    .administracao-reposicao-abas {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    .administracao-reposicao-aba {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 11px 8px !important;
+        font-size: 12px !important;
+    }
+
+    .administracao-materia-prima-pagina {
+        min-height: 250px !important;
+        padding: 17px !important;
+        border-radius: 14px !important;
+    }
+
+    .administracao-materia-prima-pagina h1 {
+        font-size: 24px !important;
+    }
+}
+
+/* =========================================================
+   REDUÇÃO DE MOVIMENTO
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .administracao-reposicao-aba,
+    .administracao-reposicao-conteudo,
+    .administracao-materia-prima-pagina {
+        animation: none !important;
+        transition: none !important;
+    }
+}

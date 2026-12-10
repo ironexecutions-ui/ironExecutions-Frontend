@@ -310,7 +310,37 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                     </select>
 
                 </div>
+                {/* ================= MATÉRIA-PRIMA ================= */}
 
+                <div className="bf-item">
+
+                    <label
+                        className="bf-label"
+                        htmlFor="bf-materia-prima"
+                    >
+                        Utiliza matéria-prima?
+                    </label>
+
+                    <br />
+
+                    <select
+                        id="bf-materia-prima"
+                        className="bf-select bf-select-materia-prima"
+                        disabled={!podeEditar}
+                        value={Number(dados?.materia_prima ?? 0)}
+                        onChange={e =>
+                            salvar(
+                                "materia_prima",
+                                Number(e.target.value)
+                            )
+                        }
+                    >
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
+
+                    </select>
+
+                </div>
                 {/* ================= VALOR DO CÂMBIO ================= */}
 
                 {converteLocal === 1 && (
