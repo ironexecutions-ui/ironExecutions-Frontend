@@ -4,7 +4,7 @@ import { API_URL } from "../../../../../config";
 import { createPortal } from "react-dom";
 import "./formularioproduto.css";
 import CadastroIronStore from "./formularioironstore";
-
+import File from "./file";
 
 
 
@@ -181,7 +181,9 @@ export default function FormularioProduto({ item, voltar }) {
         cumprimento_cm: "",
         largura_cm: "",
         variedade: "",
-        variedad_primaria: ""
+        variedad_primaria: "",
+        file: "",
+        file_obs: "",
     });
     function adicionarVariedade(nome) {
         const nomeLimpo = nome.trim();
@@ -896,7 +898,10 @@ export default function FormularioProduto({ item, voltar }) {
         }));
     }
 
-    async function salvar(voltarDepois = true) {
+    async function salvar(
+        voltarDepois = true,
+        ignorarValidacaoArquivos = false
+    ) {
         const token = localStorage.getItem("token");
 
         if (!form.nome.trim()) {
@@ -913,7 +918,33 @@ export default function FormularioProduto({ item, voltar }) {
 
             return;
         }
+        // =====================================================
+        // VALIDAR ARQUIVOS E OBSERVAÇÃO
+        // =====================================================
 
+        const possuiArquivos = Boolean(
+            String(form.file || "").trim()
+        );
+
+        const possuiObservacao = Boolean(
+            String(form.file_obs || "").trim()
+        );
+
+        if (
+            !ignorarValidacaoArquivos &&
+            possuiArquivos !== possuiObservacao
+        ) {
+
+            abrirAlerta({
+                titulo: "Arquivos incompletos",
+                mensagem: possuiArquivos
+                    ? "Você adicionou arquivos, mas ainda precisa preencher a observação."
+                    : "Você escreveu uma observação, mas ainda precisa adicionar pelo menos um arquivo.",
+                tipo: "aviso"
+            });
+
+            return false;
+        }
 
         // =====================================================
         // VALIDAR DISPONIBILIDADE
@@ -1328,7 +1359,7 @@ export default function FormularioProduto({ item, voltar }) {
             "[FOTO CELULAR] Produto novo. Salvando antes do QR..."
         );
 
-        const resultado = await salvar(false);
+        const resultado = await salvar(false, true);
 
         if (!resultado || resultado === true) {
 
@@ -2716,7 +2747,19 @@ export default function FormularioProduto({ item, voltar }) {
                 obterProdutoId={obterProdutoIdParaFotos}
                 voltarParaListaFotos={voltar}
             />
-
+            {(produtoIdPersistido || item?.id) && (
+                <File
+                    produtoId={produtoIdPersistido || item?.id}
+                    arquivosSalvos={form.file || ""}
+                    observacaoSalva={form.file_obs || ""}
+                    alterarArquivos={arquivos =>
+                        alterar("file", arquivos)
+                    }
+                    alterarObservacao={observacao =>
+                        alterar("file_obs", observacao)
+                    }
+                />
+            )}
             {modalAlerta.aberto &&
                 createPortal(
                     <div

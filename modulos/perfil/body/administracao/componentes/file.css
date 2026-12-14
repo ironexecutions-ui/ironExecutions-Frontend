@@ -1,0 +1,689 @@
+/* =========================================
+   IRON EXECUTIONS | GERENCIADOR DE ARQUIVOS
+   PREMIUM DESIGN SYSTEM
+========================================= */
+
+.iron-arquivos-container {
+    width: 100% !important;
+    margin: 24px 0 !important;
+    padding: 26px !important;
+    background: #ffffff !important;
+    border: 1px solid #dce3ec !important;
+    border-radius: 18px !important;
+    box-shadow: 0 8px 28px rgba(15, 35, 65, 0.055) !important;
+    box-sizing: border-box !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+/* CABEÇALHO */
+
+.iron-arquivos-cabecalho {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    flex-wrap: wrap !important;
+}
+
+.iron-arquivos-cabecalho-textos {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+}
+
+.iron-arquivos-titulo {
+    margin: 0 !important;
+    color: #142b49 !important;
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.iron-arquivos-descricao {
+    margin: 0 !important;
+    color: #718096 !important;
+    font-size: 13px !important;
+    font-weight: 450 !important;
+    line-height: 1.6 !important;
+}
+
+/* BOTÃO GERENCIAR */
+
+.iron-arquivos-abrir {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    min-height: 44px !important;
+    padding: 0 18px !important;
+    border: 1px solid #173b63 !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #173b63, #102b49) !important;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+    transition: all 0.25s ease !important;
+    box-shadow: 0 4px 12px rgba(23, 59, 99, 0.16) !important;
+}
+
+.iron-arquivos-abrir:hover {
+    background: linear-gradient(135deg, #245482, #173b63) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 7px 18px rgba(23, 59, 99, 0.23) !important;
+}
+
+.iron-arquivos-abrir-icone {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 21px !important;
+    height: 21px !important;
+    border-radius: 6px !important;
+    background: rgba(255, 255, 255, 0.16) !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+}
+
+/* CONTEÚDO */
+
+.iron-arquivos-conteudo {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    margin-top: 25px !important;
+    padding-top: 24px !important;
+    border-top: 1px solid #edf0f5 !important;
+    animation: ironArquivosEntrada 0.3s ease !important;
+}
+
+@keyframes ironArquivosEntrada {
+    from {
+        opacity: 0 !important;
+        transform: translateY(8px) !important;
+    }
+
+    to {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+}
+
+/* SELEÇÃO DE ARQUIVOS */
+
+.iron-arquivos-selecao {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 14px !important;
+    padding: 20px !important;
+    border: 1.5px dashed #b9c9dc !important;
+    border-radius: 13px !important;
+    background: #f7faff !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-selecao:hover {
+    border-color: #3973aa !important;
+    background: #f1f7ff !important;
+}
+
+.iron-arquivos-input {
+    display: none !important;
+}
+
+.iron-arquivos-selecionar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 42px !important;
+    padding: 0 18px !important;
+    border: 1px solid #c9d8e8 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #20466d !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-selecionar:hover {
+    border-color: #285d91 !important;
+    background: #edf5ff !important;
+    color: #143a60 !important;
+    transform: translateY(-1px) !important;
+}
+
+.iron-arquivos-ajuda {
+    color: #8492a6 !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+}
+
+/* SUBTÍTULOS */
+
+.iron-arquivos-subtitulo {
+    margin: 0 0 13px 0 !important;
+    color: #243d5b !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+}
+
+/* LISTAS */
+
+.iron-arquivos-lista {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+.iron-arquivos-vazio {
+    margin: 0 !important;
+    padding: 22px !important;
+    border: 1px solid #e8edf3 !important;
+    border-radius: 11px !important;
+    background: #fafbfd !important;
+    color: #929eae !important;
+    font-size: 13px !important;
+    text-align: center !important;
+}
+
+/* ARQUIVOS NOVOS */
+
+.iron-arquivos-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 15px !important;
+    padding: 13px 15px !important;
+    border: 1px solid #e4ebf3 !important;
+    border-radius: 11px !important;
+    background: #f8fbff !important;
+}
+
+.iron-arquivos-item-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+}
+
+.iron-arquivos-item-nome {
+    overflow-wrap: anywhere !important;
+    color: #29435f !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.iron-arquivos-item-tamanho {
+    color: #8997a9 !important;
+    font-size: 11px !important;
+}
+
+.iron-arquivos-remover {
+    flex-shrink: 0 !important;
+    padding: 8px 11px !important;
+    border: 1px solid #f0d5d5 !important;
+    border-radius: 8px !important;
+    background: #fff7f7 !important;
+    color: #bd4444 !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-remover:hover {
+    background: #ffe9e9 !important;
+    border-color: #e8aaaa !important;
+}
+
+/* ARQUIVOS SALVOS */
+
+.iron-arquivos-salvo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 15px 16px !important;
+    border: 1px solid #e5eaf0 !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    transition: all 0.22s ease !important;
+}
+
+.iron-arquivos-salvo:hover {
+    border-color: #c4d5e8 !important;
+    background: #fbfdff !important;
+    box-shadow: 0 4px 13px rgba(22, 49, 79, 0.055) !important;
+    transform: translateY(-1px) !important;
+}
+
+.iron-arquivos-salvo-info {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+}
+
+.iron-arquivos-salvo-nome {
+    overflow-wrap: anywhere !important;
+    color: #263e59 !important;
+    font-size: 13px !important;
+    font-weight: 750 !important;
+    line-height: 1.5 !important;
+}
+
+.iron-arquivos-salvo-tipo {
+    flex-shrink: 0 !important;
+    padding: 4px 7px !important;
+    border: 1px solid #dce7f3 !important;
+    border-radius: 5px !important;
+    background: #f0f6fc !important;
+    color: #38648f !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+}
+
+.iron-arquivos-acoes-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+}
+
+/* VISUALIZAR / BAIXAR */
+
+.iron-arquivos-visualizar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    border: 1px solid #cbdced !important;
+    border-radius: 8px !important;
+    background: #f3f8ff !important;
+    color: #245782 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-visualizar:hover {
+    border-color: #8eafd0 !important;
+    background: #e5f1ff !important;
+    color: #163e64 !important;
+    text-decoration: none !important;
+}
+
+/* APAGAR */
+
+.iron-arquivos-excluir {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 34px !important;
+    padding: 0 12px !important;
+    border: 1px solid #f0d0d0 !important;
+    border-radius: 8px !important;
+    background: #fff7f7 !important;
+    color: #bd4444 !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-excluir:hover:not(:disabled) {
+    border-color: #e4aaaa !important;
+    background: #ffe9e9 !important;
+    color: #a52f2f !important;
+    transform: translateY(-1px) !important;
+}
+
+.iron-arquivos-excluir:disabled,
+.iron-arquivos-remover:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* OBSERVAÇÃO */
+
+.iron-arquivos-observacao-area {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 11px !important;
+    padding: 20px !important;
+    border: 1px solid #e2e9f1 !important;
+    border-radius: 13px !important;
+    background: #f9fbfd !important;
+}
+
+.iron-arquivos-label {
+    color: #263e59 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.iron-arquivos-observacao {
+    width: 100% !important;
+    min-height: 105px !important;
+    padding: 13px 14px !important;
+    border: 1px solid #d8e1eb !important;
+    border-radius: 9px !important;
+    outline: none !important;
+    background: #ffffff !important;
+    color: #30465f !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    resize: vertical !important;
+    box-sizing: border-box !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-observacao::placeholder {
+    color: #a4afbd !important;
+}
+
+.iron-arquivos-observacao:focus {
+    border-color: #5688b7 !important;
+    box-shadow: 0 0 0 3px rgba(66, 124, 179, 0.12) !important;
+}
+
+.iron-arquivos-rodape {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+.iron-arquivos-contador {
+    color: #929eae !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* BOTÕES DE SALVAR E ENVIAR */
+
+.iron-arquivos-salvar-obs,
+.iron-arquivos-enviar {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 40px !important;
+    padding: 0 18px !important;
+    border: 1px solid #1c4d78 !important;
+    border-radius: 9px !important;
+    background: linear-gradient(135deg, #245b88, #163c62) !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(24, 69, 108, 0.13) !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-salvar-obs:hover:not(:disabled),
+.iron-arquivos-enviar:hover:not(:disabled) {
+    background: linear-gradient(135deg, #3275a9, #204f79) !important;
+    box-shadow: 0 6px 15px rgba(24, 69, 108, 0.2) !important;
+    transform: translateY(-1px) !important;
+}
+
+.iron-arquivos-salvar-obs:disabled,
+.iron-arquivos-enviar:disabled {
+    opacity: 0.55 !important;
+    cursor: not-allowed !important;
+}
+
+/* MENSAGENS */
+
+.iron-arquivos-mensagem {
+    margin: 0 !important;
+    padding: 12px 15px !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+}
+
+.iron-arquivos-mensagem.sucesso {
+    border-color: #c8e8d6 !important;
+    background: #f0faf4 !important;
+    color: #267448 !important;
+}
+
+.iron-arquivos-mensagem.erro {
+    border-color: #f0cccc !important;
+    background: #fff5f5 !important;
+    color: #b53e3e !important;
+}
+
+/* MODAL DE VISUALIZAÇÃO */
+
+.iron-arquivos-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 25px !important;
+    background: rgba(9, 21, 37, 0.78) !important;
+    backdrop-filter: blur(7px) !important;
+    -webkit-backdrop-filter: blur(7px) !important;
+    animation: ironArquivosModalEntrada 0.2s ease !important;
+}
+
+@keyframes ironArquivosModalEntrada {
+    from {
+        opacity: 0 !important;
+    }
+
+    to {
+        opacity: 1 !important;
+    }
+}
+
+.iron-arquivos-modal-conteudo {
+    display: flex !important;
+    flex-direction: column !important;
+    width: min(100%, 1050px) !important;
+    height: min(88vh, 850px) !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35) !important;
+}
+
+.iron-arquivos-modal-topo {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 15px !important;
+    padding: 15px 20px !important;
+    border-bottom: 1px solid #e8edf3 !important;
+    background: #ffffff !important;
+}
+
+.iron-arquivos-modal-topo strong {
+    overflow: hidden !important;
+    color: #203b59 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.iron-arquivos-modal-topo button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0 !important;
+    border: 1px solid #e3e8ef !important;
+    border-radius: 8px !important;
+    background: #f6f8fb !important;
+    color: #53677e !important;
+    font-size: 23px !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.iron-arquivos-modal-topo button:hover {
+    background: #fff0f0 !important;
+    border-color: #edcaca !important;
+    color: #bb3e3e !important;
+}
+
+.iron-arquivos-preview-pdf {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border: none !important;
+    background: #e9edf2 !important;
+}
+
+.iron-arquivos-preview-imagem {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 20px !important;
+    object-fit: contain !important;
+    background: #f1f3f6 !important;
+    box-sizing: border-box !important;
+}
+
+.iron-arquivos-modal-rodape {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    padding: 13px 18px !important;
+    border-top: 1px solid #e8edf3 !important;
+    background: #ffffff !important;
+}
+
+.iron-arquivos-modal-rodape a,
+.iron-arquivos-modal-rodape button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 36px !important;
+    padding: 0 14px !important;
+    border: 1px solid #d9e2ec !important;
+    border-radius: 8px !important;
+    background: #f7f9fc !important;
+    color: #315675 !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+.iron-arquivos-modal-rodape a:hover,
+.iron-arquivos-modal-rodape button:hover {
+    border-color: #9eb6ce !important;
+    background: #edf4fb !important;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .iron-arquivos-container {
+        padding: 18px !important;
+        border-radius: 14px !important;
+    }
+
+    .iron-arquivos-cabecalho {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    .iron-arquivos-abrir {
+        width: 100% !important;
+    }
+
+    .iron-arquivos-selecao {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    .iron-arquivos-selecionar {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .iron-arquivos-salvo {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    .iron-arquivos-salvo-info {
+        width: 100% !important;
+        flex-wrap: wrap !important;
+    }
+
+    .iron-arquivos-acoes-item {
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+
+    .iron-arquivos-acoes-item>* {
+        flex: 1 !important;
+    }
+
+    .iron-arquivos-item {
+        align-items: flex-start !important;
+        flex-direction: column !important;
+    }
+
+    .iron-arquivos-rodape {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    .iron-arquivos-salvar-obs,
+    .iron-arquivos-enviar {
+        width: 100% !important;
+    }
+
+    .iron-arquivos-modal {
+        padding: 10px !important;
+    }
+
+    .iron-arquivos-modal-conteudo {
+        height: 92vh !important;
+        border-radius: 11px !important;
+    }
+}
+
+@media (max-width: 400px) {
+    .iron-arquivos-container {
+        padding: 14px !important;
+    }
+
+    .iron-arquivos-titulo {
+        font-size: 17px !important;
+    }
+
+    .iron-arquivos-descricao {
+        font-size: 12px !important;
+    }
+
+    .iron-arquivos-observacao-area {
+        padding: 14px !important;
+    }
+}
