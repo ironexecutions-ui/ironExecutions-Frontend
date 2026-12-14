@@ -592,7 +592,8 @@ export default function ResumoProdutos() {
             .some(imagem => campoPossuiConteudo(imagem));
     }
 
-    const listaFiltrada = lista
+    const listaFiltrada = [...lista]
+        .reverse()
         .filter(item => Number(item.produto_variedade_id || 0) <= 0)
         .filter(item => {
 
