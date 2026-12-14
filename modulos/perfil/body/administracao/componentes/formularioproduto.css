@@ -9718,3 +9718,224 @@
         width: 100% !important;
     }
 }
+
+/* =========================================================
+   BOTÃO DADOS DO PRODUTO
+   PREMIUM LIGHT / NAVY / ELECTRIC BLUE
+   Compatível com o visual do formulário de produto
+========================================================= */
+
+.formulario-produto-acoes-topo-dados {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    margin-left: auto !important;
+    flex: 0 0 auto !important;
+    position: relative !important;
+    z-index: 3 !important;
+}
+
+/* O botão Voltar mantém o estilo definido em .topo-form button.
+   Esta regra evita que o agrupamento altere suas dimensões. */
+.formulario-produto-acoes-topo-dados .formulario-produto-voltar-exclusivo {
+    flex: 0 0 auto !important;
+}
+
+/* BOTÃO DADOS DO PRODUTO */
+
+.formulario-produto-botao-dados-nova-aba {
+    position: relative !important;
+
+    min-width: 150px !important;
+    height: 42px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+
+    padding: 0 16px !important;
+    box-sizing: border-box !important;
+
+    overflow: hidden !important;
+    isolation: isolate !important;
+
+    border: 1px solid #1d4ed8 !important;
+    border-radius: 13px !important;
+
+    background:
+        radial-gradient(circle at 20% 0%,
+            rgba(96, 165, 250, 0.38),
+            transparent 52%),
+        linear-gradient(135deg,
+            #0f172a,
+            #172554) !important;
+
+    color: #ffffff !important;
+
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 850 !important;
+    letter-spacing: 0.15px !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+
+    cursor: pointer !important;
+
+    box-shadow:
+        0 10px 24px rgba(37, 99, 235, 0.19),
+        0 4px 10px rgba(15, 23, 42, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease,
+        filter 0.22s ease !important;
+}
+
+/* Reflexo sutil no mesmo padrão do botão Salvar */
+
+.formulario-produto-botao-dados-nova-aba::before {
+    content: "" !important;
+
+    position: absolute !important;
+    z-index: -1 !important;
+
+    top: 0 !important;
+    left: -85% !important;
+
+    width: 48% !important;
+    height: 100% !important;
+
+    background:
+        linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.38),
+            transparent) !important;
+
+    transform: skewX(-22deg) !important;
+    transition: left 0.65s ease !important;
+}
+
+.formulario-produto-botao-dados-nova-aba:hover::before {
+    left: 145% !important;
+}
+
+.formulario-produto-botao-dados-nova-aba:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+
+    border-color: #3b82f6 !important;
+
+    transform: translateY(-2px) !important;
+
+    filter: brightness(1.08) !important;
+
+    box-shadow:
+        0 15px 30px rgba(37, 99, 235, 0.27),
+        0 5px 13px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.19) !important;
+}
+
+.formulario-produto-botao-dados-nova-aba:active {
+    transform: translateY(0) scale(0.97) !important;
+
+    box-shadow:
+        0 5px 13px rgba(37, 99, 235, 0.17) !important;
+}
+
+.formulario-produto-botao-dados-nova-aba:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.24) !important;
+    outline-offset: 3px !important;
+}
+
+/* ÍCONE DE ABRIR EM NOVA ABA */
+
+.formulario-produto-botao-dados-nova-aba svg {
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+
+    display: block !important;
+
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.9 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+
+    opacity: 0.95 !important;
+    transition: transform 0.2s ease !important;
+}
+
+.formulario-produto-botao-dados-nova-aba:hover svg {
+    transform: translate(2px, -2px) !important;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .formulario-produto-acoes-topo-dados {
+        gap: 8px !important;
+    }
+
+    .formulario-produto-botao-dados-nova-aba {
+        min-width: 142px !important;
+        padding: 0 13px !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .formulario-produto-acoes-topo-dados {
+        width: 100% !important;
+
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+
+        gap: 9px !important;
+        margin-left: 0 !important;
+    }
+
+    .formulario-produto-acoes-topo-dados .formulario-produto-voltar-exclusivo,
+    .formulario-produto-botao-dados-nova-aba {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 44px !important;
+    }
+
+    .formulario-produto-botao-dados-nova-aba {
+        padding: 0 10px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* MOBILE PEQUENO */
+
+@media (max-width: 420px) {
+    .formulario-produto-acoes-topo-dados {
+        grid-template-columns: 1fr !important;
+        gap: 8px !important;
+    }
+
+    .formulario-produto-acoes-topo-dados .formulario-produto-voltar-exclusivo,
+    .formulario-produto-botao-dados-nova-aba {
+        height: 43px !important;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .formulario-produto-botao-dados-nova-aba,
+    .formulario-produto-botao-dados-nova-aba::before,
+    .formulario-produto-botao-dados-nova-aba svg {
+        animation: none !important;
+        transition: none !important;
+    }
+}

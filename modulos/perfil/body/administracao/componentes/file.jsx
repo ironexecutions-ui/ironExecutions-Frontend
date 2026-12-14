@@ -10,12 +10,12 @@ export default function File({
     arquivosSalvos = "",
     observacaoSalva = "",
     alterarArquivos,
-    alterarObservacao
+    alterarObservacao,
+    arquivosSelecionados = [],
+    alterarArquivosSelecionados
 }) {
     const [aberto, setAberto] = useState(false);
-    const [arquivosSelecionados, setArquivosSelecionados] = useState([]);
     const [observacao, setObservacao] = useState(observacaoSalva || "");
-    const [enviando, setEnviando] = useState(false);
     const [excluindoUrl, setExcluindoUrl] = useState("");
     const [mensagem, setMensagem] = useState("");
     const [tipoMensagem, setTipoMensagem] = useState("sucesso");
@@ -31,9 +31,6 @@ export default function File({
     useEffect(() => {
         setObservacao(observacaoSalva || "");
     }, [observacaoSalva]);
-
-    // O gerenciador só aparece depois que o produto recebeu um ID persistido.
-    if (!produtoId) return null;
 
     function mostrarMensagem(texto, tipo = "sucesso") {
         setTipoMensagem(tipo);
@@ -74,17 +71,15 @@ export default function File({
             return;
         }
 
-        setArquivosSelecionados(anteriores => {
-            const chaves = new Set(anteriores.map(a => `${a.name}-${a.size}-${a.lastModified}`));
-            const semDuplicados = novos.filter(a => !chaves.has(`${a.name}-${a.size}-${a.lastModified}`));
-            return [...anteriores, ...semDuplicados];
-        });
+        const chaves = new Set(arquivosSelecionados.map(a => `${a.name}-${a.size}-${a.lastModified}`));
+        const semDuplicados = novos.filter(a => !chaves.has(`${a.name}-${a.size}-${a.lastModified}`));
+        alterarArquivosSelecionados?.([...arquivosSelecionados, ...semDuplicados]);
         setMensagem("");
         evento.target.value = "";
     }
 
     function removerSelecionado(indice) {
-        setArquivosSelecionados(anteriores => anteriores.filter((_, i) => i !== indice));
+        alterarArquivosSelecionados?.(arquivosSelecionados.filter((_, i) => i !== indice));
     }
 
     async function requisicao(url, opcoes = {}) {
@@ -103,69 +98,6 @@ export default function File({
             throw new Error(typeof resultado.detail === "string" ? resultado.detail : "Não foi possível concluir a operação.");
         }
         return resultado;
-    }
-
-    async function enviarArquivos() {
-        const observacaoLimpa = String(observacao || "").trim();
-        if (!arquivosSelecionados.length && !urlsSalvas.length) {
-            mostrarMensagem("Selecione pelo menos um arquivo.", "erro");
-            return;
-        }
-        if (!observacaoLimpa) {
-            mostrarMensagem("A observação é obrigatória enquanto houver arquivos.", "erro");
-            return;
-        }
-
-        setEnviando(true);
-        setMensagem("");
-        try {
-            const dados = new FormData();
-            dados.append("observacao", observacaoLimpa);
-            arquivosSelecionados.forEach(arquivo => dados.append("arquivos", arquivo, arquivo.name));
-
-            const resultado = await requisicao(
-                `${API_URL}/admin/produtos-servicos/${produtoId}/arquivos`,
-                { method: "POST", body: dados }
-            );
-
-            alterarArquivos?.(resultado.file || arquivosSalvos);
-            alterarObservacao?.(resultado.file_obs || observacaoLimpa);
-            setObservacao(resultado.file_obs || observacaoLimpa);
-            setArquivosSelecionados([]);
-            mostrarMensagem(arquivosSelecionados.length
-                ? `${resultado.quantidade || arquivosSelecionados.length} arquivo(s) enviado(s) com sucesso.`
-                : "Observação atualizada com sucesso.");
-        } catch (erro) {
-            mostrarMensagem(erro.message || "Erro ao enviar arquivos.", "erro");
-        } finally {
-            setEnviando(false);
-        }
-    }
-
-    async function salvarObservacao() {
-        if (urlsSalvas.length && !String(observacao || "").trim()) {
-            mostrarMensagem("A observação não pode ficar vazia enquanto houver arquivos.", "erro");
-            return;
-        }
-
-        setEnviando(true);
-        setMensagem("");
-        try {
-            const resultado = await requisicao(
-                `${API_URL}/admin/produtos-servicos/${produtoId}/arquivos/observacao`,
-                {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ observacao })
-                }
-            );
-            alterarObservacao?.(resultado.file_obs || "");
-            mostrarMensagem("Observação atualizada com sucesso.");
-        } catch (erro) {
-            mostrarMensagem(erro.message || "Não foi possível atualizar a observação.", "erro");
-        } finally {
-            setEnviando(false);
-        }
     }
 
     async function excluirArquivo(url) {
@@ -240,7 +172,7 @@ export default function File({
                                         <span className="iron-arquivos-item-nome">{arquivo.name}</span>
                                         <span className="iron-arquivos-item-tamanho">{formatarTamanho(arquivo.size)}</span>
                                     </div>
-                                    <button type="button" className="iron-arquivos-remover" onClick={() => removerSelecionado(indice)} disabled={enviando}>
+                                    <button type="button" className="iron-arquivos-remover" onClick={() => removerSelecionado(indice)}>
                                         Remover da seleção
                                     </button>
                                 </div>
@@ -272,7 +204,7 @@ export default function File({
                                         type="button"
                                         className="iron-arquivos-excluir"
                                         onClick={() => excluirArquivo(url)}
-                                        disabled={Boolean(excluindoUrl) || enviando}
+                                        disabled={Boolean(excluindoUrl)}
                                     >
                                         {excluindoUrl === url ? "Excluindo..." : "Apagar"}
                                     </button>
@@ -289,31 +221,26 @@ export default function File({
                             id={`iron-arquivos-observacao-${produtoId}`}
                             className="iron-arquivos-observacao"
                             value={observacao}
-                            onChange={evento => setObservacao(evento.target.value)}
+                            onChange={evento => {
+                                const novoValor = evento.target.value;
+                                setObservacao(novoValor);
+                                alterarObservacao?.(novoValor);
+                            }}
+                            onBlur={() => alterarObservacao?.(observacao)}
                             placeholder="Descreva a finalidade ou informações importantes sobre os arquivos..."
                             rows={4}
                             maxLength={5000}
-                            disabled={enviando}
+
                         />
                         <div className="iron-arquivos-rodape">
                             <span className="iron-arquivos-contador">{observacao.length}/5000</span>
-                            <button
-                                type="button"
-                                className="iron-arquivos-salvar-obs"
-                                onClick={salvarObservacao}
-                                disabled={enviando}
-                            >
-                                {enviando ? "Salvando..." : "Salvar observação"}
-                            </button>
+                            <span className="iron-arquivos-ajuda">A observação será salva junto com o produto.</span>
                         </div>
                     </div>
 
                     {arquivosSelecionados.length > 0 && (
                         <div className="iron-arquivos-rodape">
-                            <span className="iron-arquivos-ajuda">Os arquivos atuais serão mantidos.</span>
-                            <button type="button" className="iron-arquivos-enviar" onClick={enviarArquivos} disabled={enviando}>
-                                {enviando ? "Enviando..." : "Enviar novos arquivos"}
-                            </button>
+                            <span className="iron-arquivos-ajuda">Os arquivos selecionados serão enviados junto com o salvamento do produto.</span>
                         </div>
                     )}
 

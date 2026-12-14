@@ -41,6 +41,7 @@ import FotosProdutos from "../fotos/fotos";
 import Fiscal from "../modulos/perfil/body/fiscal/fiscal"
 import AlertaVencimentoDiamante from "./vencimento";
 import ironfly from "./imagens/ironfly.png";
+import DadosProduto from "./dados-produtos";
 /* =========================================================
    MAPA FIXO
    COMERCIO_ID -> IMAGEM
@@ -315,6 +316,14 @@ function RoteamentoComLoading() {
       <Route
         path="/impressao/:idCriptografado"
         element={<Impressao />}
+      />
+      <Route
+        path="/dados-produto/:produto_id"
+        element={
+          <ProtegidoClientes>
+            <DadosProduto />
+          </ProtegidoClientes>
+        }
       />
       <Route
         path="/link/tarefa/:id"

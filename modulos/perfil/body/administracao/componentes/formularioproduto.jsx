@@ -12,6 +12,7 @@ export default function FormularioProduto({ item, voltar }) {
     const [produtoIdPersistido, setProdutoIdPersistido] = useState(
         item?.id || null
     );
+    const [arquivosPendentes, setArquivosPendentes] = useState([]);
     const [cadastroIronStore, setCadastroIronStore] = useState(false);
     const [variedades, setVariedades] = useState([]);
     const [novaVariedade, setNovaVariedade] = useState("");
@@ -922,9 +923,11 @@ export default function FormularioProduto({ item, voltar }) {
         // VALIDAR ARQUIVOS E OBSERVAÇÃO
         // =====================================================
 
-        const possuiArquivos = Boolean(
+        const possuiArquivosSalvos = Boolean(
             String(form.file || "").trim()
         );
+        const possuiArquivosPendentes = arquivosPendentes.length > 0;
+        const possuiArquivos = possuiArquivosSalvos || possuiArquivosPendentes;
 
         const possuiObservacao = Boolean(
             String(form.file_obs || "").trim()
@@ -1312,6 +1315,67 @@ export default function FormularioProduto({ item, voltar }) {
 
 
         // =====================================================
+        // SALVAR ARQUIVOS E OBSERVAÇÃO JUNTO COM O PRODUTO
+        // =====================================================
+        // A chamada interna usada apenas para obter o ID para as fotos
+        // não deve enviar os arquivos pendentes. O envio ocorre no salvar final.
+        if (!ignorarValidacaoArquivos) {
+            const possuiArquivosParaVincular =
+                Boolean(String(form.file || "").trim()) || arquivosPendentes.length > 0;
+            const observacaoArquivos = String(form.file_obs || "").trim();
+
+            if (possuiArquivosParaVincular && observacaoArquivos) {
+                if (!produtoIdFinal) {
+                    abrirAlerta({
+                        titulo: "Não foi possível salvar os arquivos",
+                        mensagem: "O produto foi salvo, mas não recebemos o identificador necessário para anexar os arquivos. Abra o produto novamente e tente salvar.",
+                        tipo: "erro"
+                    });
+                    return false;
+                }
+
+                try {
+                    const dadosArquivos = new FormData();
+                    dadosArquivos.append("observacao", observacaoArquivos);
+                    arquivosPendentes.forEach(arquivo => {
+                        dadosArquivos.append("arquivos", arquivo, arquivo.name);
+                    });
+
+                    const respostaArquivos = await fetch(
+                        `${API_URL}/admin/produtos-servicos/${produtoIdFinal}/arquivos`,
+                        {
+                            method: "POST",
+                            headers: {
+                                Authorization: `Bearer ${token}`
+                            },
+                            body: dadosArquivos
+                        }
+                    );
+
+                    const resultadoArquivos = await respostaArquivos.json().catch(() => ({}));
+                    if (!respostaArquivos.ok) {
+                        throw new Error(
+                            typeof resultadoArquivos.detail === "string"
+                                ? resultadoArquivos.detail
+                                : "Não foi possível salvar os arquivos e a observação."
+                        );
+                    }
+
+                    alterar("file", resultadoArquivos.file || form.file || "");
+                    alterar("file_obs", resultadoArquivos.file_obs || observacaoArquivos);
+                    setArquivosPendentes([]);
+                } catch (erroArquivos) {
+                    abrirAlerta({
+                        titulo: "Produto salvo, arquivos não concluídos",
+                        mensagem: erroArquivos.message || "O produto foi salvo, mas ocorreu um erro ao enviar os arquivos.",
+                        tipo: "erro"
+                    });
+                    return false;
+                }
+            }
+        }
+
+        // =====================================================
         // SALVOU COM SUCESSO
         // =====================================================
 
@@ -1588,12 +1652,37 @@ export default function FormularioProduto({ item, voltar }) {
         <div className={`form-produto form-produto-cadastro-principal ${tipo === "servico" ? "form-produto-modo-servico" : ""}`}>
 
             <div className="topo-form formulario-produto-topo-unico">
-                <button
-                    className="formulario-produto-voltar-exclusivo"
-                    onClick={voltar}
-                >
-                    Voltar
-                </button>
+                <div className="formulario-produto-acoes-topo-dados">
+                    <button
+                        className="formulario-produto-voltar-exclusivo"
+                        type="button"
+                        onClick={voltar}
+                    >
+                        Voltar
+                    </button>
+
+                    {(produtoIdPersistido || item?.id) && (
+                        <a
+                            className="formulario-produto-botao-dados-nova-aba"
+                            href={`/dados-produto/${produtoIdPersistido || item.id}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Abrir dados completos do produto em uma nova aba"
+                            aria-label="Abrir dados completos do produto em uma nova aba"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <path d="M14 3h7v7" />
+                                <path d="M10 14 21 3" />
+                                <path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6" />
+                            </svg>
+                            <span>Dados do produto</span>
+                        </a>
+                    )}
+                </div>
 
                 <h4>
                     {item
@@ -2747,19 +2836,19 @@ export default function FormularioProduto({ item, voltar }) {
                 obterProdutoId={obterProdutoIdParaFotos}
                 voltarParaListaFotos={voltar}
             />
-            {(produtoIdPersistido || item?.id) && (
-                <File
-                    produtoId={produtoIdPersistido || item?.id}
-                    arquivosSalvos={form.file || ""}
-                    observacaoSalva={form.file_obs || ""}
-                    alterarArquivos={arquivos =>
-                        alterar("file", arquivos)
-                    }
-                    alterarObservacao={observacao =>
-                        alterar("file_obs", observacao)
-                    }
-                />
-            )}
+            <File
+                produtoId={produtoIdPersistido || item?.id || null}
+                arquivosSalvos={form.file || ""}
+                observacaoSalva={form.file_obs || ""}
+                alterarArquivos={arquivos =>
+                    alterar("file", arquivos)
+                }
+                alterarObservacao={observacao =>
+                    alterar("file_obs", observacao)
+                }
+                arquivosSelecionados={arquivosPendentes}
+                alterarArquivosSelecionados={setArquivosPendentes}
+            />
             {modalAlerta.aberto &&
                 createPortal(
                     <div
