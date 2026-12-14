@@ -281,29 +281,32 @@ export default function File({
                         ))}
                     </div>
 
-                    {urlsSalvas.length > 0 && (
-                        <div className="iron-arquivos-observacao-area">
-                            <label className="iron-arquivos-label" htmlFor={`iron-arquivos-observacao-${produtoId}`}>
-                                Observação dos arquivos
-                            </label>
-                            <textarea
-                                id={`iron-arquivos-observacao-${produtoId}`}
-                                className="iron-arquivos-observacao"
-                                value={observacao}
-                                onChange={evento => setObservacao(evento.target.value)}
-                                placeholder="Descreva a finalidade ou informações importantes sobre os arquivos..."
-                                rows={4}
-                                maxLength={5000}
+                    <div className="iron-arquivos-observacao-area">
+                        <label className="iron-arquivos-label" htmlFor={`iron-arquivos-observacao-${produtoId}`}>
+                            Observação dos arquivos
+                        </label>
+                        <textarea
+                            id={`iron-arquivos-observacao-${produtoId}`}
+                            className="iron-arquivos-observacao"
+                            value={observacao}
+                            onChange={evento => setObservacao(evento.target.value)}
+                            placeholder="Descreva a finalidade ou informações importantes sobre os arquivos..."
+                            rows={4}
+                            maxLength={5000}
+                            disabled={enviando}
+                        />
+                        <div className="iron-arquivos-rodape">
+                            <span className="iron-arquivos-contador">{observacao.length}/5000</span>
+                            <button
+                                type="button"
+                                className="iron-arquivos-salvar-obs"
+                                onClick={salvarObservacao}
                                 disabled={enviando}
-                            />
-                            <div className="iron-arquivos-rodape">
-                                <span className="iron-arquivos-contador">{observacao.length}/5000</span>
-                                <button type="button" className="iron-arquivos-salvar-obs" onClick={salvarObservacao} disabled={enviando}>
-                                    {enviando ? "Salvando..." : "Salvar observação"}
-                                </button>
-                            </div>
+                            >
+                                {enviando ? "Salvando..." : "Salvar observação"}
+                            </button>
                         </div>
-                    )}
+                    </div>
 
                     {arquivosSelecionados.length > 0 && (
                         <div className="iron-arquivos-rodape">
