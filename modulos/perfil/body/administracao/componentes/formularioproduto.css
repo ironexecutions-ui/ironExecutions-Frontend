@@ -9939,3 +9939,308 @@
         transition: none !important;
     }
 }
+
+/* =========================================================
+   BOTÃO DA CALCULADORA AO LADO DO PREÇO
+========================================================= */
+
+.formulario-produto-preco-label-linha {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.formulario-produto-preco-label-linha .formulario-produto-label-preco,
+.formulario-produto-preco-label-linha .formulario-produto-label-preco-peso {
+    margin: 0 !important;
+}
+
+.formulario-produto-abrir-calculadora {
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #bfdbfe !important;
+    border-radius: 8px !important;
+
+    background: linear-gradient(135deg, #eff6ff, #dbeafe) !important;
+
+    color: #1d4ed8 !important;
+    font-size: 15px !important;
+
+    cursor: pointer !important;
+
+    box-shadow: 0 3px 9px rgba(37, 99, 235, 0.10) !important;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+.formulario-produto-abrir-calculadora:hover {
+    transform: translateY(-2px) scale(1.06) !important;
+
+    background: #dbeafe !important;
+
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.18) !important;
+}
+
+.formulario-produto-abrir-calculadora:active {
+    transform: scale(0.94) !important;
+}
+
+
+/* =========================================================
+   MODAL DA CALCULADORA
+========================================================= */
+
+.formulario-produto-calculadora-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100vw !important;
+    height: 100vh !important;
+
+    z-index: 2147483646 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 20px !important;
+    box-sizing: border-box !important;
+
+    background: rgba(2, 6, 23, 0.72) !important;
+
+    backdrop-filter: blur(9px) !important;
+    -webkit-backdrop-filter: blur(9px) !important;
+
+    animation: formularioCalculadoraOverlayEntrada 0.25s ease both !important;
+}
+
+
+/* =========================================================
+   CAIXA PRINCIPAL
+========================================================= */
+
+.formulario-produto-calculadora-modal {
+    position: relative !important;
+
+    width: min(950px, 100%) !important;
+    max-height: calc(100vh - 40px) !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    overflow: hidden !important;
+
+    border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    border-radius: 23px !important;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+            rgba(37, 99, 235, 0.10),
+            transparent 35%),
+        linear-gradient(145deg, #ffffff, #f8fafc) !important;
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.38),
+        0 10px 30px rgba(15, 23, 42, 0.18) !important;
+
+    animation: formularioCalculadoraModalEntrada 0.32s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.formulario-produto-calculadora-cabecalho {
+    position: relative !important;
+
+    width: 100% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 15px !important;
+
+    padding: 17px 22px !important;
+    box-sizing: border-box !important;
+
+    border-bottom: 1px solid #e2e8f0 !important;
+
+    background: linear-gradient(135deg, #ffffff, #f1f5f9) !important;
+}
+
+.formulario-produto-calculadora-cabecalho h3 {
+    margin: 0 !important;
+
+    color: #0f172a !important;
+
+    font-size: 17px !important;
+    font-weight: 850 !important;
+
+    letter-spacing: -0.3px !important;
+}
+
+
+/* =========================================================
+   BOTÃO FECHAR
+========================================================= */
+
+.formulario-produto-calculadora-fechar {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    padding: 0 !important;
+
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 11px !important;
+
+    background: #ffffff !important;
+
+    color: #64748b !important;
+
+    font-size: 23px !important;
+    line-height: 1 !important;
+
+    cursor: pointer !important;
+
+    transition: all 0.2s ease !important;
+}
+
+.formulario-produto-calculadora-fechar:hover {
+    color: #dc2626 !important;
+
+    border-color: #fecaca !important;
+
+    background: #fef2f2 !important;
+
+    transform: rotate(90deg) !important;
+}
+
+
+/* =========================================================
+   CONTEÚDO
+========================================================= */
+
+.formulario-produto-calculadora-conteudo {
+    width: 100% !important;
+    min-height: 0 !important;
+
+    flex: 1 !important;
+
+    padding: 20px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    box-sizing: border-box !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+.formulario-produto-calculadora-conteudo::-webkit-scrollbar {
+    width: 7px;
+}
+
+.formulario-produto-calculadora-conteudo::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.formulario-produto-calculadora-conteudo::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+
+@keyframes formularioCalculadoraOverlayEntrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes formularioCalculadoraModalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 768px) {
+    .formulario-produto-calculadora-overlay {
+        padding: 10px !important;
+        align-items: center !important;
+    }
+
+    .formulario-produto-calculadora-modal {
+        width: 100% !important;
+        max-height: calc(100vh - 20px) !important;
+        border-radius: 17px !important;
+    }
+
+    .formulario-produto-calculadora-cabecalho {
+        padding: 14px 16px !important;
+    }
+
+    .formulario-produto-calculadora-conteudo {
+        padding: 12px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    .formulario-produto-calculadora-modal {
+        border-radius: 14px !important;
+    }
+
+    .formulario-produto-calculadora-cabecalho h3 {
+        font-size: 15px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .formulario-produto-calculadora-overlay,
+    .formulario-produto-calculadora-modal,
+    .formulario-produto-abrir-calculadora {
+        animation: none !important;
+        transition: none !important;
+    }
+}

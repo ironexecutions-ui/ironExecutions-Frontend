@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import "./formularioproduto.css";
 import CadastroIronStore from "./formularioironstore";
 import File from "./file";
+import Calculadora from "./calculadora";
 
 
 
@@ -19,6 +20,8 @@ export default function FormularioProduto({ item, voltar }) {
     const [quantidadeDigitosCodigoVariedade, setQuantidadeDigitosCodigoVariedade] = useState("8");
     const [gerandoCodigosVariedades, setGerandoCodigosVariedades] = useState(false);
     const [temModuloIronStore, setTemModuloIronStore] = useState(false);
+    const [podeUsarCalculoPrecos, setPodeUsarCalculoPrecos] = useState(false);
+    const [modalCalculadoraAberto, setModalCalculadoraAberto] = useState(false);
     const [ativandoIronStock, setAtivandoIronStock] = useState(false);
     const [imagemVariedadeAmpliada, setImagemVariedadeAmpliada] =
         useState("");
@@ -117,6 +120,43 @@ export default function FormularioProduto({ item, voltar }) {
             setTemModuloIronStore(false);
         }
     }
+    async function verificarPermissaoCalculoPrecos() {
+        try {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                setPodeUsarCalculoPrecos(false);
+                return;
+            }
+
+            const resposta = await fetch(
+                `${API_URL}/retorno/calculo-precos`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            if (!resposta.ok) {
+                setPodeUsarCalculoPrecos(false);
+                return;
+            }
+
+            const dados = await resposta.json();
+
+            setPodeUsarCalculoPrecos(
+                Number(dados.calculo_precos || 0) === 1
+            );
+        } catch (erro) {
+            console.error(
+                "Erro ao verificar permissão de cálculo de preços:",
+                erro
+            );
+            setPodeUsarCalculoPrecos(false);
+        }
+    }
+
     function identificarTipo(itemAtual) {
         if (!itemAtual) return "produto";
 
@@ -450,6 +490,22 @@ export default function FormularioProduto({ item, voltar }) {
 
 
     useEffect(() => {
+        if (!modalCalculadoraAberto) return undefined;
+
+        function fecharCalculadoraComEsc(evento) {
+            if (evento.key === "Escape") {
+                setModalCalculadoraAberto(false);
+            }
+        }
+
+        document.addEventListener("keydown", fecharCalculadoraComEsc);
+
+        return () => {
+            document.removeEventListener("keydown", fecharCalculadoraComEsc);
+        };
+    }, [modalCalculadoraAberto]);
+
+    useEffect(() => {
         if (!imagemVariedadeAmpliada) return undefined;
 
         function fecharImagemComEsc(evento) {
@@ -521,6 +577,7 @@ export default function FormularioProduto({ item, voltar }) {
         carregarDados();
 
         verificarModuloIronStore();
+        verificarPermissaoCalculoPrecos();
 
         if (item?.id) {
             carregarProdutoEdicao();
@@ -2012,9 +2069,22 @@ export default function FormularioProduto({ item, voltar }) {
                         </div>
 
                         <div className="formulario-produto-grupo-preco-peso">
-                            <label className="formulario-produto-label-preco-peso">
-                                Preço
-                            </label>
+                            <div className="formulario-produto-preco-label-linha">
+                                <label className="formulario-produto-label-preco-peso">
+                                    Preço
+                                </label>
+                                {podeUsarCalculoPrecos && (
+                                    <button
+                                        type="button"
+                                        className="formulario-produto-abrir-calculadora"
+                                        onClick={() => setModalCalculadoraAberto(true)}
+                                        title="Abrir calculadora de preços"
+                                        aria-label="Abrir calculadora de preços"
+                                    >
+                                        🧮
+                                    </button>
+                                )}
+                            </div>
 
                             <input
                                 className="formulario-produto-campo-preco-peso"
@@ -2045,9 +2115,22 @@ export default function FormularioProduto({ item, voltar }) {
                 {tipo !== "peso" && (
                     <>
                         <div className="formulario-produto-grupo-preco">
-                            <label className="formulario-produto-label-preco">
-                                Preço
-                            </label>
+                            <div className="formulario-produto-preco-label-linha">
+                                <label className="formulario-produto-label-preco">
+                                    Preço
+                                </label>
+                                {podeUsarCalculoPrecos && (
+                                    <button
+                                        type="button"
+                                        className="formulario-produto-abrir-calculadora"
+                                        onClick={() => setModalCalculadoraAberto(true)}
+                                        title="Abrir calculadora de preços"
+                                        aria-label="Abrir calculadora de preços"
+                                    >
+                                        🧮
+                                    </button>
+                                )}
+                            </div>
 
                             <input
                                 className="formulario-produto-campo-preco"
@@ -3415,6 +3498,45 @@ export default function FormularioProduto({ item, voltar }) {
                     </div>,
                     document.body
                 )}
+
+            {modalCalculadoraAberto &&
+                createPortal(
+                    <div
+                        className="formulario-produto-calculadora-overlay"
+                        onMouseDown={() => setModalCalculadoraAberto(false)}
+                    >
+                        <section
+                            className="formulario-produto-calculadora-modal"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="formulario-produto-calculadora-titulo"
+                            onMouseDown={(evento) => evento.stopPropagation()}
+                        >
+                            <header className="formulario-produto-calculadora-cabecalho">
+                                <h3 id="formulario-produto-calculadora-titulo">Calculadora de custos</h3>
+                                <button
+                                    type="button"
+                                    className="formulario-produto-calculadora-fechar"
+                                    onClick={() => setModalCalculadoraAberto(false)}
+                                    aria-label="Fechar calculadora"
+                                >
+                                    ×
+                                </button>
+                            </header>
+
+                            <div className="formulario-produto-calculadora-conteudo">
+                                <Calculadora
+                                    onAplicar={(valor) => {
+                                        alterar("preco", valor.toFixed(2));
+                                        setModalCalculadoraAberto(false);
+                                    }}
+                                />
+                            </div>
+                        </section>
+                    </div>,
+                    document.body
+                )
+            }
         </div>
     );
 }

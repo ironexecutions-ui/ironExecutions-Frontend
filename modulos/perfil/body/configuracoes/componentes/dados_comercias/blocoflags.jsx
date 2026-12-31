@@ -1,12 +1,11 @@
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { URL } from "../../../url";
-
 import "./blocoflags.css";
 
 export default function BlocoFlags({ dados, podeEditar, salvar }) {
-
     const [converteLocal, setConverteLocal] = useState(
         Number(dados?.converte || 0)
     );
@@ -23,6 +22,13 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
         dados?.fechamento || "comanda"
     );
 
+    const [calculoPrecosLocal, setCalculoPrecosLocal] = useState(
+        Number(dados?.calculo_precos ?? 0)
+    );
+
+    // Controla a exibição do modal de informações.
+    const [mostrarAjudaCalculo, setMostrarAjudaCalculo] = useState(false);
+
     /*
     =========================================================
     SINCRONIZAR DADOS RECEBIDOS
@@ -30,17 +36,17 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     useEffect(() => {
-
         setConverteLocal(Number(dados?.converte || 0));
         setCambioLocal(Number(dados?.cambio || 0));
         setPromocoesLocal(Number(dados?.promocoes || 0));
         setFechamentoLocal(dados?.fechamento || "comanda");
-
+        setCalculoPrecosLocal(Number(dados?.calculo_precos ?? 0));
     }, [
         dados?.converte,
         dados?.cambio,
         dados?.promocoes,
-        dados?.fechamento
+        dados?.fechamento,
+        dados?.calculo_precos
     ]);
 
     /*
@@ -50,9 +56,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     async function atualizarCambio(novoConverte, novoCambio) {
-
         try {
-
             const token = localStorage.getItem("token");
 
             const resposta = await fetch(
@@ -71,11 +75,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
             );
 
             if (!resposta.ok) {
-
                 const erro = await resposta.json().catch(() => null);
-
                 console.log("Erro ao atualizar câmbio:", erro);
-
                 return;
             }
 
@@ -83,13 +84,9 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                 converte: novoConverte,
                 cambio: novoCambio
             });
-
         } catch (e) {
-
             console.log("Erro ao atualizar câmbio", e);
-
         }
-
     }
 
     /*
@@ -99,9 +96,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     async function atualizarPromocoes(novoValor) {
-
         try {
-
             const token = localStorage.getItem("token");
 
             const resposta = await fetch(
@@ -119,26 +114,17 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
             );
 
             if (!resposta.ok) {
-
                 const erro = await resposta.json().catch(() => null);
-
                 console.log("Erro ao atualizar promoções:", erro);
-
                 return false;
             }
 
             console.log("[CONFIGURAÇÕES] Promoções atualizadas:", novoValor);
-
             return true;
-
         } catch (e) {
-
             console.log("Erro ao atualizar promoções", e);
-
             return false;
-
         }
-
     }
 
     /*
@@ -148,9 +134,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     async function handlePromocoesChange(e) {
-
         const valorAnterior = promocoesLocal;
-
         const novoValor = Number(e.target.value);
 
         setPromocoesLocal(novoValor);
@@ -160,7 +144,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
         if (!sucesso) {
             setPromocoesLocal(valorAnterior);
         }
-
     }
 
     /*
@@ -170,9 +153,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     async function atualizarFechamento(novoValor) {
-
         try {
-
             const token = localStorage.getItem("token");
 
             const resposta = await fetch(
@@ -190,7 +171,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
             );
 
             if (!resposta.ok) {
-
                 const erro = await resposta.json().catch(() => null);
 
                 console.log(
@@ -207,15 +187,10 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
             );
 
             return true;
-
         } catch (e) {
-
             console.log("Erro ao atualizar tipo de fechamento:", e);
-
             return false;
-
         }
-
     }
 
     /*
@@ -225,9 +200,7 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
     */
 
     async function handleFechamentoChange(e) {
-
         const valorAnterior = fechamentoLocal;
-
         const novoValor = e.target.value;
 
         setFechamentoLocal(novoValor);
@@ -235,15 +208,87 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
         const sucesso = await atualizarFechamento(novoValor);
 
         if (!sucesso) {
-
             setFechamentoLocal(valorAnterior);
-
         }
-
     }
 
-    return (
+    /*
+    =========================================================
+    ATUALIZAR CÁLCULO DE PREÇOS
+    =========================================================
+    */
 
+    async function atualizarCalculoPrecos(novoValor) {
+        try {
+            const token = localStorage.getItem("token");
+
+            const resposta = await fetch(
+                `${URL}/comercio/calculo-precos`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        calculo_precos: novoValor
+                    })
+                }
+            );
+
+            if (!resposta.ok) {
+                const erro = await resposta.json().catch(() => null);
+
+                console.log(
+                    "Erro ao atualizar cálculo de preços:",
+                    erro
+                );
+
+                return false;
+            }
+
+            console.log(
+                "[CONFIGURAÇÕES] Cálculo de preços atualizado:",
+                novoValor
+            );
+
+            return true;
+        } catch (e) {
+            console.log(
+                "Erro ao atualizar cálculo de preços:",
+                e
+            );
+
+            return false;
+        }
+    }
+
+    /*
+    =========================================================
+    ALTERAR CÁLCULO DE PREÇOS
+    =========================================================
+    */
+
+    async function handleCalculoPrecosChange(e) {
+        const valorAnterior = calculoPrecosLocal;
+        const novoValor = Number(e.target.value);
+
+        setCalculoPrecosLocal(novoValor);
+
+        const sucesso = await atualizarCalculoPrecos(novoValor);
+
+        if (!sucesso) {
+            setCalculoPrecosLocal(valorAnterior);
+        }
+    }
+
+    /*
+    =========================================================
+    RENDERIZAÇÃO
+    =========================================================
+    */
+
+    return (
         <div className="bf-container">
 
             <h2 className="bf-titulo">
@@ -268,10 +313,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         value={promocoesLocal}
                         onChange={handlePromocoesChange}
                     >
-
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
@@ -291,7 +334,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         disabled={!podeEditar}
                         value={converteLocal}
                         onChange={e => {
-
                             const valor = Number(e.target.value);
 
                             setConverteLocal(valor);
@@ -300,16 +342,14 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                                 valor,
                                 cambioLocal
                             );
-
                         }}
                     >
-
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
+
                 {/* ================= MATÉRIA-PRIMA ================= */}
 
                 <div className="bf-item">
@@ -337,14 +377,13 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                     >
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
+
                 {/* ================= VALOR DO CÂMBIO ================= */}
 
                 {converteLocal === 1 && (
-
                     <div className="bf-item">
 
                         <label className="bf-label">
@@ -360,7 +399,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             disabled={!podeEditar}
                             value={cambioLocal}
                             onChange={e => {
-
                                 const valor = Number(e.target.value);
 
                                 setCambioLocal(valor);
@@ -369,13 +407,50 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                                     converteLocal,
                                     valor
                                 );
-
                             }}
                         />
 
                     </div>
-
                 )}
+
+                {/* ================= CÁLCULO DE PREÇOS ================= */}
+
+                <div className="bf-item">
+
+                    <label
+                        className="bf-label bf-label-calculo-precos"
+                        htmlFor="bf-calculo-precos"
+                    >
+                        Permitir cálculo de preços
+
+                        <span
+                            className="bf-ajuda-calculo-precos"
+                            tabIndex={0}
+                            role="button"
+                            aria-label="Informações sobre cálculo de preços"
+                            onMouseEnter={() => setMostrarAjudaCalculo(true)}
+                            onMouseLeave={() => setMostrarAjudaCalculo(false)}
+                            onFocus={() => setMostrarAjudaCalculo(true)}
+                            onBlur={() => setMostrarAjudaCalculo(false)}
+                        >
+                            ?
+                        </span>
+                    </label>
+
+                    <br />
+
+                    <select
+                        id="bf-calculo-precos"
+                        className="bf-select bf-select-calculo-precos"
+                        disabled={!podeEditar}
+                        value={calculoPrecosLocal}
+                        onChange={handleCalculoPrecosChange}
+                    >
+                        <option value={0}>Não</option>
+                        <option value={1}>Sim</option>
+                    </select>
+
+                </div>
 
                 {/* ================= EDITAR PREÇOS ================= */}
 
@@ -398,10 +473,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             )
                         }
                     >
-
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
@@ -431,10 +504,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             )
                         }
                     >
-
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
@@ -460,10 +531,8 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             )
                         }
                     >
-
                         <option value={0}>Inativo</option>
                         <option value={1}>Ativo</option>
-
                     </select>
 
                 </div>
@@ -488,7 +557,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         value={fechamentoLocal}
                         onChange={handleFechamentoChange}
                     >
-
                         <option value="comanda">
                             Comanda
                         </option>
@@ -496,7 +564,6 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                         <option value="documento">
                             Documento
                         </option>
-
                     </select>
 
                 </div>
@@ -522,18 +589,62 @@ export default function BlocoFlags({ dados, podeEditar, salvar }) {
                             )
                         }
                     >
-
                         <option value={0}>Não</option>
                         <option value={1}>Sim</option>
-
                     </select>
 
                 </div>
 
             </div>
 
+            {/* ================= MODAL VIA PORTAL ================= */}
+
+            {mostrarAjudaCalculo &&
+                createPortal(
+                    <div
+                        className="bf-modal-calculo-precos"
+                        role="tooltip"
+                    >
+
+                        <div className="bf-modal-calculo-topo">
+
+                            <span className="bf-modal-calculo-icone">
+                                ?
+                            </span>
+
+                            <span className="bf-modal-calculo-titulo">
+                                Cálculo de preços
+                            </span>
+
+                        </div>
+
+                        <div className="bf-modal-calculo-descricao">
+                            Esta funcionalidade auxilia na formação
+                            de preços de produtos que acompanham outros
+                            produtos ou que possuem outros itens em sua
+                            composição e fabricação.
+                        </div>
+
+                        <div className="bf-modal-calculo-localizacao">
+
+                            <strong>Onde encontrar:</strong>
+
+                            <span>Administração</span>
+                            <span>Análise de produtos</span>
+                            <span>Cálculo de preços</span>
+
+                        </div>
+
+                        <div className="bf-modal-calculo-final">
+                            Também é possível consultar essas informações
+                            individualmente em cada produto cadastrado.
+                        </div>
+
+                    </div>,
+                    document.body
+                )
+            }
+
         </div>
-
     );
-
 }

@@ -40,7 +40,7 @@
    TÍTULO
 ========================================================= */
 
-.bf-titulo {
+.bf-container .bf-titulo {
     margin: 0 !important;
     padding: 0 0 14px 0;
 
@@ -62,14 +62,12 @@
    LISTA
 ========================================================= */
 
-.bf-lista {
+.bf-container .bf-lista {
     width: 100%;
 
     display: grid;
 
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 14px;
 }
@@ -79,7 +77,7 @@
    ITEM
 ========================================================= */
 
-.bf-item {
+.bf-container .bf-item {
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
@@ -96,9 +94,7 @@
     padding: 18px;
 
     background:
-        linear-gradient(145deg,
-            #ffffff 0%,
-            #f8fafc 100%) !important;
+        linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
 
     border: 1px solid #dfe5ec;
 
@@ -120,7 +116,7 @@
    DETALHE LATERAL
 ========================================================= */
 
-.bf-item::before {
+.bf-container .bf-item::before {
     content: "";
 
     position: absolute;
@@ -132,9 +128,7 @@
     width: 3px;
 
     background:
-        linear-gradient(180deg,
-            #123d72,
-            #2c6cac);
+        linear-gradient(180deg, #123d72, #2c6cac);
 
     border-radius: 0 4px 4px 0;
 
@@ -150,7 +144,7 @@
    HOVER ITEM
 ========================================================= */
 
-.bf-item:hover {
+.bf-container .bf-item:hover {
     transform: translateY(-2px);
 
     background: #ffffff !important;
@@ -162,8 +156,7 @@
         0 3px 8px rgba(18, 61, 114, 0.04);
 }
 
-
-.bf-item:hover::before {
+.bf-container .bf-item:hover::before {
     width: 4px;
     opacity: 1;
 }
@@ -173,7 +166,7 @@
    LABEL
 ========================================================= */
 
-.bf-label {
+.bf-container .bf-label {
     display: block;
 
     margin: 0 !important;
@@ -197,7 +190,7 @@
    SELECT E INPUT
 ========================================================= */
 
-.bf-select {
+.bf-container .bf-select {
     width: 100%;
     min-width: 0;
     height: 43px;
@@ -234,9 +227,8 @@
    SELECT ESPECÍFICO
 ========================================================= */
 
-select.bf-select {
+.bf-container select.bf-select {
     cursor: pointer;
-
     appearance: auto;
 }
 
@@ -245,16 +237,16 @@ select.bf-select {
    INPUT NUMBER
 ========================================================= */
 
-input.bf-select[type="number"] {
+.bf-container input.bf-select[type="number"] {
     cursor: text;
 }
 
 
 /* =========================================================
-   HOVER
+   HOVER DOS CAMPOS
 ========================================================= */
 
-.bf-select:hover:not(:disabled) {
+.bf-container .bf-select:hover:not(:disabled) {
     background: #ffffff !important;
 
     border-color: #9fb5ce !important;
@@ -262,10 +254,10 @@ input.bf-select[type="number"] {
 
 
 /* =========================================================
-   FOCUS
+   FOCUS DOS CAMPOS
 ========================================================= */
 
-.bf-select:focus {
+.bf-container .bf-select:focus {
     background: #ffffff !important;
 
     color: #101828 !important;
@@ -282,7 +274,7 @@ input.bf-select[type="number"] {
    OPTIONS
 ========================================================= */
 
-.bf-select option {
+.bf-container .bf-select option {
     background: #ffffff !important;
 
     color: #101828 !important;
@@ -295,7 +287,7 @@ input.bf-select[type="number"] {
    DESABILITADO
 ========================================================= */
 
-.bf-select:disabled {
+.bf-container .bf-select:disabled {
     background: #f2f4f7 !important;
 
     color: #667085 !important;
@@ -314,7 +306,7 @@ input.bf-select[type="number"] {
    TEXTO INTERNO
 ========================================================= */
 
-.bf-item span {
+.bf-container .bf-item span {
     font-size: 12px !important;
 
     color: #667085 !important;
@@ -322,23 +314,21 @@ input.bf-select[type="number"] {
 
 
 /* =========================================================
-   REMOVE O ESPAÇO DESNECESSÁRIO DO BR
+   REMOVE ESPAÇO DESNECESSÁRIO DO BR
 ========================================================= */
 
-.bf-item br {
+.bf-container .bf-item br {
     display: none;
 }
 
 
 /* =========================================================
-   PRIMEIRO ITEM, CONVERSÃO
+   PRIMEIRO ITEM
 ========================================================= */
 
-.bf-item:first-child {
+.bf-container .bf-item:first-child {
     background:
-        linear-gradient(145deg,
-            #f7faff 0%,
-            #ffffff 100%) !important;
+        linear-gradient(145deg, #f7faff 0%, #ffffff 100%) !important;
 
     border-color: #cfdae8;
 }
@@ -346,18 +336,13 @@ input.bf-select[type="number"] {
 
 /* =========================================================
    CAMPO DE CÂMBIO
-
-   Quando aparece, recebe uma entrada suave.
 ========================================================= */
 
-.bf-item:nth-child(2) {
-    animation:
-        bfEntradaCambio 0.24s ease;
+.bf-container .bf-item:nth-child(2) {
+    animation: bfEntradaCambio 0.24s ease;
 }
 
-
 @keyframes bfEntradaCambio {
-
     from {
         opacity: 0;
         transform: translateY(-5px);
@@ -367,7 +352,6 @@ input.bf-select[type="number"] {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 
@@ -376,10 +360,319 @@ input.bf-select[type="number"] {
 ========================================================= */
 
 .bf-container ::selection {
-    background:
-        rgba(18, 61, 114, 0.16);
+    background: rgba(18, 61, 114, 0.16);
 
     color: #101828 !important;
+}
+
+
+/* =========================================================
+   AJUDA DO CÁLCULO DE PREÇOS
+========================================================= */
+
+.bf-container .bf-label-calculo-precos {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    width: fit-content;
+}
+
+
+/* =========================================================
+   ÍCONE DE INTERROGAÇÃO
+========================================================= */
+
+.bf-container .bf-ajuda-calculo-precos {
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #94a3b8;
+
+    border-radius: 50%;
+
+    background: #f8fafc !important;
+
+    color: #475569 !important;
+
+    font-size: 12px !important;
+
+    font-weight: 800 !important;
+
+    line-height: 1;
+
+    cursor: help;
+
+    user-select: none;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.bf-container .bf-ajuda-calculo-precos:hover,
+.bf-container .bf-ajuda-calculo-precos:focus {
+    background: #123d72 !important;
+
+    border-color: #123d72 !important;
+
+    color: #ffffff !important;
+
+    transform: scale(1.08);
+
+    outline: none;
+}
+
+.bf-container .bf-ajuda-calculo-precos:focus-visible {
+    box-shadow: 0 0 0 3px rgba(36, 95, 159, 0.2);
+}
+
+
+/* =========================================================
+   MODAL DE CÁLCULO DE PREÇOS
+
+   IMPORTANTE:
+   Este elemento é renderizado pelo createPortal
+   diretamente no document.body.
+   Por isso, não depende de .bf-container.
+========================================================= */
+
+.bf-modal-calculo-precos {
+    position: fixed !important;
+
+    left: 24px !important;
+    bottom: 24px !important;
+
+    top: auto !important;
+    right: auto !important;
+
+    width: 350px;
+
+    max-width: calc(100vw - 40px);
+
+    box-sizing: border-box;
+
+    padding: 22px;
+
+    display: flex !important;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin: 0 !important;
+
+    background: #ffffff !important;
+
+    color: #344054 !important;
+
+    border: 1px solid #e2e8f0 !important;
+
+    border-radius: 15px !important;
+
+    box-shadow:
+        0 15px 45px rgba(15, 23, 42, 0.16),
+        0 4px 12px rgba(15, 23, 42, 0.06) !important;
+
+    z-index: 2147483647 !important;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    text-align: left;
+
+    font-weight: 400;
+
+    pointer-events: none;
+
+    animation: bfModalEntrada 0.22s ease both;
+}
+
+
+/* =========================================================
+   ANIMAÇÃO DO MODAL
+========================================================= */
+
+@keyframes bfModalEntrada {
+    from {
+        opacity: 0;
+
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   CABEÇALHO DO MODAL
+========================================================= */
+
+.bf-modal-calculo-precos .bf-modal-calculo-topo {
+    display: flex !important;
+
+    flex-direction: row;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid #eaecf0;
+}
+
+.bf-modal-calculo-precos .bf-modal-calculo-icone {
+    display: inline-flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    min-width: 30px;
+
+    flex-shrink: 0;
+
+    background: #edf4fc !important;
+
+    color: #123d72 !important;
+
+    border: 1px solid #d5e3f3;
+
+    border-radius: 9px;
+
+    font-size: 14px !important;
+
+    font-weight: 800 !important;
+}
+
+.bf-modal-calculo-precos .bf-modal-calculo-titulo {
+    color: #123d72 !important;
+
+    font-size: 14px !important;
+
+    font-weight: 800 !important;
+
+    letter-spacing: 0.1px;
+}
+
+
+/* =========================================================
+   DESCRIÇÃO DO MODAL
+========================================================= */
+
+.bf-modal-calculo-precos .bf-modal-calculo-descricao {
+    color: #475467 !important;
+
+    font-size: 12px !important;
+
+    line-height: 1.7;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   LOCALIZAÇÃO DA FUNCIONALIDADE
+========================================================= */
+
+.bf-modal-calculo-precos .bf-modal-calculo-localizacao {
+    display: flex !important;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 13px;
+
+    background: #f8fafc !important;
+
+    border: 1px solid #eaecf0;
+
+    border-radius: 10px;
+}
+
+.bf-modal-calculo-precos .bf-modal-calculo-localizacao strong {
+    margin-bottom: 3px;
+
+    color: #123d72 !important;
+
+    font-size: 11px !important;
+
+    font-weight: 800 !important;
+}
+
+.bf-modal-calculo-precos .bf-modal-calculo-localizacao span {
+    position: relative;
+
+    display: block;
+
+    padding-left: 15px;
+
+    color: #475467 !important;
+
+    font-size: 11px !important;
+
+    font-weight: 600 !important;
+}
+
+.bf-modal-calculo-precos .bf-modal-calculo-localizacao span::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 7px;
+
+    width: 5px;
+    height: 5px;
+
+    background: #2c6cac;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   RODAPÉ DO MODAL
+========================================================= */
+
+.bf-modal-calculo-precos .bf-modal-calculo-final {
+    padding-top: 11px;
+
+    border-top: 1px solid #eaecf0;
+
+    color: #667085 !important;
+
+    font-size: 11px !important;
+
+    line-height: 1.6;
+
+    font-weight: 500;
 }
 
 
@@ -388,17 +681,13 @@ input.bf-select[type="number"] {
 ========================================================= */
 
 @media (max-width: 850px) {
-
-    .bf-lista {
-        grid-template-columns:
-            1fr;
+    .bf-container .bf-lista {
+        grid-template-columns: 1fr;
     }
 
-
-    .bf-item {
+    .bf-container .bf-item {
         padding: 17px;
     }
-
 }
 
 
@@ -407,25 +696,21 @@ input.bf-select[type="number"] {
 ========================================================= */
 
 @media (max-width: 600px) {
-
     .bf-container {
         gap: 16px;
     }
 
-
-    .bf-titulo {
+    .bf-container .bf-titulo {
         font-size: 12px;
 
         padding-bottom: 12px;
     }
 
-
-    .bf-lista {
+    .bf-container .bf-lista {
         gap: 11px;
     }
 
-
-    .bf-item {
+    .bf-container .bf-item {
         gap: 11px;
 
         padding: 15px 14px;
@@ -433,24 +718,41 @@ input.bf-select[type="number"] {
         border-radius: 12px;
     }
 
-
-    .bf-item::before {
+    .bf-container .bf-item::before {
         top: 11px;
         bottom: 11px;
     }
 
-
-    .bf-label {
+    .bf-container .bf-label {
         font-size: 12px;
     }
 
-
-    .bf-select {
+    .bf-container .bf-select {
         height: 42px;
 
         font-size: 13px !important;
     }
+}
 
+
+/* =========================================================
+   MODAL RESPONSIVO
+========================================================= */
+
+@media (max-width: 480px) {
+    .bf-modal-calculo-precos {
+        left: 12px !important;
+
+        bottom: 12px !important;
+
+        width: calc(100vw - 24px);
+
+        max-width: none;
+
+        padding: 18px;
+
+        gap: 12px;
+    }
 }
 
 
@@ -460,15 +762,18 @@ input.bf-select[type="number"] {
 
 @media (prefers-reduced-motion: reduce) {
 
-    .bf-item,
-    .bf-item::before,
-    .bf-select {
+    .bf-container .bf-item,
+    .bf-container .bf-item::before,
+    .bf-container .bf-select,
+    .bf-container .bf-ajuda-calculo-precos {
         transition: none !important;
     }
 
-
-    .bf-item:nth-child(2) {
+    .bf-container .bf-item:nth-child(2) {
         animation: none !important;
     }
 
+    .bf-modal-calculo-precos {
+        animation: none !important;
+    }
 }
